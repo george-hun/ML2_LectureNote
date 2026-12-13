@@ -102,6 +102,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -263,35 +269,35 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">오늘의 질문 — 수많은 parameter의 도함수를 효율적으로</a> (00:01)</li>
-    <li><a href="#sec2">Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘</a> (00:47)</li>
-    <li><a href="#sec3">Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity</a> (03:46)</li>
-    <li><a href="#sec4">판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다</a> (05:19)</li>
-    <li><a href="#sec5">마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저</a> (08:01)</li>
-    <li><a href="#sec6">표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원</a> (10:41)</li>
-    <li><a href="#sec7">Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프</a> (13:03)</li>
-    <li><a href="#sec8">Logistic Regression ② — da에서 dz = a − y까지</a> (16:43)</li>
-    <li><a href="#sec9">2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용</a> (20:02)</li>
-    <li><a href="#sec10">2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming"</a> (21:20)</li>
-    <li><a href="#sec11">Backprop은 optimization 안의 미분 — "Nothing New"</a> (23:54)</li>
-    <li><a href="#sec12">PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를</a> (24:51)</li>
-    <li><a href="#sec13">Overall — 층을 이어 붙이면</a> (28:03)</li>
-    <li><a href="#sec14">Vectorized Representation — 출력이 여럿이면 행렬, 그런데 표기가 두 가지</a> (29:36)</li>
-    <li><a href="#sec15">RL vs LR Convention — 같은 가중치, 다른 배치</a> (31:16)</li>
-    <li><a href="#sec16">Mini-batch 배치와 Forward · Backward 함수</a> (35:06)</li>
-    <li><a href="#sec17">Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL</a> (37:09)</li>
-    <li><a href="#sec18">시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention</a> (39:30)</li>
-    <li><a href="#sec19">마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴</a> (40:48)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span><a href="#sec1">오늘의 질문 — 수많은 parameter의 도함수를 효율적으로</a> (00:01)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 2쪽">p.2</span><a href="#sec2">Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘</a> (00:47)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 3쪽">p.3</span><a href="#sec3">Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity</a> (03:46)</li>
+    <li><span class="ppt-pg none" title="슬라이드를 잠시 두고 판서로 연쇄 법칙 설명">판서</span><a href="#sec4">판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다</a> (05:19)</li>
+    <li><span class="ppt-pg none" title="판서 계속 — 같은 내용이 p.13–15에서 다시 나온다">판서</span><a href="#sec5">마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저</a> (08:01)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 4–5쪽">p.4–5</span><a href="#sec6">표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원</a> (10:41)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 6–7쪽">p.6–7</span><a href="#sec7">Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프</a> (13:03)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 8쪽">p.8</span><a href="#sec8">Logistic Regression ② — da에서 dz = a − y까지</a> (16:43)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 9–10쪽">p.9–10</span><a href="#sec9">2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용</a> (20:02)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 11–12쪽">p.11–12</span><a href="#sec10">2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming"</a> (21:20)</li>
+    <li><span class="ppt-pg none" title="새 슬라이드 없이 말로 정리">슬라이드 없음</span><a href="#sec11">Backprop은 optimization 안의 미분 — "Nothing New"</a> (23:54)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 13–14쪽">p.13–14</span><a href="#sec12">PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를</a> (24:51)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 15쪽">p.15</span><a href="#sec13">Overall — 층을 이어 붙이면</a> (28:03)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 16–17쪽">p.16–17</span><a href="#sec14">Vectorized Representation — 출력이 여럿이면 행렬, 그런데 표기가 두 가지</a> (29:36)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 18–20쪽">p.18–20</span><a href="#sec15">RL vs LR Convention — 같은 가중치, 다른 배치</a> (31:16)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 21–23쪽">p.21–23</span><a href="#sec16">Mini-batch 배치와 Forward · Backward 함수</a> (35:06)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 24–26쪽">p.24–26</span><a href="#sec17">Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL</a> (37:09)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 24쪽 · p.24 표를 두고 한 시험 이야기">p.24</span><a href="#sec18">시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention</a> (39:30)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 27–28쪽">p.27–28</span><a href="#sec19">마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴</a> (40:48)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 1–28쪽 · 강의 전체">p.1–28</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
     <li><a href="#exam">🎯 시험 대비</a></li>
   </ol>
 </div>
 
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 오늘의 질문 — 수많은 parameter의 도함수를 효율적으로 <span class="timestamp">00:01</span></h2>
+<h2 id="sec1">1. 오늘의 질문 — 수많은 parameter의 도함수를 효율적으로 <span class="timestamp">00:01</span> <span class="ppt-pg-h none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층마다 W와 b가 있고 그 수가 수십억 개로 늘어나면, loss를 그 하나하나로 미분한 값은 도대체 어떻게 구할까?</p>
 
@@ -372,7 +378,7 @@ function closeToggle(btn) {
 <p class="bridge">그런데 backprop이 80년대부터 있던 방법이라면, 요즘 신경망이 갑자기 이렇게 잘 되는 이유는 무엇일까? (§2)</p>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘 <span class="timestamp">00:47</span></h2>
+<h2 id="sec2">2. Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘 <span class="timestamp">00:47</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 2쪽">PPT p.2</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>backpropagation이 새 발명이 아니라면, 지난 10년 사이 신경망을 이렇게 강하게 만든 것은 무엇이었을까?</p>
 
@@ -553,7 +559,7 @@ function closeToggle(btn) {
 <p class="bridge">그럼 그 뼈대, backpropagation은 정확히 무엇을 하는 절차일까? (§3)</p>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity <span class="timestamp">03:46</span></h2>
+<h2 id="sec3">3. Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity <span class="timestamp">03:46</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 3쪽">PPT p.3</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>parameter가 loss에 직접 붙어 있지 않은데, 어떻게 loss를 그 parameter로 미분할 수 있을까?</p>
 
@@ -674,7 +680,7 @@ backpropagation = <strong>loss에서 출발해, "직접 연결된 두 변수" �
 <p class="bridge">교수님은 이 사슬을 칠판에 직접 쪼개 보인다. 첫 고리는 어떻게 끊을까? (§4)</p>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다 <span class="timestamp">05:19</span></h2>
+<h2 id="sec4">4. 판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다 <span class="timestamp">05:19</span> <span class="ppt-pg-h none" title="슬라이드를 잠시 두고 판서로 연쇄 법칙 설명">판서</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>loss를 l번째 층의 W로 미분하려면, 연쇄 법칙의 첫 걸음을 어디서 떼야 할까?</p>
 
@@ -788,7 +794,7 @@ backpropagation = <strong>loss에서 출발해, "직접 연결된 두 변수" �
 
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. 마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저 <span class="timestamp">08:01</span></h2>
+<h2 id="sec5">5. 마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저 <span class="timestamp">08:01</span> <span class="ppt-pg-h none" title="판서 계속 — 같은 내용이 p.13–15에서 다시 나온다">판서</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>∂ŷ/∂W<sup>[l]</sup>를 끝까지 쪼갠 긴 곱셈을 실제로 계산하려면, 미분하기 전에 무엇을 먼저 알아야 할까?</p>
 
@@ -927,7 +933,7 @@ backpropagation = <strong>마지막 층에서 첫 층까지 gradient를 차례�
 <p class="bridge">이제 식을 짧게 쓰기 위한 약속이 필요하다. 층 번호, 노드 번호, 그리고 길게 늘어지는 ∂𝒥/∂★를 어떻게 줄여 쓸까? (§6)</p>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원 <span class="timestamp">10:41</span></h2>
+<h2 id="sec6">6. 표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원 <span class="timestamp">10:41</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 4–5쪽">PPT p.4–5</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층과 노드가 많아져도 식이 헷갈리지 않으려면, 어떤 기호를 어떻게 약속해 두어야 할까?</p>
 
@@ -1106,7 +1112,7 @@ backpropagation = <strong>마지막 층에서 첫 층까지 gradient를 차례�
 <p class="bridge">표기가 준비됐으니 가장 작은 예제, 층이 하나뿐인 logistic regression에서 backprop을 실제로 돌려 보자. 어느 쪽으로 계산 그래프를 따라갈까? (§7)</p>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프 <span class="timestamp">13:03</span></h2>
+<h2 id="sec7">7. Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프 <span class="timestamp">13:03</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 6–7쪽">PPT p.6–7</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층이 하나뿐인 logistic regression에서, loss를 w로 미분하려면 계산 그래프를 어떤 순서로 따라가야 할까?</p>
 
@@ -1251,7 +1257,7 @@ backward의 순서는 언제나 "<strong>loss에 직접 연결된 것부터</str
 <p class="bridge">세 단계의 결과 중 dz = a − y는 너무 깔끔하다. 실제로 미분해서 확인해 볼 수 있을까? (§8)</p>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Logistic Regression ② — da에서 dz = a − y까지 <span class="timestamp">16:43</span></h2>
+<h2 id="sec8">8. Logistic Regression ② — da에서 dz = a − y까지 <span class="timestamp">16:43</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 8쪽">PPT p.8</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>cross-entropy와 sigmoid를 차례로 미분하면 정말 dz = a − y가 나올까? 그리고 각 단계에서는 무엇만 보면 될까?</p>
 
@@ -1448,7 +1454,7 @@ logistic regression의 backward 세 줄: <strong>da = −y/a + (1 − y)/(1 − 
 
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용 <span class="timestamp">20:02</span></h2>
+<h2 id="sec9">9. 2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용 <span class="timestamp">20:02</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 9–10쪽">PPT p.9–10</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>은닉층이 하나 생기면 backward를 처음부터 다시 유도해야 할까, 아니면 이미 구한 것을 그대로 쓸 수 있을까?</p>
 
@@ -1554,7 +1560,7 @@ logistic regression의 backward 세 줄: <strong>da = −y/a + (1 − y)/(1 − 
 <p class="bridge">새로 생긴 da<sup>[1]</sup>은 어떻게 계산하고, 그것을 은닉층의 dW<sup>[1]</sup>까지 어떻게 이어 갈까? (§10)</p>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming" <span class="timestamp">21:20</span></h2>
+<h2 id="sec10">10. 2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming" <span class="timestamp">21:20</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 11–12쪽">PPT p.11–12</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>cost는 a<sup>[1]</sup>에 직접 연결되어 있지 않은데, da<sup>[1]</sup>은 어떻게 구할까? 그리고 그 계산이 왜 효율적일까?</p>
 
@@ -1791,7 +1797,7 @@ backprop의 효율은 두 가지에서 나온다. ① <strong>local</strong>: �
 <p class="bridge">이렇게 구한 기울기는 학습 전체에서 어디에 쓰일까? backprop은 새로운 학습 방법일까? (§11)</p>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. Backprop은 optimization 안의 미분 — "Nothing New" <span class="timestamp">23:54</span></h2>
+<h2 id="sec11">11. Backprop은 optimization 안의 미분 — "Nothing New" <span class="timestamp">23:54</span> <span class="ppt-pg-h none" title="새 슬라이드 없이 말로 정리">슬라이드 없음</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>backpropagation은 학습 전체에서 어떤 자리를 맡고, 왜 다른 방법이 아니라 이것이어야 할까?</p>
 
@@ -1847,7 +1853,7 @@ backprop은 <strong>optimization 안의 "미분 담당"</strong>이다. 새로�
 <p class="bridge">그럼 PyTorch는 이 계산을 실제로 어떻게 구현하고 있을까? (§12)</p>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를 <span class="timestamp">24:51</span></h2>
+<h2 id="sec12">12. PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를 <span class="timestamp">24:51</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 13–14쪽">PPT p.13–14</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>우리가 <code>loss.backward()</code> 한 줄만 쓰는데도 모든 기울기가 나오는 것은, 층 안에서 무슨 일이 일어나기 때문일까?</p>
 
@@ -2021,7 +2027,7 @@ PyTorch의 층 하나 = <strong>forward(값 계산 + z 저장) · backward(da와
 
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Overall — 층을 이어 붙이면 <span class="timestamp">28:03</span></h2>
+<h2 id="sec13">13. Overall — 층을 이어 붙이면 <span class="timestamp">28:03</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 15쪽">PPT p.15</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층 하나의 forward · backward 상자를 여러 개 이어 붙이면, 값과 기울기는 망 전체에서 어떤 길로 흐를까?</p>
 
@@ -2123,7 +2129,7 @@ PyTorch의 층 하나 = <strong>forward(값 계산 + z 저장) · backward(da와
 <p class="bridge">지금까지는 노드 하나하나의 식으로 생각했다. 층 전체를 행렬 하나로 묶으면 무엇이 달라질까? (§14)</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Vectorized Representation — 출력이 여럿이면 행렬, 그런데 표기가 두 가지 <span class="timestamp">29:36</span></h2>
+<h2 id="sec14">14. Vectorized Representation — 출력이 여럿이면 행렬, 그런데 표기가 두 가지 <span class="timestamp">29:36</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 16–17쪽">PPT p.16–17</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>노드마다 따로 쓰던 wᵀx + b를 층 전체의 행렬 식으로 묶으면, 그 행렬은 어떻게 생겼을까?</p>
 
@@ -2217,7 +2223,7 @@ PyTorch의 층 하나 = <strong>forward(값 계산 + z 저장) · backward(da와
 <p class="bridge">"두 가지 선택"이란 정확히 무엇이고, 그 차이는 식의 어디에 나타날까? (§15)</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. RL vs LR Convention — 같은 가중치, 다른 배치 <span class="timestamp">31:16</span></h2>
+<h2 id="sec15">15. RL vs LR Convention — 같은 가중치, 다른 배치 <span class="timestamp">31:16</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 18–20쪽">PPT p.18–20</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>입력 i에서 출력 j로 가는 가중치를 w<sub>ji</sub>로 쓸까 w<sub>ij</sub>로 쓸까? 그 선택이 행렬 곱을 어떻게 바꿀까?</p>
 
@@ -2387,7 +2393,7 @@ PyTorch의 층 하나 = <strong>forward(값 계산 + z 저장) · backward(da와
 <p class="bridge">W의 배치 말고 convention이 하나 더 있다. mini-batch의 예제 m개는 행렬에 어떻게 넣을까? (§16)</p>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Mini-batch 배치와 Forward · Backward 함수 <span class="timestamp">35:06</span></h2>
+<h2 id="sec16">16. Mini-batch 배치와 Forward · Backward 함수 <span class="timestamp">35:06</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 21–23쪽">PPT p.21–23</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>예제 m개를 한꺼번에 처리하면 forward · backward 식은 어떻게 바뀌고, 무엇은 그대로일까?</p>
 
@@ -2582,7 +2588,7 @@ mini-batch는 <strong>열 배치 X<sub>|||</sub>(n × m)</strong>와 <strong>행
 
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL <span class="timestamp">37:09</span></h2>
+<h2 id="sec17">17. Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL <span class="timestamp">37:09</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 24–26쪽">PPT p.24–26</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>W 배치 두 가지와 데이터 배치를 조합하면 forward · backward 식은 몇 가지가 되고, 그중 PyTorch가 쓰는 것은 무엇일까?</p>
 
@@ -2840,7 +2846,7 @@ mini-batch는 <strong>열 배치 X<sub>|||</sub>(n × m)</strong>와 <strong>행
 <p class="bridge">이 여섯 줄짜리 표, 시험에 그대로 나올까? (§18)</p>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention <span class="timestamp">39:30</span></h2>
+<h2 id="sec18">18. 시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention <span class="timestamp">39:30</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 24쪽 · p.24 표를 두고 한 시험 이야기">PPT p.24</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>교수님은 이 내용을 시험에서 어떻게 묻겠다고 했을까? 무엇을 외우고 무엇을 연습해야 할까?</p>
 
@@ -2940,7 +2946,7 @@ cost 𝒥 = (1/m) Σ ℒ<sup>(i)</sup>일 때 dW<sup>[2]</sup>, db<sup>[2]</sup>
 <p class="bridge">마지막으로, backprop은 학습 알고리즘 한 바퀴 안에서 어디에 들어가 있을까? (§19)</p>
 
 <!-- ============ SECTION 19 ============ -->
-<h2 id="sec19">19. 마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴 <span class="timestamp">40:48</span></h2>
+<h2 id="sec19">19. 마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴 <span class="timestamp">40:48</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 27–28쪽">PPT p.27–28</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>오늘 배운 forward · backward는 학습 알고리즘 전체 안에서 어떤 줄을 차지할까?</p>
 
@@ -3095,7 +3101,7 @@ for epoch in range(E):                    # 2: repeat
 
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 42:29</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 42:29</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 1–28쪽 · 강의 전체">PPT p.1–28</span></h2>
 
 <p>42분 동안 음성 트랙(교수님의 말)과 시각 트랙(슬라이드 28장, 그리고 §4 – §5의 판서)이 함께 흘러갔다. 강의는 다섯 덩어리로 나뉜다. <strong>왜 backprop인가</strong>(§1 – §3), <strong>판서로 본 연쇄 법칙</strong>(§4 – §5), <strong>표기와 손계산 두 예제</strong>(§6 – §11), <strong>PyTorch 속 구현</strong>(§12 – §13), <strong>행렬로 쓸 때의 convention과 시험</strong>(§14 – §19)이다. 아래 첫 그림은 두 트랙을 시간축에 겹친 것이고, 둘째 그림은 강의 전체를 한 장에 접은 것이다.</p>
 

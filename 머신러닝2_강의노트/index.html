@@ -18,6 +18,7 @@
   --g6: #2f7d32; --g6-bg: #edf7ee;
   --g7: #0277bd; --g7-bg: #e8f3fa;
   --g8: #c62828; --g8-bg: #fdecea;
+  --ck-ink: #ffffff;
   --mono: "SF Mono", Menlo, Consolas, monospace;
   --sidew: 300px;
 }
@@ -29,6 +30,7 @@
     --g1: #4fd1bd; --g1-bg: #16302c; --g2: #8c9eff; --g2-bg: #252b45; --g3: #ffa552; --g3-bg: #36281a;
     --g4: #f48fb8; --g4-bg: #3a2030; --g5: #c39cf0; --g5-bg: #2e2340; --g6: #81c784; --g6-bg: #1d3320;
     --g7: #4fc3f7; --g7-bg: #15303d; --g8: #ff8a80; --g8-bg: #3b1f1f;
+    --ck-ink: #14171b;
   }
 }
 :root[data-theme="dark"] {
@@ -38,6 +40,7 @@
   --g1: #4fd1bd; --g1-bg: #16302c; --g2: #8c9eff; --g2-bg: #252b45; --g3: #ffa552; --g3-bg: #36281a;
   --g4: #f48fb8; --g4-bg: #3a2030; --g5: #c39cf0; --g5-bg: #2e2340; --g6: #81c784; --g6-bg: #1d3320;
   --g7: #4fc3f7; --g7-bg: #15303d; --g8: #ff8a80; --g8-bg: #3b1f1f;
+  --ck-ink: #14171b;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -91,7 +94,65 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes tap { from { background: var(--accent); color: #fff; } to { background: var(--accent-bg); } }
 @media (prefers-reduced-motion: reduce) { .secs a.tap { animation: none; } }
 .secs a mark, .lec mark { background: #ffe58a; color: #1f2328; border-radius: 2px; padding: 0 1px; }
-.nav .empty { padding: 12px 10px; font-size: 13px; color: var(--muted); }
+.nav .empty { padding: 12px 10px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.nav .empty .freset { margin-left: 0; font-size: 12px; padding: 4px 9px; }
+
+/* ── 종류 필터 ── */
+.fopt {
+  --fc: var(--accent); --fcb: var(--accent-bg); --fci: var(--accent-ink);
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  font-size: 13px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.fopt[data-k="flow"] { --fc: var(--g7); --fcb: var(--g7-bg); --fci: var(--g7); }
+.fopt[data-k="gemini"] { --fc: var(--g5); --fcb: var(--g5-bg); --fci: var(--g5); }
+.fopt:hover { border-color: var(--fc); color: var(--ink); }
+.fopt.on { background: var(--fcb); border-color: transparent; color: var(--fci); font-weight: 600; }
+.fopt.on:hover { border-color: var(--fc); }
+.fopt input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+  width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--faint);
+  background: var(--card); display: grid; place-items: center; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.fopt input[type="checkbox"]:checked { background: var(--fc); border-color: var(--fc); }
+.fopt input[type="checkbox"]:checked::after {
+  content: ""; width: 7.5px; height: 4.5px; margin-top: -1.5px;
+  border-left: 2px solid var(--ck-ink); border-bottom: 2px solid var(--ck-ink);
+  transform: rotate(-45deg);
+}
+.fopt input[type="checkbox"]:focus-visible { outline: 2px solid var(--fc); outline-offset: 2px; }
+.fopt .fcnt {
+  font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  opacity: .72; margin-left: 1px;
+}
+.side-filter { margin: 0 14px 8px; display: flex; gap: 5px; }
+.side-filter .fopt {
+  flex: 1; justify-content: center; padding: 5px 6px; font-size: 12.5px; gap: 5px; white-space: nowrap;
+}
+.side-filter .fopt input[type="checkbox"] { width: 13px; height: 13px; }
+.side-filter .fopt input[type="checkbox"]:checked::after { width: 7px; height: 4px; border-width: 1.8px; }
+.home-filter {
+  margin-top: 22px; padding: 10px 14px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+}
+.home-filter .flbl { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.home-filter .fopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.freset {
+  margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--accent-ink);
+  padding: 4px 10px; border-radius: 7px; background: var(--accent-bg); border: 1px solid transparent;
+  transition: border-color .15s;
+}
+.freset:hover { border-color: var(--accent); }
+#groups > .gsec:first-child { margin-top: 24px; }
+.empty-home {
+  margin-top: 24px; padding: 36px 20px; border-radius: 12px; text-align: center;
+  background: var(--card); border: 1px dashed var(--line); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 14px;
+}
+.empty-home .freset { margin-left: 0; padding: 6px 14px; font-size: 13px; }
 .side-foot { border-top: 1px solid var(--line); padding: 10px 14px; display: flex; gap: 8px; font-size: 12px; color: var(--muted); align-items: center; }
 .side-foot .kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--card); }
 .side-foot button { margin-left: auto; padding: 4px 8px; border-radius: 6px; }
@@ -175,6 +236,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero h1 { font-size: 23px; }
   .cards, .files { grid-template-columns: 1fr; }
   .side-foot .hint { display: none; }
+  .home-filter { padding: 10px 12px; gap: 8px; }
+  .home-filter .flbl { width: 100%; font-size: 12px; }
 }
 </style>
 </head>
@@ -187,6 +250,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <div class="search">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="강의 · 섹션 검색  (/)" autocomplete="off">
+  </div>
+  <div class="side-filter" id="sideFilter" role="group" aria-label="노트 종류 필터">
+    <label class="fopt on" data-k="base"><input type="checkbox" value="base" checked><span>기본</span></label>
+    <label class="fopt on" data-k="flow"><input type="checkbox" value="flow" checked><span>흐름</span></label>
+    <label class="fopt on" data-k="gemini"><input type="checkbox" value="gemini" checked><span>Gemini</span></label>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="side-foot">
@@ -216,6 +284,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         <div><div class="lbl">이어서 보기</div><div class="rt" id="resumeT"></div></div>
         <div class="go">→</div>
       </a>
+      <div class="home-filter" id="homeFilter" role="group" aria-label="목록 표시 옵션">
+        <span class="flbl">표시할 노트</span>
+        <div class="fopts">
+          <label class="fopt on" data-k="base"><input type="checkbox" value="base" checked><span>기본</span><em class="fcnt" data-cnt="base"></em></label>
+          <label class="fopt on" data-k="flow"><input type="checkbox" value="flow" checked><span>흐름</span><em class="fcnt" data-cnt="flow"></em></label>
+          <label class="fopt on" data-k="gemini"><input type="checkbox" value="gemini" checked><span>Gemini</span><em class="fcnt" data-cnt="gemini"></em></label>
+        </div>
+        <button type="button" class="freset" id="filterReset" hidden>전체 선택</button>
+      </div>
       <div id="groups"></div>
       <div class="files" id="files"></div>
     </div>
@@ -252,6 +329,55 @@ const shortTitle = l => SHORT[l.num] || l.title.split(' — ')[0];
 const KIND = { flow: '🌊 흐름노트', gemini: '🎞️ 슬라이드 · Gemini', exam: '🎯 예상 문제', lab: '🧪 랩 실습', assign: '📝 과제' };
 const subTitle = l => l.title.split(' — ').slice(1).join(' — ');
 
+/* ── 종류 필터 (기본 / 흐름 / Gemini) ── */
+const FILTER_KEYS = ['base', 'flow', 'gemini'];
+const noteType = l => (l.kind === 'flow' || l.kind === 'gemini') ? l.kind : (!l.kind ? 'base' : 'other');
+const filters = (() => {
+  const def = { base: true, flow: true, gemini: true };
+  try {
+    const raw = store.get('ml2-filter');
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') {
+        for (const k of FILTER_KEYS) if (typeof obj[k] === 'boolean') def[k] = obj[k];
+      }
+    }
+  } catch (e) {}
+  return def;
+})();
+const allFiltersOn = () => FILTER_KEYS.every(k => filters[k]);
+const anyFilterOn = () => FILTER_KEYS.some(k => filters[k]);
+const matchesFilter = l => {
+  if (!anyFilterOn()) return false;
+  const t = noteType(l);
+  return t === 'other' ? true : !!filters[t];
+};
+const visibleLecs = () => LECS.filter(matchesFilter);
+function syncFilterUI() {
+  document.querySelectorAll('.fopt input[type="checkbox"]').forEach(cb => {
+    const on = !!filters[cb.value];
+    cb.checked = on;
+    cb.closest('.fopt').classList.toggle('on', on);
+  });
+  $('filterReset').hidden = allFiltersOn();
+}
+function applyFilterChange() {
+  store.set('ml2-filter', JSON.stringify(filters));
+  syncFilterUI();
+  renderNav($('q').value);
+  if (!loaded) renderHome();
+  else updatePrevNext();
+}
+function resetFilters() {
+  for (const k of FILTER_KEYS) filters[k] = true;
+  applyFilterChange();
+}
+for (const k of FILTER_KEYS) {
+  const cnt = LECS.filter(l => noteType(l) === k).length;
+  document.querySelectorAll(`[data-cnt="${k}"]`).forEach(el => { el.textContent = cnt; });
+}
+syncFilterUI();
+
 /* ── 사이드바 ── */
 function renderNav(q) {
   q = (q || '').trim().toLowerCase();
@@ -262,10 +388,11 @@ function renderNav(q) {
     return i < 0 ? e : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
   };
   let html = q ? '' : '<a class="home-link" href="#" data-home><span>▦</span> 전체 목록</a>';
+  const vis = visibleLecs();
   let hits = 0;
   for (const g of GROUPS) {
     const items = [];
-    for (const l of LECS.filter(l => l.group === g.name)) {
+    for (const l of vis.filter(l => l.group === g.name)) {
       const lecHit = !q || (l.num + ' ' + l.title + ' ' + l.sub).toLowerCase().includes(q);
       const secs = l.secs.filter(s => !q || lecHit || (s[1] + ' ' + s[2]).toLowerCase().includes(q));
       if (q && !lecHit && !secs.length) continue;
@@ -278,7 +405,19 @@ function renderNav(q) {
     }
     if (items.length) html += `<div class="grp"><div class="grp-h">${g.name}</div>${items.join('')}</div>`;
   }
-  if (q && !hits) html += '<div class="empty">검색 결과가 없어요.</div>';
+  if (!hits) {
+    if (!anyFilterOn()) {
+      html += '<div class="empty"><span>표시할 노트 종류를 선택해 주세요.</span><button type="button" class="freset" data-reset-filter>전체 선택</button></div>';
+    } else if (q) {
+      const hiddenHits = allFiltersOn() ? 0 : LECS.filter(l => !matchesFilter(l) && (
+        (l.num + ' ' + l.title + ' ' + l.sub).toLowerCase().includes(q) ||
+        l.secs.some(s => (s[1] + ' ' + s[2]).toLowerCase().includes(q))
+      )).length;
+      html += hiddenHits
+        ? `<div class="empty"><span>선택한 종류에 결과가 없어요. (숨겨진 노트 ${hiddenHits}개)</span><button type="button" class="freset" data-reset-filter>전체 보기</button></div>`
+        : '<div class="empty">검색 결과가 없어요.</div>';
+    }
+  }
   $('nav').innerHTML = html;
   markNav();
 }
@@ -304,33 +443,40 @@ function keepVisible(el, nearest) {
 
 /* ── 홈 ── */
 function renderHome() {
-  const n = LECS.reduce((a, l) => a + l.secs.length, 0);
-  const nl = LECS.filter(l => !l.kind).length;
-  const nf = LECS.filter(l => l.kind === 'flow').length;
-  const ng = LECS.filter(l => l.kind === 'gemini').length;
-  const ne = LECS.filter(l => l.kind === 'exam').length;
-  const parts = [`강의 ${nl}개`];
+  const vis = visibleLecs();
+  const n = vis.reduce((a, l) => a + l.secs.length, 0);
+  const nl = vis.filter(l => !l.kind).length;
+  const nf = vis.filter(l => l.kind === 'flow').length;
+  const ng = vis.filter(l => l.kind === 'gemini').length;
+  const ne = vis.filter(l => l.kind === 'exam').length;
+  const parts = [];
+  if (nl) parts.push(`강의 ${nl}개`);
   if (nf) parts.push(`흐름노트 ${nf}개`);
   if (ng) parts.push(`슬라이드 해설(Gemini) ${ng}개`);
   if (ne) parts.push(`시험 대비 ${ne}개`);
-  parts.push(`섹션 ${n}개`);
-  $('stat').textContent = `${parts.join(' · ')} — 카드를 누르면 바로 열리고, 왼쪽 목차로 섹션 사이를 오갈 수 있어요.`;
-  $('groups').innerHTML = GROUPS.map(g => {
-    const ls = LECS.filter(l => l.group === g.name);
-    if (!ls.length) return '';
-    return `<div class="gsec"><h2><span class="dot" style="background:${g.c}"></span>${g.name} <small>${g.desc}</small></h2>
-      <div class="cards">${ls.map(l => {
-        const tag = l.badge || (l.kind ? KIND[l.kind] : '');
-        return `
-        <a class="card" href="#${l.id}" style="--c:${g.c};--cb:${g.cb}">
-          <div class="top"><span class="num">${l.num}</span>${tag ? `<span class="kind">${tag}</span>` : ''}<span class="cnt">섹션 ${l.secs.length}개</span></div>
-          <h3>${esc(l.title.split(' — ')[0])}<em>${esc(subTitle(l))}</em></h3>
-          <div class="kw">${esc(l.sub)}</div>
-          <div class="links">${[...l.slides.map(p => ['슬라이드', p]), ...l.labs.map(p => ['랩', p]), ...l.assigns.map(p => ['과제', p])]
-            .map(([k, p]) => `<span class="chip${SHARE ? ' off' : ''}" data-open="${esc(p)}" title="${esc(fname(p))}">${k} · ${esc(fname(p).replace('.pdf', ''))}</span>`).join('')}</div>
-        </a>`;
-      }).join('')}</div></div>`;
-  }).join('');
+  if (vis.length) {
+    parts.push(`섹션 ${n}개`);
+    $('stat').textContent = `${parts.join(' · ')} — 카드를 누르면 바로 열리고, 왼쪽 목차로 섹션 사이를 오갈 수 있어요.`;
+    $('groups').innerHTML = GROUPS.map(g => {
+      const ls = vis.filter(l => l.group === g.name);
+      if (!ls.length) return '';
+      return `<div class="gsec"><h2><span class="dot" style="background:${g.c}"></span>${g.name} <small>${g.desc}</small></h2>
+        <div class="cards">${ls.map(l => {
+          const tag = l.badge || (l.kind ? KIND[l.kind] : '');
+          return `
+          <a class="card" href="#${l.id}" style="--c:${g.c};--cb:${g.cb}">
+            <div class="top"><span class="num">${l.num}</span>${tag ? `<span class="kind">${tag}</span>` : ''}<span class="cnt">섹션 ${l.secs.length}개</span></div>
+            <h3>${esc(l.title.split(' — ')[0])}<em>${esc(subTitle(l))}</em></h3>
+            <div class="kw">${esc(l.sub)}</div>
+            <div class="links">${[...l.slides.map(p => ['슬라이드', p]), ...l.labs.map(p => ['랩', p]), ...l.assigns.map(p => ['과제', p])]
+              .map(([k, p]) => `<span class="chip${SHARE ? ' off' : ''}" data-open="${esc(p)}" title="${esc(fname(p))}">${k} · ${esc(fname(p).replace('.pdf', ''))}</span>`).join('')}</div>
+          </a>`;
+        }).join('')}</div></div>`;
+    }).join('');
+  } else {
+    $('stat').textContent = '표시할 노트 종류가 선택되지 않았어요 — 아래 옵션에서 보고 싶은 종류를 체크해 주세요.';
+    $('groups').innerHTML = '<div class="empty-home"><div>표시할 노트 종류를 하나 이상 체크해 주세요.</div><button type="button" class="freset" data-reset-filter>전체 선택</button></div>';
+  }
   $('files').innerHTML = EXTRA.map(b => `<div class="fbox"><h3>${b.name}</h3>${b.files.map(p =>
     `<a ${SHARE ? 'class="off" title="공유본에는 파일이 없어요"' : `href="${enc(p)}" target="_blank"`}><span>${fname(p).split('.').pop().toUpperCase()}</span>${esc(fname(p).replace(/\.(pdf|txt)$/, ''))}</a>`).join('')}</div>`).join('');
   const last = byId[store.get('ml2-last')];
@@ -392,8 +538,7 @@ function route() {
     }
     setTitle(l, sec);
     document.title = `${l.num} ${shortTitle(l)} · 머신러닝2`;
-    const p = LECS[l.idx - 1], n = LECS[l.idx + 1];
-    setNav($('prev'), p); setNav($('next'), n);
+    updatePrevNext();
     const doc = l.slides.length ? [l.slides[0], '슬라이드', '강의 슬라이드 PDF']
       : l.labs.length ? [l.labs[0], '랩 PDF', '랩 슬라이드 PDF']
       : l.assigns.length ? [l.assigns[0], '과제 PDF', '과제 설명 PDF'] : null;
@@ -510,16 +655,49 @@ function setNav(a, l) {
   if (l) { a.href = '#' + l.id; a.removeAttribute('disabled'); a.title = `${l.num} ${shortTitle(l)}`; }
   else { a.removeAttribute('href'); a.setAttribute('disabled', ''); }
 }
+function adjacentLecs(l) {
+  const vis = visibleLecs();
+  let prev = null, next = null;
+  for (const v of vis) {
+    if (v.idx < l.idx) prev = v;
+    else if (v.idx > l.idx) { next = v; break; }
+  }
+  return [prev, next];
+}
+function updatePrevNext() {
+  const [id] = parseHash();
+  const l = byId[id];
+  if (!l) return;
+  const [p, n] = adjacentLecs(l);
+  setNav($('prev'), p);
+  setNav($('next'), n);
+}
 function step(d) {
   const [id] = parseHash();
-  const l = id ? LECS[byId[id].idx + d] : (d > 0 ? LECS[0] : null);
+  if (!id) {
+    const vis = visibleLecs();
+    if (d > 0 && vis.length) location.hash = '#' + vis[0].id;
+    return;
+  }
+  const [p, n] = adjacentLecs(byId[id]);
+  const l = d < 0 ? p : n;
   if (l) location.hash = '#' + l.id;
 }
 
 /* ── 이벤트 ── */
+['sideFilter', 'homeFilter'].forEach(id => {
+  $(id).addEventListener('change', e => {
+    const cb = e.target;
+    if (cb.type !== 'checkbox' || !(cb.value in filters)) return;
+    filters[cb.value] = cb.checked;
+    applyFilterChange();
+  });
+});
+$('filterReset').addEventListener('click', resetFilters);
 $('q').addEventListener('input', e => renderNav(e.target.value));
 $('nav').addEventListener('animationend', e => e.target.classList.remove('tap'));
 $('nav').addEventListener('click', e => {
+  if (e.target.closest('[data-reset-filter]')) { resetFilters(); return; }
   const a = e.target.closest('.secs a');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
@@ -538,6 +716,7 @@ $('q').addEventListener('keydown', e => {
   if (e.key === 'Enter') { const a = $('nav').querySelector('.secs a, .lec > a'); if (a) location.hash = a.getAttribute('href'); }
 });
 $('groups').addEventListener('click', e => {
+  if (e.target.closest('[data-reset-filter]')) { resetFilters(); return; }
   const c = e.target.closest('[data-open]');
   if (c) { e.preventDefault(); if (!SHARE) window.open(enc(c.dataset.open), '_blank'); }
 });
@@ -603,7 +782,7 @@ $('scrim').onclick = () => document.body.classList.remove('drawer');
 function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return false;
   const t = e.target;
-  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return false;
+  if (t && ((t.tagName === 'INPUT' && !['checkbox', 'radio', 'button'].includes(t.type)) || t.tagName === 'TEXTAREA' || t.isContentEditable)) return false;
   if (e.key === '[') step(-1);
   else if (e.key === ']') step(1);
   else if (e.key === '\\') toggleSide();

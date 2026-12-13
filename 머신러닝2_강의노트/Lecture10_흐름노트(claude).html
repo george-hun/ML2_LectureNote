@@ -68,6 +68,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -219,35 +225,35 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">Critical Point의 세 종류 — 극대 · 극소 · Saddle Point</a> (00:01)</li>
-    <li><a href="#sec2">2차 미분과 Hessian — 곡률이 알려 주는 것</a> (03:13)</li>
-    <li><a href="#sec3">딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 (교수님 질문)</a> (05:26)</li>
-    <li><a href="#sec4">지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD"</a> (10:32)</li>
-    <li><a href="#sec5">Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise</a> (15:06)</li>
-    <li><a href="#sec6">약점 ③ — Hessian의 Poor Conditioning과 Condition Number</a> (17:24)</li>
-    <li><a href="#sec7">협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning</a> (21:10)</li>
-    <li><a href="#sec8">Momentum의 아이디어 — 지수적으로 잊으며 누적하기</a> (25:46)</li>
-    <li><a href="#sec9">EWMA — 정의, Smoothing Factor γ, 지수 가중</a> (30:21)</li>
-    <li><a href="#sec10">유효 관측 수 1/(1−γ) — 가중평균, 피자, 무한등비급수 (교수님 질문)</a> (38:57)</li>
-    <li><a href="#sec11">γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값</a> (46:56)</li>
-    <li><a href="#sec12">SGD + Momentum — 세 가지 Form, 하나의 결론</a> (49:55)</li>
-    <li><a href="#sec13">Nesterov Momentum — 먼저 가 보고 기울기 재기</a> (51:21)</li>
-    <li><a href="#sec14">축마다 다른 곡률 — Per-Parameter Adaptive Learning Rate의 동기</a> (55:39)</li>
-    <li><a href="#sec15">AdaGrad와 AdaDelta — 기울기 크기에 반비례하는 Learning Rate</a> (01:00:31)</li>
-    <li><a href="#sec16">RMSprop과 Adam — EWMA 두 개의 조합</a> (01:04:13)</li>
-    <li><a href="#sec17">Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나</a> (01:09:42)</li>
-    <li><a href="#sec18">Learning Rate Scheduling · 초기 Learning Rate · Warm-up</a> (01:14:13)</li>
-    <li><a href="#sec19">2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리</a> (01:20:01)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 2쪽">p.2</span><a href="#sec1">Critical Point의 세 종류 — 극대 · 극소 · Saddle Point</a> (00:01)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 3쪽">p.3</span><a href="#sec2">2차 미분과 Hessian — 곡률이 알려 주는 것</a> (03:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 4쪽">p.4</span><a href="#sec3">딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 (교수님 질문)</a> (05:26)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 5–7쪽">p.5–7</span><a href="#sec4">지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD"</a> (10:32)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 8쪽">p.8</span><a href="#sec5">Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise</a> (15:06)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 9–10쪽">p.9–10</span><a href="#sec6">약점 ③ — Hessian의 Poor Conditioning과 Condition Number</a> (17:24)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 10쪽">p.10</span><a href="#sec7">협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning</a> (21:10)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 11쪽 · 같은 슬라이드가 p.18에 한 번 더 나온다">p.11</span><a href="#sec8">Momentum의 아이디어 — 지수적으로 잊으며 누적하기</a> (25:46)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 12–14쪽">p.12–14</span><a href="#sec9">EWMA — 정의, Smoothing Factor γ, 지수 가중</a> (30:21)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 15쪽">p.15</span><a href="#sec10">유효 관측 수 1/(1−γ) — 가중평균, 피자, 무한등비급수 (교수님 질문)</a> (38:57)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 16–17쪽">p.16–17</span><a href="#sec11">γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값</a> (46:56)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 18–20쪽">p.18–20</span><a href="#sec12">SGD + Momentum — 세 가지 Form, 하나의 결론</a> (49:55)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 21–22쪽">p.21–22</span><a href="#sec13">Nesterov Momentum — 먼저 가 보고 기울기 재기</a> (51:21)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 23–24쪽">p.23–24</span><a href="#sec14">축마다 다른 곡률 — Per-Parameter Adaptive Learning Rate의 동기</a> (55:39)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 25–26쪽">p.25–26</span><a href="#sec15">AdaGrad와 AdaDelta — 기울기 크기에 반비례하는 Learning Rate</a> (01:00:31)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 27–29쪽">p.27–29</span><a href="#sec16">RMSprop과 Adam — EWMA 두 개의 조합</a> (01:04:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 29–31쪽">p.29–31</span><a href="#sec17">Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나</a> (01:09:42)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 32–35쪽">p.32–35</span><a href="#sec18">Learning Rate Scheduling · 초기 Learning Rate · Warm-up</a> (01:14:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 36–41쪽 · p.36–39 2차 최적화는 건너뜀 — 기말 범위 아님">p.36–41</span><a href="#sec19">2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리</a> (01:20:01)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 1–41쪽 · 강의 전체">p.1–41</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
     <li><a href="#exam">🎯 시험 대비 — 손으로 풀고, 간결하게 답하기</a></li>
   </ol>
 </div>
 
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. Critical Point의 세 종류 — 극대 · 극소 · Saddle Point <span class="timestamp">00:01</span></h2>
+<h2 id="sec1">1. Critical Point의 세 종류 — 극대 · 극소 · Saddle Point <span class="timestamp">00:01</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 2쪽">PPT p.2</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>지난 시간의 gradient descent는 기울기가 0인 곳에서 멈춘다. 그런데 기울기가 0인 점은 모두 우리가 찾던 최소점일까?</p>
 
@@ -370,7 +376,7 @@ function closeToggle(btn) {
 <p class="bridge">곡률을 방향마다 재려면 무엇이 필요할까? 그리고 그 곡률은 gradient descent의 한 걸음에 대해 무엇을 알려 줄까? (§2)</p>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. 2차 미분과 Hessian — 곡률이 알려 주는 것 <span class="timestamp">03:13</span></h2>
+<h2 id="sec2">2. 2차 미분과 Hessian — 곡률이 알려 주는 것 <span class="timestamp">03:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 3쪽">PPT p.3</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>여러 방향의 곡률을 한꺼번에 담는 도구는 무엇이고, 그 곡률은 gradient descent의 예측이 얼마나 정확할지에 대해 무엇을 알려 줄까?</p>
 
@@ -509,7 +515,7 @@ gradient descent는 <strong>1차 정보(접선)만 믿고</strong> 걷는다. �
 <p class="bridge">parameter가 수천억 개인 딥러닝의 loss 지형에서는 이 critical point들 중 무엇이 가장 흔할까? (§3)</p>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 (교수님 질문) <span class="timestamp">05:26</span></h2>
+<h2 id="sec3">3. 딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 (교수님 질문) <span class="timestamp">05:26</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 4쪽">PPT p.4</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>parameter 하나가 차원 하나라면, parameter가 많아질수록 critical point는 어떤 종류가 많아질까?</p>
 
@@ -671,7 +677,7 @@ gradient descent는 <strong>1차 정보(접선)만 믿고</strong> 걷는다. �
 
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD" <span class="timestamp">10:32</span></h2>
+<h2 id="sec4">4. 지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD" <span class="timestamp">10:32</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 5–7쪽">PPT p.5–7</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>오늘 개선할 출발점인 SGD는 무엇이었고 왜 쓸 만했을까? 그리고 오늘부터 "SGD"라는 말은 정확히 무엇을 가리킬까?</p>
 
@@ -797,7 +803,7 @@ gradient descent는 <strong>1차 정보(접선)만 믿고</strong> 걷는다. �
 <p class="bridge">naive SGD가 부족한 이유는 무엇일까? 교수님은 세 가지를 든다. (§5)</p>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise <span class="timestamp">15:06</span></h2>
+<h2 id="sec5">5. Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise <span class="timestamp">15:06</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 8쪽">PPT p.8</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>장치 없는 SGD는 어떤 지형에서 멈추고, 왜 걸음마다 흔들릴까?</p>
 
@@ -958,7 +964,7 @@ gradient descent는 <strong>1차 정보(접선)만 믿고</strong> 걷는다. �
 <p class="bridge">셋째 약점의 "poorly conditioned Hessian"은 정확히 무슨 뜻이고, 숫자로는 어떻게 잴까? (§6)</p>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 약점 ③ — Hessian의 Poor Conditioning과 Condition Number <span class="timestamp">17:24</span></h2>
+<h2 id="sec6">6. 약점 ③ — Hessian의 Poor Conditioning과 Condition Number <span class="timestamp">17:24</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 9–10쪽">PPT p.9–10</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>방향마다 곡률이 "얼마나 다른지"를 숫자 하나로 잴 수 있을까? 그 숫자가 크면 gradient descent에 무슨 일이 생길까?</p>
 
@@ -1069,7 +1075,7 @@ condition number κ(H) = 가장 가파르게 휜 방향과 가장 완만하게 �
 
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning <span class="timestamp">21:10</span></h2>
+<h2 id="sec7">7. 협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning <span class="timestamp">21:10</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 10쪽">PPT p.10</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>κ가 큰 지형을 등고선으로 그리면 어떤 모양이고, gradient descent는 그 위에서 왜 지그재그로 느려질까?</p>
 
@@ -1222,7 +1228,7 @@ poor conditioning = <strong>가늘고 긴 협곡</strong>. 기울기는 가파�
 <p class="bridge">첫 번째 갈래인 momentum은 과거의 기울기를 어떻게 써서 지그재그를 누그러뜨릴까? (§8)</p>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Momentum의 아이디어 — 지수적으로 잊으며 누적하기 <span class="timestamp">25:46</span></h2>
+<h2 id="sec8">8. Momentum의 아이디어 — 지수적으로 잊으며 누적하기 <span class="timestamp">25:46</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 11쪽 · 같은 슬라이드가 p.18에 한 번 더 나온다">PPT p.11</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>지금 기울기 하나가 아니라 지나온 기울기들을 모아 쓰면, 협곡의 지그재그와 noise는 어떻게 달라질까?</p>
 
@@ -1346,7 +1352,7 @@ momentum = 과거 기울기의 <strong>지수적으로 감쇠하는 이동 평�
 <p class="bridge">"지수적으로 감쇠하는 이동 평균"을 식으로 쓰면 어떻게 될까? 그 안의 γ는 무엇을 조절할까? (§9)</p>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. EWMA — 정의, Smoothing Factor γ, 지수 가중 <span class="timestamp">30:21</span></h2>
+<h2 id="sec9">9. EWMA — 정의, Smoothing Factor γ, 지수 가중 <span class="timestamp">30:21</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 12–14쪽">PPT p.12–14</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>"지수적으로 감쇠하는 이동 평균"은 식으로 어떻게 쓰고, γ 하나가 어떻게 "얼마나 오래 기억할지"를 정할까?</p>
 
@@ -1522,7 +1528,7 @@ EWMA: <strong>vₜ = γ·vₜ₋₁ + (1 − γ)·gₜ</strong> (v₁ = g₁). �
 
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 유효 관측 수 1/(1−γ) — 가중평균, 피자, 무한등비급수 (교수님 질문) <span class="timestamp">38:57</span></h2>
+<h2 id="sec10">10. 유효 관측 수 1/(1−γ) — 가중평균, 피자, 무한등비급수 (교수님 질문) <span class="timestamp">38:57</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 15쪽">PPT p.15</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>EWMA는 대략 최근 몇 개의 기울기를 평균 내는 셈일까? 그 "몇 개"를 γ로 바로 계산할 수 있을까?</p>
 
@@ -1698,7 +1704,7 @@ EWMA는 <strong>가중평균</strong>이고, 분모 1 + γ + γ² + ⋯ = <stron
 <p class="bridge">그렇다면 γ를 크게 잡으면 무엇을 얻고 무엇을 잃을까? 그리고 처음 몇 걸음의 EWMA는 믿을 만할까? (§11)</p>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값 <span class="timestamp">46:56</span></h2>
+<h2 id="sec11">11. γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값 <span class="timestamp">46:56</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 16–17쪽">PPT p.16–17</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>γ를 크게 잡으면 무엇을 얻고 무엇을 잃을까? 그리고 EWMA의 처음 몇 걸음은 왜 따로 고쳐 줘야 할까?</p>
 
@@ -1843,7 +1849,7 @@ EWMA는 <strong>가중평균</strong>이고, 분모 1 + γ + γ² + ⋯ = <stron
 <p class="bridge">EWMA를 기울기에 쓰면 SGD + momentum이 된다. 슬라이드에는 form이 세 개나 있는데, 무엇을 기억하면 될까? (§12)</p>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. SGD + Momentum — 세 가지 Form, 하나의 결론 <span class="timestamp">49:55</span></h2>
+<h2 id="sec12">12. SGD + Momentum — 세 가지 Form, 하나의 결론 <span class="timestamp">49:55</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 18–20쪽">PPT p.18–20</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>EWMA를 기울기에 쓰면 parameter는 어떻게 업데이트될까? 슬라이드의 세 form 중 무엇을 외워야 할까?</p>
 
@@ -1913,7 +1919,7 @@ EWMA는 <strong>가중평균</strong>이고, 분모 1 + γ + γ² + ⋯ = <stron
 
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Nesterov Momentum — 먼저 가 보고 기울기 재기 <span class="timestamp">51:21</span></h2>
+<h2 id="sec13">13. Nesterov Momentum — 먼저 가 보고 기울기 재기 <span class="timestamp">51:21</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 21–22쪽">PPT p.21–22</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>velocity가 어차피 우리를 앞으로 데려갈 텐데, 기울기를 꼭 지금 자리에서 재야 할까?</p>
 
@@ -2078,7 +2084,7 @@ Nesterov = <strong>velocity를 먼저 적용한 look-ahead 위치 θ + γv에서
 <p class="bridge">momentum은 모든 방향에 같은 learning rate를 쓴다. 그런데 축마다 곡률이 다르다면, Hessian 없이 축마다 다르게 걸을 수는 없을까? (§14)</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. 축마다 다른 곡률 — Per-Parameter Adaptive Learning Rate의 동기 <span class="timestamp">55:39</span></h2>
+<h2 id="sec14">14. 축마다 다른 곡률 — Per-Parameter Adaptive Learning Rate의 동기 <span class="timestamp">55:39</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 23–24쪽">PPT p.23–24</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>방향(= parameter)마다 곡률이 다르다면, 곡률을 계산하지 않고도 방향마다 보폭을 다르게 줄 수 있을까?</p>
 
@@ -2212,7 +2218,7 @@ Hessian 없이 곡률 문제를 푸는 번역은 <strong>"곡률이 큰 방향" 
 <p class="bridge">"기울기 크기에 반비례하는 learning rate"를 가장 단순하게 식으로 쓰면 어떻게 될까? (§15)</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. AdaGrad와 AdaDelta — 기울기 크기에 반비례하는 Learning Rate <span class="timestamp">01:00:31</span></h2>
+<h2 id="sec15">15. AdaGrad와 AdaDelta — 기울기 크기에 반비례하는 Learning Rate <span class="timestamp">01:00:31</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 25–26쪽">PPT p.25–26</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>"기울기가 크면 천천히, 작으면 빠르게"를 가장 단순한 식으로 쓰면 무엇이 되고, 그 식은 어디서 문제가 생길까?</p>
 
@@ -2336,7 +2342,7 @@ AdaGrad: <strong>αⱼ = α / √(Σ gⱼ²)</strong>. 가파른 방향은 늦�
 
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. RMSprop과 Adam — EWMA 두 개의 조합 <span class="timestamp">01:04:13</span></h2>
+<h2 id="sec16">16. RMSprop과 Adam — EWMA 두 개의 조합 <span class="timestamp">01:04:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 27–29쪽">PPT p.27–29</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>AdaGrad의 누적을 EWMA로 바꾸면 무엇이 되고, 거기에 momentum까지 더하면 무엇이 될까?</p>
 
@@ -2522,7 +2528,7 @@ RMSprop = AdaGrad의 누적을 <strong>EWMA</strong>로 바꾼 것(유일한 차
 <p class="bridge">이 optimizer들을 같은 지형에 풀어 놓으면 실제로 누가 어떻게 움직일까? 특히 saddle point에서는? (§17)</p>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나 <span class="timestamp">01:09:42</span></h2>
+<h2 id="sec17">17. Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나 <span class="timestamp">01:09:42</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 29–31쪽">PPT p.29–31</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>오늘 배운 optimizer들을 같은 지형에 풀어 놓으면 누가 빠르고 누가 튈까? saddle point에서는 누가 빠져나오고, 왜 그럴까?</p>
 
@@ -2693,7 +2699,7 @@ saddle point 탈출: SGD는 기울기 ≈ 0이라 <strong>갇히고</strong>, mo
 
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. Learning Rate Scheduling · 초기 Learning Rate · Warm-up <span class="timestamp">01:14:13</span></h2>
+<h2 id="sec18">18. Learning Rate Scheduling · 초기 Learning Rate · Warm-up <span class="timestamp">01:14:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 32–35쪽">PPT p.32–35</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>모든 optimizer가 공유하는 global learning rate를 학습 내내 고정해야 할까? 처음 값은 어떻게 정하고, 너무 크면 어떻게 할까?</p>
 
@@ -2925,7 +2931,7 @@ global learning rate도 고정할 필요가 없다. <strong>plateau에서 ÷10(�
 <p class="bridge">슬라이드에는 아직 2차 최적화(Newton 등)가 남아 있다. 시험에 나올까? 그리고 실제로는 어떤 optimizer로 시작하면 될까? (§19)</p>
 
 <!-- ============ SECTION 19 ============ -->
-<h2 id="sec19">19. 2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리 <span class="timestamp">01:20:01</span></h2>
+<h2 id="sec19">19. 2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리 <span class="timestamp">01:20:01</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 36–41쪽 · p.36–39 2차 최적화는 건너뜀 — 기말 범위 아님">PPT p.36–41</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>남은 슬라이드의 2차 최적화는 공부해야 할까? 실제로는 무엇으로 시작하면 되고, 오늘 강의는 한 줄로 어떻게 정리될까?</p>
 
@@ -3069,7 +3075,7 @@ global learning rate도 고정할 필요가 없다. <strong>plateau에서 ÷10(�
 
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 01:24:25</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 01:24:25</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 1–41쪽 · 강의 전체">PPT p.1–41</span></h2>
 
 <p>84분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드)이 함께 흘러갔다. 본문 곳곳에 그 순간의 슬라이드를 🖥️ 박스로 끼워 넣었지만, 마지막으로 어느 슬라이드가 강의 시간축의 어디에 있었는지, 교수님이 질문을 던지고 기다린 순간이 어디였는지 한눈에 정리한다. <strong>그림 13 읽는 법</strong> — 행 하나가 본문의 절 하나다. 가로 막대의 위치와 길이가 그 절이 차지한 시간이고, 색은 이야기의 갈래다(파랑 = critical point와 지형, 회색 = 복습 · 범위 밖, 보라 = naive SGD의 약점, 주황 = 해법 ① momentum · EWMA, 청록 = 해법 ② adaptive LR · Adam, 빨강 = learning rate 일정). 가운데 열이 그때 화면의 슬라이드 번호이고, 아래 시간축의 빨간 삼각형 두 개가 교수님이 질문을 던지고 기다린 순간이다.</p>
 

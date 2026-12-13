@@ -68,6 +68,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -222,34 +228,34 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다</a> (00:02)</li>
-    <li><a href="#sec2">XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기</a> (02:18)</li>
-    <li><a href="#sec3">손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words</a> (03:48)</li>
-    <li><a href="#sec4">Representation Learning — φ를 찾는 일이 곧 딥러닝</a> (06:37)</li>
-    <li><a href="#sec5">φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나</a> (07:54)</li>
-    <li><a href="#sec6">깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것"</a> (09:57)</li>
-    <li><a href="#sec7">뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b)</a> (11:16)</li>
-    <li><a href="#sec8">구조 입히기 — 층 · Feedforward · 세 구성요소</a> (14:10)</li>
-    <li><a href="#sec9">입력층과 출력층 — 출력층은 "이미 배운 것"</a> (15:51)</li>
-    <li><a href="#sec10">Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다</a> (18:48)</li>
-    <li><a href="#sec11">DAG · Fully Connected · MLP — 함수의 합성과 Modularity</a> (20:49)</li>
-    <li><a href="#sec12">다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화</a> (24:17)</li>
-    <li><a href="#sec13">Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든</a> (28:34)</li>
-    <li><a href="#sec14">Overfitting → Regularization — "자유는 주되 단순하게"</a> (30:55)</li>
-    <li><a href="#sec15">Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient</a> (36:28)</li>
-    <li><a href="#sec16">Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout)</a> (39:32)</li>
-    <li><a href="#sec17">도함수(건너뛰었지만 필수)와 실전 조언</a> (45:25)</li>
-    <li><a href="#sec18">다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게?</a> (47:13)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 2–3쪽">p.2–3</span><a href="#sec1">ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다</a> (00:02)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 4–6쪽">p.4–6</span><a href="#sec2">XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기</a> (02:18)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 7–9쪽">p.7–9</span><a href="#sec3">손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words</a> (03:48)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 10–13쪽">p.10–13</span><a href="#sec4">Representation Learning — φ를 찾는 일이 곧 딥러닝</a> (06:37)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 14–16쪽">p.14–16</span><a href="#sec5">φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나</a> (07:54)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 17–19쪽">p.17–19</span><a href="#sec6">깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것"</a> (09:57)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 20–25쪽">p.20–25</span><a href="#sec7">뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b)</a> (11:16)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 26–28쪽">p.26–28</span><a href="#sec8">구조 입히기 — 층 · Feedforward · 세 구성요소</a> (14:10)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 29–33쪽">p.29–33</span><a href="#sec9">입력층과 출력층 — 출력층은 "이미 배운 것"</a> (15:51)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 34쪽">p.34</span><a href="#sec10">Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다</a> (18:48)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 35–37쪽">p.35–37</span><a href="#sec11">DAG · Fully Connected · MLP — 함수의 합성과 Modularity</a> (20:49)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 38–40쪽">p.38–40</span><a href="#sec12">다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화</a> (24:17)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 41–42쪽">p.41–42</span><a href="#sec13">Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든</a> (28:34)</li>
+    <li><span class="ppt-pg none" title="이번 PDF에 없는 이전 강의 슬라이드(Lecture 5 p.4 · Lecture 9 p.6)를 띄운 것으로 추정">이전 강의</span><a href="#sec14">Overfitting → Regularization — "자유는 주되 단순하게"</a> (30:55)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 43–44쪽">p.43–44</span><a href="#sec15">Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient</a> (36:28)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 45–47쪽">p.45–47</span><a href="#sec16">Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout)</a> (39:32)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 48–51쪽">p.48–51</span><a href="#sec17">도함수(건너뛰었지만 필수)와 실전 조언</a> (45:25)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 52쪽">p.52</span><a href="#sec18">다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게?</a> (47:13)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 1–52쪽 · 강의 전체">p.1–52</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
     <li><a href="#exam">🎯 시험 대비</a></li>
   </ol>
 </div>
 
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다 <span class="timestamp">00:02</span></h2>
+<h2 id="sec1">1. ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다 <span class="timestamp">00:02</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 2–3쪽">PPT p.2–3</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>새 주제 deep neural network는 학기 초에 그린 "머신러닝 1-2-3"의 어느 칸을 채우는 이야기일까?</p>
 
@@ -359,7 +365,7 @@ function closeToggle(btn) {
 <p class="bridge">feature가 좋으면 무엇이 달라지길래 첫 칸이 그렇게 중요할까? (§2)</p>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기 <span class="timestamp">02:18</span></h2>
+<h2 id="sec2">2. XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기 <span class="timestamp">02:18</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 4–6쪽">PPT p.4–6</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>직선 하나로는 절대 나눌 수 없는 데이터도, feature를 바꾸면 직선 하나로 나눌 수 있을까?</p>
 
@@ -521,7 +527,7 @@ function closeToggle(btn) {
 <p class="bridge">딥러닝 이전에는 사람이 φ를 어떻게 설계했고, 그 방식은 어디서 막혔을까? (§3)</p>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words <span class="timestamp">03:48</span></h2>
+<h2 id="sec3">3. 손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words <span class="timestamp">03:48</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 7–9쪽">PPT p.7–9</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>이미지에서 "좋은 φ"를 사람이 직접 만든다면 무엇을 세야 할까? 그리고 그 방식은 왜 충분하지 않을까?</p>
 
@@ -689,7 +695,7 @@ function closeToggle(btn) {
 <p class="bridge">φ를 데이터에서 배우는 분야를 무엇이라 부르고, 딥러닝은 그 안에서 어디에 있을까? (§4)</p>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. Representation Learning — φ를 찾는 일이 곧 딥러닝 <span class="timestamp">06:37</span></h2>
+<h2 id="sec4">4. Representation Learning — φ를 찾는 일이 곧 딥러닝 <span class="timestamp">06:37</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 10–13쪽">PPT p.10–13</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>선형 모델은 그대로 두고 그 앞의 φ만 데이터에서 찾는다면, 그 일은 머신러닝 안에서 어떤 분야이고 딥러닝은 어디에 들어갈까?</p>
 
@@ -794,7 +800,7 @@ function closeToggle(btn) {
 
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나 <span class="timestamp">07:54</span></h2>
+<h2 id="sec5">5. φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나 <span class="timestamp">07:54</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 14–16쪽">PPT p.14–16</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>"φ를 학습한다"를 식으로 쓰면 어떻게 될까? 그리고 그 φ는 왜 반드시 비선형이어야 할까?</p>
 
@@ -933,7 +939,7 @@ function closeToggle(btn) {
 <p class="bridge">한 층으로 φ를 배울 수 있다면, 그 φ 위에 또 φ를 쌓으면 어떨까? 쌓은 층들은 무엇이라 부를까? (§6)</p>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것" <span class="timestamp">09:57</span></h2>
+<h2 id="sec6">6. 깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것" <span class="timestamp">09:57</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 17–19쪽">PPT p.17–19</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>"deep"은 무엇이 깊다는 뜻이고, 왜 층을 더 쌓을까? 쌓은 층들은 어떤 기호로 부를까?</p>
 
@@ -1039,7 +1045,7 @@ function closeToggle(btn) {
 <p class="bridge">이 층들을 왜 "neural" network라고 부를까? 층 안의 unit 하나는 정확히 무슨 계산을 할까? (§7)</p>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b) <span class="timestamp">11:16</span></h2>
+<h2 id="sec7">7. 뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b) <span class="timestamp">11:16</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 20–25쪽">PPT p.20–25</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>인공 뉴런 하나는 실제로 무슨 계산을 할까? 그리고 "neural"이라는 이름만큼 뇌를 닮아야 할까?</p>
 
@@ -1173,7 +1179,7 @@ function closeToggle(btn) {
 <p class="bridge">unit 하나의 식은 얻었다. 이 unit들을 어떻게 연결해야 컴퓨터로 다룰 수 있을까? (§8)</p>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. 구조 입히기 — 층 · Feedforward · 세 구성요소 <span class="timestamp">14:10</span></h2>
+<h2 id="sec8">8. 구조 입히기 — 층 · Feedforward · 세 구성요소 <span class="timestamp">14:10</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 26–28쪽">PPT p.26–28</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>뇌처럼 제멋대로 연결된 뉴런은 왜 곤란하고, 우리는 어떤 구조를 대신 줄까?</p>
 
@@ -1281,7 +1287,7 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 입력층과 출력층 — 출력층은 "이미 배운 것" <span class="timestamp">15:51</span></h2>
+<h2 id="sec9">9. 입력층과 출력층 — 출력층은 "이미 배운 것" <span class="timestamp">15:51</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 29–33쪽">PPT p.29–33</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>입력층에는 데이터를 어떤 모양으로 넣어야 하고, 출력층에서는 무엇을 할까? 둘 중 새로 배울 것이 있을까?</p>
 
@@ -1443,7 +1449,7 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 <p class="bridge">그럼 유일하게 새로운 hidden layer 안에서는 정확히 무슨 일이 일어날까? (§10)</p>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다 <span class="timestamp">18:48</span></h2>
+<h2 id="sec10">10. Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다 <span class="timestamp">18:48</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 34쪽">PPT p.34</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>hidden layer의 unit 하나, 그리고 층 전체를 첨자까지 정확히 식으로 쓰면 어떻게 될까?</p>
 
@@ -1549,7 +1555,7 @@ Hidden unit = 이전 층 전체에서 <strong>fan-in</strong>으로 모아 wᵀa
 <p class="bridge">층 하나를 식으로 썼다. 이 층들을 이은 네트워크 전체는 어떤 성질을 가질까? (§11)</p>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. DAG · Fully Connected · MLP — 함수의 합성과 Modularity <span class="timestamp">20:49</span></h2>
+<h2 id="sec11">11. DAG · Fully Connected · MLP — 함수의 합성과 Modularity <span class="timestamp">20:49</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 35–37쪽">PPT p.35–37</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층들을 이은 네트워크 전체를 그래프로, 연결 방식으로, 함수로 보면 각각 무엇이라 부르고, 그 관점은 무엇을 알려 줄까?</p>
 
@@ -1705,7 +1711,7 @@ Feedforward network는 <strong>DAG</strong>(loop · feedback 없음, a⁽⁰⁾ 
 <p class="bridge">합성 함수 관점을 §4의 feature learning 관점과 겹치면 무엇이 보일까? (§12)</p>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. 다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화 <span class="timestamp">24:17</span></h2>
+<h2 id="sec12">12. 다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화 <span class="timestamp">24:17</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 38–40쪽">PPT p.38–40</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>MLP 전체를 "feature map + 선형 모델"로 읽을 수 있을까? 그렇다면 네트워크가 배운 feature를 직접 들여다볼 수 있을까?</p>
 
@@ -1983,7 +1989,7 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든 <span class="timestamp">28:34</span></h2>
+<h2 id="sec13">13. Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든 <span class="timestamp">28:34</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 41–42쪽">PPT p.41–42</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>층을 하나보다 많이 쌓으면 정말 선형 층 하나보다 나을까? 무엇이 그 차이를 만들까?</p>
 
@@ -2093,7 +2099,7 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 <p class="bridge">어떤 함수든 배울 수 있다면 좋은 일만 있을까? 교수님은 바로 그 자신감을 겨냥한 질문을 던진다. (§14)</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Overfitting → Regularization — "자유는 주되 단순하게" <span class="timestamp">30:55</span></h2>
+<h2 id="sec14">14. Overfitting → Regularization — "자유는 주되 단순하게" <span class="timestamp">30:55</span> <span class="ppt-pg-h none" title="이번 PDF에 없는 이전 강의 슬라이드(Lecture 5 p.4 · Lecture 9 p.6)를 띄운 것으로 추정">이전 강의</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>무엇이든 배울 수 있는 모델에는 어떤 위험이 따르고, 그 자유를 빼앗지 않고 위험만 막으려면 어떻게 해야 할까?</p>
 
@@ -2306,7 +2312,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 <p class="bridge">이제 원래 이야기로 돌아간다. 그렇게 중요한 비선형 activation으로는 구체적으로 어떤 함수를 써야 할까? (§15)</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient <span class="timestamp">36:28</span></h2>
+<h2 id="sec15">15. Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient <span class="timestamp">36:28</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 43–44쪽">PPT p.43–44</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>딥러닝 초창기에 쓰던 sigmoid와 tanh는 왜 hidden layer에서 물러났을까? 그런데 왜 sigmoid는 아직도 쓰일까?</p>
 
@@ -2562,7 +2568,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout) <span class="timestamp">39:32</span></h2>
+<h2 id="sec16">16. Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout) <span class="timestamp">39:32</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 45–47쪽">PPT p.45–47</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>실전의 기본 activation인 ReLU는 왜 좋고, 어떤 약점이 있으며, 변형들은 그 약점을 어떻게 고칠까?</p>
 
@@ -2853,7 +2859,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 <p class="bridge">activation을 고를 때 "미분이 쉬운가"도 중요하다. 학습은 gradient로 하기 때문이다. 그럼 지금 당장 무엇을 쓰면 될까? (§17)</p>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. 도함수(건너뛰었지만 필수)와 실전 조언 <span class="timestamp">45:25</span></h2>
+<h2 id="sec17">17. 도함수(건너뛰었지만 필수)와 실전 조언 <span class="timestamp">45:25</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 48–51쪽">PPT p.48–51</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>activation의 도함수는 왜 알아야 하고, 지금 이 강좌에서 hidden layer에는 무엇을 쓰라는 걸까?</p>
 
@@ -2977,7 +2983,7 @@ activation의 도함수(σ′ = σ(1 − σ), tanh′ = 1 − tanh², ReLU′ = 
 <p class="bridge">모델 쪽 이야기는 끝났다. 남은 것은 ML 1-2-3의 셋째 칸, optimization이다. 수많은 parameter의 gradient를 어떻게 구할까? (§18)</p>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게? <span class="timestamp">47:13</span></h2>
+<h2 id="sec18">18. 다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게? <span class="timestamp">47:13</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 52쪽">PPT p.52</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>parameter가 수십억 개이고 층층이 얽혀 있다면, gradient descent에 필요한 도함수를 어떻게 계산할까?</p>
 
@@ -3113,7 +3119,7 @@ activation의 도함수(σ′ = σ(1 − σ), tanh′ = 1 − tanh², ReLU′ = 
 
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 51:41</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 51:41</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 1–52쪽 · 강의 전체">PPT p.1–52</span></h2>
 
 <p>52분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드 52장, 그리고 잠깐 다시 띄운 것으로 보이는 이전 강의 슬라이드 두 장)이 함께 흘러갔다. 강의는 네 덩어리와 예고 하나로 나뉜다. <strong>왜 feature를 학습하나</strong>(손 설계 φ의 한계 → representation learning), <strong>feedforward network의 구조</strong>(비선형 φ → 층 → 뉴런 → 입력 · hidden · 출력 → MLP → "nothing new"), <strong>표현력과 규제</strong>(비선형이면 universal approximator → 그래서 regularization), <strong>activation 함수</strong>(sigmoid · tanh의 포화 → ReLU 가족 → 실전 조언), 그리고 <strong>다음 질문</strong>(수많은 parameter의 gradient)이다. 아래 두 그림이 시간 순서와 논리 순서를 한 장씩 보여 준다.</p>
 

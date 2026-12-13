@@ -68,6 +68,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -216,33 +222,34 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
+  <p class="toc-note">PPT 쪽은 PDF 쪽 번호다. 이 PDF(인쇄본)에는 원래 14번 슬라이드가 빠져 있어서, 14쪽부터는 슬라이드 모서리 번호와 본문의 "슬라이드 N"이 PDF 쪽보다 1 크다.</p>
   <ol>
-    <li><a href="#sec1">도입 — 머신러닝 3단계의 마지막 칸, Optimization</a> (00:04)</li>
-    <li><a href="#sec2">Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리</a> (01:39)</li>
-    <li><a href="#sec3">오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss</a> (03:05)</li>
-    <li><a href="#sec4">일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴</a> (04:47)</li>
-    <li><a href="#sec5">Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape</a> (06:47)</li>
-    <li><a href="#sec6">Random Search — 왜 "나쁜 아이디어"인가</a> (08:30)</li>
-    <li><a href="#sec7">해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용</a> (09:31)</li>
-    <li><a href="#sec8">Gradient Descent — 반복해서 조금씩 내려가기</a> (11:40)</li>
-    <li><a href="#sec9">초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문)</a> (12:35)</li>
-    <li><a href="#sec10">초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유</a> (17:15)</li>
-    <li><a href="#sec11">Steepest Descent — 기울기의 부호와 이동 방향</a> (19:20)</li>
-    <li><a href="#sec12">Update Rule과 Learning Rate α — 느림 · 진동 · 발산</a> (21:44)</li>
-    <li><a href="#sec13">Training Curve로 진단하기 — 곡선 모양이 알려 주는 α</a> (25:09)</li>
-    <li><a href="#sec14">Batch GD → Stochastic GD — 전체 vs 한 개</a> (26:52)</li>
-    <li><a href="#sec15">Mini-batch Gradient Descent — 양 극단 사이의 균형</a> (30:34)</li>
-    <li><a href="#sec16">큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문)</a> (32:22)</li>
-    <li><a href="#sec17">전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다</a> (36:02)</li>
-    <li><a href="#sec18">Epoch — 데이터셋을 한 바퀴</a> (39:24)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg none" title="슬라이드를 넘기기 전, 학기 첫 주의 &#x27;머신러닝 3단계&#x27; 지도를 말로 다시 꺼낸 도입">슬라이드 없음</span><a href="#sec1">도입 — 머신러닝 3단계의 마지막 칸, Optimization</a> (00:04)</li>
+    <li><span class="ppt-pg none" title="슬라이드를 넘기기 전 말로 설명 (Occam&#x27;s razor 문구는 p.6에 나온다)">슬라이드 없음</span><a href="#sec2">Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리</a> (01:39)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 2–5쪽">p.2–5</span><a href="#sec3">오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss</a> (03:05)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 6–7쪽">p.6–7</span><a href="#sec4">일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴</a> (04:47)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 8–9쪽">p.8–9</span><a href="#sec5">Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape</a> (06:47)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 10쪽">p.10</span><a href="#sec6">Random Search — 왜 "나쁜 아이디어"인가</a> (08:30)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 10–12쪽">p.10–12</span><a href="#sec7">해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용</a> (09:31)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec8">Gradient Descent — 반복해서 조금씩 내려가기</a> (11:40)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec9">초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문)</a> (12:35)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec10">초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유</a> (17:15)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13–14쪽 · 슬라이드 모서리 번호는 15 (14쪽부터 +1)">p.13–14</span><a href="#sec11">Steepest Descent — 기울기의 부호와 이동 방향</a> (19:20)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 14–15쪽 · 슬라이드 모서리 번호는 15–16">p.14–15</span><a href="#sec12">Update Rule과 Learning Rate α — 느림 · 진동 · 발산</a> (21:44)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 16쪽 · 슬라이드 모서리 번호는 17">p.16</span><a href="#sec13">Training Curve로 진단하기 — 곡선 모양이 알려 주는 α</a> (25:09)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 17–18쪽 · 슬라이드 모서리 번호는 18–19">p.17–18</span><a href="#sec14">Batch GD → Stochastic GD — 전체 vs 한 개</a> (26:52)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">p.19</span><a href="#sec15">Mini-batch Gradient Descent — 양 극단 사이의 균형</a> (30:34)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">p.19</span><a href="#sec16">큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문)</a> (32:22)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 20쪽 · 슬라이드 모서리 번호는 21">p.20</span><a href="#sec17">전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다</a> (36:02)</li>
+    <li><span class="ppt-pg none" title="마지막 2분은 슬라이드 없이 화면에 직접 그리며 설명">판서</span><a href="#sec18">Epoch — 데이터셋을 한 바퀴</a> (39:24)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 1–20쪽 · 슬라이드 모서리 번호는 15–21 (14쪽부터 +1) · 강의 전체">p.1–20</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
     <li><a href="#exam">🎯 시험 대비 — 손으로 풀고, 간결하게 답하기</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 도입 — 머신러닝 3단계의 마지막 칸, Optimization <span class="timestamp">00:04</span></h2>
+<h2 id="sec1">1. 도입 — 머신러닝 3단계의 마지막 칸, Optimization <span class="timestamp">00:04</span> <span class="ppt-pg-h none" title="슬라이드를 넘기기 전, 학기 첫 주의 &#x27;머신러닝 3단계&#x27; 지도를 말로 다시 꺼낸 도입">슬라이드 없음</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>오늘 배우는 optimization은 지금까지 배운 것들 사이 어디에 들어가는 이야기일까?</p>
 
@@ -365,7 +372,7 @@ function closeToggle(btn) {
 <p class="bridge">hypothesis class를 직선으로 못 박지 않고 "현명하게" 고르는 방법은 무엇이었을까? (§2)</p>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리 <span class="timestamp">01:39</span></h2>
+<h2 id="sec2">2. Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리 <span class="timestamp">01:39</span> <span class="ppt-pg-h none" title="슬라이드를 넘기기 전 말로 설명 (Occam&#x27;s razor 문구는 p.6에 나온다)">슬라이드 없음</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>모델을 직선으로 못 박지 않으면서도 지나치게 복잡해지지 않게 하려면, 함수를 어떤 기준으로 골라야 할까?</p>
 
@@ -457,7 +464,7 @@ function closeToggle(btn) {
 <p class="bridge">이제 지도의 마지막 칸이다. 이렇게 만든 loss들을 실제로 어떻게 최소화할까? (§3)</p>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss <span class="timestamp">03:05</span></h2>
+<h2 id="sec3">3. 오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss <span class="timestamp">03:05</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 2–5쪽">PPT p.2–5</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>loss function은 여러 개 만들었는데, 그걸 최소화하는 W는 어떻게 찾을까? 먼저 최소화해야 할 loss들이 어떻게 생겼는지부터 다시 본다.</p>
 
@@ -670,7 +677,7 @@ function closeToggle(btn) {
 <p class="bridge">SVM, logistic regression, softmax의 loss를 하나의 일반형으로 묶으면 어떤 모양일까? (§4)</p>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴 <span class="timestamp">04:47</span></h2>
+<h2 id="sec4">4. 일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴 <span class="timestamp">04:47</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 6–7쪽">PPT p.6–7</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>SVM, logistic regression, softmax의 loss를 하나로 묶으면 어떤 모양일까? 거기 붙는 regularization은 무슨 일을 할까?</p>
 
@@ -833,7 +840,7 @@ regularization은 이름이 셋(Occam's razor · prior knowledge · 노이즈 �
 <p class="bridge">이 일반형 𝒥를 최소화하는 W는 1학년 미적분처럼 "미분 = 0"으로 찾을 수 있을까? (§5)</p>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape <span class="timestamp">06:47</span></h2>
+<h2 id="sec5">5. Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape <span class="timestamp">06:47</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 8–9쪽">PPT p.8–9</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>지금까지 만든 loss들을 1학년 미적분처럼 "미분해서 0으로 놓기"로 풀 수 있을까?</p>
 
@@ -997,7 +1004,7 @@ regularization은 이름이 셋(Occam's razor · prior knowledge · 노이즈 �
 <p class="bridge">방정식을 풀 수 없다면, 아무 W나 넣어 보고 가장 나은 것을 고르면 되지 않을까? (§6)</p>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. Random Search — 왜 "나쁜 아이디어"인가 <span class="timestamp">08:30</span></h2>
+<h2 id="sec6">6. Random Search — 왜 "나쁜 아이디어"인가 <span class="timestamp">08:30</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 10쪽">PPT p.10</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>방정식을 풀 수 없다면, 아무 W나 많이 넣어 보고 가장 나은 것을 고르면 되지 않을까?</p>
 
@@ -1107,7 +1114,7 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 <p class="bridge">그 "관계", 즉 기울기는 어떻게 계산할까? 우리가 이미 아는 미분 방법부터 정리한다. (§7)</p>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용 <span class="timestamp">09:31</span></h2>
+<h2 id="sec7">7. 해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용 <span class="timestamp">09:31</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 10–12쪽">PPT p.10–12</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>기울기는 어떻게 계산할까? 그리고 그 기울기를 0으로 놓고 한 번에 푸는 방법은 왜 쓰지 않을까?</p>
 
@@ -1315,7 +1322,7 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 <p class="bridge">방정식을 풀지 않고 기울기만으로 최소점을 찾아가는 방법, gradient descent는 어떻게 움직일까? (§8)</p>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Gradient Descent — 반복해서 조금씩 내려가기 <span class="timestamp">11:40</span></h2>
+<h2 id="sec8">8. Gradient Descent — 반복해서 조금씩 내려가기 <span class="timestamp">11:40</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>방정식을 풀지 않고 어떻게 loss의 최소점을 찾아갈까?</p>
 
@@ -1420,7 +1427,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p class="bridge">첫 번째 질문부터. 출발점은 무작위로 정하되 왜 하필 0 근처의 작은 값일까? (§9)</p>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문) <span class="timestamp">12:35</span></h2>
+<h2 id="sec9">9. 초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문) <span class="timestamp">12:35</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>gradient descent는 어딘가에서 출발해야 한다. 출발점은 무작위로 정하되 보통 <strong>0 근처의 작은 값</strong>으로 잡는다. 왜 하필 0 근처일까?</p>
 
@@ -1590,7 +1597,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p class="bridge">작게 잡는 이유는 알았다. 그럼 이런 "왜?" 질문에는 어떻게 답해야 하고, 왜 <strong>정확히 0</strong>에서는 출발하지 않을까? (§10)</p>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유 <span class="timestamp">17:15</span></h2>
+<h2 id="sec10">10. 초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유 <span class="timestamp">17:15</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>"왜 이렇게 설계하지?"라는 질문에는 무엇을 떠올려 답해야 할까? 그리고 작게 잡는다면서 왜 정확히 0은 안 될까?</p>
 
@@ -1727,7 +1734,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p class="bridge">출발점을 정했다. 이제 그 자리에서 어느 쪽으로 움직여야 loss가 줄어들까? (§11)</p>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. Steepest Descent — 기울기의 부호와 이동 방향 <span class="timestamp">19:20</span></h2>
+<h2 id="sec11">11. Steepest Descent — 기울기의 부호와 이동 방향 <span class="timestamp">19:20</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13–14쪽 · 슬라이드 모서리 번호는 15 (14쪽부터 +1)">PPT p.13–14</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>출발점에서 어느 쪽으로 움직여야 loss가 줄어들까? 기울기의 부호는 그 방향을 어떻게 알려 줄까?</p>
 
@@ -1851,7 +1858,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p class="bridge">방향은 정해졌다. 그럼 한 번에 얼마나 움직여야 할까? (§12)</p>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. Update Rule과 Learning Rate α — 느림 · 진동 · 발산 <span class="timestamp">21:44</span></h2>
+<h2 id="sec12">12. Update Rule과 Learning Rate α — 느림 · 진동 · 발산 <span class="timestamp">21:44</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 14–15쪽 · 슬라이드 모서리 번호는 15–16">PPT p.14–15</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>기울기의 반대 방향으로 간다면, 한 걸음의 크기는 얼마로 해야 할까? 너무 작거나 너무 크면 무슨 일이 생길까?</p>
 
@@ -2035,7 +2042,7 @@ learning rate α는 <strong>보폭</strong>이다. 너무 작으면 느리고(sl
 <p class="bridge">learning rate에 정답이 없다면, 지금 고른 α가 좋은지는 어떻게 알 수 있을까? (§13)</p>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Training Curve로 진단하기 — 곡선 모양이 알려 주는 α <span class="timestamp">25:09</span></h2>
+<h2 id="sec13">13. Training Curve로 진단하기 — 곡선 모양이 알려 주는 α <span class="timestamp">25:09</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 16쪽 · 슬라이드 모서리 번호는 17">PPT p.16</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>learning rate에 정답이 없다면, 지금 고른 α가 너무 작은지, 적당한지, 너무 큰지는 어떻게 알 수 있을까?</p>
 
@@ -2160,7 +2167,7 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 <p class="bridge">보폭을 정했다. 그런데 매 걸음의 기울기는 데이터를 얼마나 써서 계산해야 할까? (§14)</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Batch GD → Stochastic GD — 전체 vs 한 개 <span class="timestamp">26:52</span></h2>
+<h2 id="sec14">14. Batch GD → Stochastic GD — 전체 vs 한 개 <span class="timestamp">26:52</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 17–18쪽 · 슬라이드 모서리 번호는 18–19">PPT p.17–18</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>매 걸음의 기울기를 전체 데이터로 계산해야 할까, 예제 하나로 계산해도 될까?</p>
 
@@ -2320,7 +2327,7 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 <p class="bridge">전체(BGD)는 너무 비싸고 하나(SGD)는 너무 시끄럽다. 그 사이 어디쯤이 좋을까? (§15)</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Mini-batch Gradient Descent — 양 극단 사이의 균형 <span class="timestamp">30:34</span></h2>
+<h2 id="sec15">15. Mini-batch Gradient Descent — 양 극단 사이의 균형 <span class="timestamp">30:34</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">PPT p.19</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>전체도 하나도 아니라면, 한 걸음에 예제를 몇 개, 어떻게 뽑아 써야 할까?</p>
 
@@ -2476,7 +2483,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 <p class="bridge">배치 크기를 정했다면 learning rate는 거기에 어떻게 맞춰야 할까? 오늘 교수님의 두 번째 질문이다. (§16)</p>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. 큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문) <span class="timestamp">32:22</span></h2>
+<h2 id="sec16">16. 큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문) <span class="timestamp">32:22</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">PPT p.19</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>mini-batch가 크면 왜 learning rate도 크게 잡을까? 이번 답은 generalization이 아니라 무엇과 관련 있을까?</p>
 
@@ -2688,7 +2695,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 <p class="bridge">지금까지의 조각(초기화 · mini-batch · 기울기 · update · 멈춤)을 하나로 이으면 어떤 알고리즘이 될까? (§17)</p>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. 전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다 <span class="timestamp">36:02</span></h2>
+<h2 id="sec17">17. 전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다 <span class="timestamp">36:02</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 20쪽 · 슬라이드 모서리 번호는 21">PPT p.20</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>지금까지의 조각을 하나로 이으면 어떤 학습 알고리즘이 될까? 모델이 바뀌면 그중 무엇이 달라질까?</p>
 
@@ -2829,7 +2836,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 <p class="bridge">마지막으로 과제에 바로 나오는 용어 하나. 데이터셋을 "한 바퀴" 돈다는 건 정확히 무슨 뜻일까? (§18)</p>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. Epoch — 데이터셋을 한 바퀴 <span class="timestamp">39:24</span></h2>
+<h2 id="sec18">18. Epoch — 데이터셋을 한 바퀴 <span class="timestamp">39:24</span> <span class="ppt-pg-h none" title="마지막 2분은 슬라이드 없이 화면에 직접 그리며 설명">판서</span></h2>
 
 <p class="section-lead"><span class="tag">이 절의 질문</span>비복원으로 mini-batch를 뽑다가 데이터셋을 다 쓰면 어떻게 될까? 과제에 나오는 "epoch"는 정확히 무엇일까?</p>
 
@@ -2988,7 +2995,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 <p class="bridge">이제 41분 강의 전체를 한 장으로 정리한다. (최종 요약)</p>
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:04 ~ 41:13</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:04 ~ 41:13</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 1–20쪽 · 슬라이드 모서리 번호는 15–21 (14쪽부터 +1) · 강의 전체">PPT p.1–20</span></h2>
 
 <p>41분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드)이 함께 흘러갔다. 본문 곳곳에 그 순간의 슬라이드를 🖥️ 박스로 끼워 넣었지만, 마지막으로 어느 슬라이드가 강의 시간축의 어디에 있었는지, 그리고 교수님이 질문을 던지고 기다린 두 장면이 어디였는지 한눈에 정리한다.</p>
 
