@@ -145,6 +145,40 @@ ol.ox li { margin: 4px 0; }
   th, td { padding: 7px 10px; }
   th:not(.num):not(.nowrap), td:not(.num):not(.nowrap) { min-width: 6.5em; }
 }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -586,12 +620,12 @@ function closeToggle(btn) {
 <p>슬라이드 5는 이 과정을 식으로 정리한다. 벌점이 붙은 제약 문제를 풀면 ξᵢ = max{0, 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)}가 되고, 최종 목적 함수는 <strong>hinge loss + ‖W‖ 항</strong>이 된다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 5 — Soft-margin SVM objective → Hinge loss</span><br>
-  min<sub>w, w₀, ξ</sub> &nbsp; ‖w‖₂ / 2 + γ Σᵢ₌₁ᴺ ξᵢ<br>
-  s.t. &nbsp; y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾) ≥ 1 − ξᵢ, &nbsp; ξᵢ ≥ 0 &nbsp; ∀i<br><br>
-  ⇒ &nbsp; ξᵢ = max{0, 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)}<br><br>
-  ⇒ &nbsp; min<sub>w, w₀</sub> &nbsp; Σᵢ₌₁ᴺ max{0, 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)} + ‖w‖₂ / (2γ)<br>
-  <span style="color:#ffd54f;">Hinge loss: ℒ<sub>H</sub>(ŷ, y) = max{0, 1 − ŷy}</span>
+  <div class="fb-cap">🖥️ 슬라이드 5 — Soft-margin SVM objective → Hinge loss</div>
+  <math display="block"><mrow><munder><mrow><mrow><mi>min</mi></mrow></mrow><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub><mo>,</mo><mi>𝝃</mi></mrow></munder><mspace width="0.5em"/><mfrac><mrow><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mi>γ</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>ξ</mi><mi>i</mi></msub></mrow></math>
+  <math display="block"><mrow><mtext>s.t.</mtext><mspace width="0.5em"/><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.4em"/><msub><mi>ξ</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mspace width="0.5em"/><mi>∀</mi><mi>i</mi></mrow></math>
+  <math display="block"><mrow><mo>⇒</mo><mspace width="1.4em"/><msub><mi>ξ</mi><mi>i</mi></msub><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo stretchy="false">}</mo></mrow></math>
+  <math display="block"><mrow><mo>⇒</mo><mspace width="1.4em"/><munder><mrow><mrow><mi>min</mi></mrow></mrow><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub></mrow></munder><mspace width="0.5em"/><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo stretchy="false">}</mo><mo>+</mo><mfrac><mrow><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac></mrow></math>
+  <math display="block"><mrow class="c-o"><mrow><mtext>Hinge loss:</mtext><mspace width="0.5em"/><msub><mi>ℒ</mi><mi>H</mi></msub><mrow><mo>(</mo><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mi>y</mi><mo stretchy="false">}</mo></mrow></mrow></math>
 </div>
 
 <p>슬라이드 5에는 제약식을 ξᵢ ≥ 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)로 다시 쓴 뒤 <strong>Case 1</strong>(1 − y⁽ⁱ⁾(…) ≤ 0이면 가장 작은 ξᵢ = 0)과 <strong>Case 2</strong>(&gt; 0이면 가장 작은 ξᵢ = 1 − y⁽ⁱ⁾(…))로 나눠 max 꼴을 얻는 유도가 적혀 있다 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>. 오늘은 교수님이 "we derived the final objective function, which was the hinge loss"라고 결과만 짚고 넘어갔고, 유도 자체는 Lecture 7(SVM II §12–§15)에서 다룬 내용이다.</p>
@@ -673,8 +707,8 @@ function closeToggle(btn) {
 <p>모델마다 바뀌는 것은 ℒ과 R뿐이다.</p>
 
 <div class="formula-block">
-  𝒥(w, w₀) = <span style="color:#81d4fa;">(1/N) Σᵢ₌₁ᴺ ℒ(ŷ⁽ⁱ⁾, y⁽ⁱ⁾)</span> + <span style="color:#ffd54f;">λR(w)</span><br><br>
-  <span style="font-size:0.85em;">SVM: ℒ = hinge, R(w) = ‖w‖₂ &nbsp;|&nbsp; Logistic · Softmax: ℒ = cross-entropy &nbsp;|&nbsp; Linear regression: ℒ = squared error</span>
+  <math display="block"><mrow><mi>𝒥</mi><mrow><mo>(</mo><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><munder><munder><mrow><mrow class="c-b"><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>Data loss</mtext></mrow></munder><mo>+</mo><munder><munder><mrow><mrow class="c-o"><mrow><mi>λ</mi><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>Regularization</mtext></mrow></munder></mrow></math>
+  <div class="fb-note">SVM: ℒ = hinge, <math class="il"><mrow><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow><mo>=</mo><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow></math> &nbsp;|&nbsp; Logistic · Softmax: ℒ = cross-entropy &nbsp;|&nbsp; Linear regression: ℒ = squared error</div>
 </div>
 
 <p>교수님은 두 항의 관계를 Lecture 3의 "expected loss vs empirical loss" 구분으로 설명한다. 우리가 계산할 수 있는 건 training set 위의 empirical loss뿐인데, 진짜 원하는 건 아직 보지 못한 데이터까지 포함한 전체 분포 위의 expected loss다. 둘 사이에는 간극이 있고, 그 간극을 좁히는 장치가 regularizer다. SVM에서는 그것이 W 크기의 최소화, 곧 margin의 최대화였다. 모델마다 모양은 달라도 정신은 하나, "단순한 쪽을 선호하라"는 Occam's razor다.</p>
@@ -806,10 +840,10 @@ regularization은 이름이 셋(Occam's razor · prior knowledge · 노이즈 �
 <p>복습의 마지막 조각은 logistic regression과 softmax에서 쓴 cross-entropy다. 이진 분류와 다중 클래스 분류 모두에서 최종 loss였다. 슬라이드 8 윗줄이 그 식이다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 8 — Recap: Cross-entropy</span><br>
-  ℒ<sub>CE</sub> = − Σₖ₌₁ᴷ yₖ log ŷₖ<br><br>
-  <span style="font-size:0.9em;">For numerical stability, combine the softmax and cross-entropy: <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></span><br>
-  ℒ<sub>SCE</sub> = − Σₖ₌₁ᴷ yₖ log ( e<sup>zₖ</sup> / Σₖ′ e<sup>zₖ′</sup> ) = − Σₖ₌₁ᴷ ( yₖ zₖ − yₖ log Σₖ′ e<sup>zₖ′</sup> )
+  <div class="fb-cap">🖥️ 슬라이드 8 — Recap: Cross-entropy</div>
+  <math display="block"><mrow><msub><mi>ℒ</mi><mi mathvariant="normal">CE</mi></msub><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mi>k</mi></msub></mrow></math>
+  <div class="fb-line">For numerical stability, combine the <b>softmax</b> and <b>cross-entropy</b>: <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
+  <math display="block"><mrow><msub><mi>ℒ</mi><mi mathvariant="normal">SCE</mi></msub><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><msup><mi>e</mi><msub><mi>z</mi><msup><mi>k</mi><mo>′</mo></msup></msub></msup></mrow></mfrac><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>k</mi></msub><msub><mi>z</mi><mi>k</mi></msub><mo>−</mo><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><msup><mi>e</mi><msub><mi>z</mi><msup><mi>k</mi><mo>′</mo></msup></msub></msup></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <p>슬라이드 8의 아래 절반 — softmax와 cross-entropy를 한 식으로 합쳐 수치적으로 안정하게 만든 ℒ<sub>SCE</sub> — 는 Lecture 8에서 "log 0 문제를 식을 합쳐 해결한다"며 다룬 내용이고, 오늘은 말로 언급되지 않았다. 오늘 교수님이 짚은 것은 윗줄의 cross-entropy 자체다.</p>
@@ -1101,8 +1135,8 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 <p>먼저 고차원 함수의 편미분 정의다(슬라이드 11).</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Take partial derivatives</span><br>
-  ∂f/∂xᵢ (x₁, …, x_N) = lim<sub>h→0</sub> [ f(x₁, …, xᵢ + h, …, x_N) − f(x₁, …, xᵢ, …, x_N) ] / h
+  <div class="fb-cap">🖥️ 슬라이드 11 — Take partial derivatives</div>
+  <math display="block"><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow><mo>=</mo><munder><mrow><mrow><mi>lim</mi></mrow></mrow><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>h</mi><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></math>
 </div>
 
 <p>편미분 = 다른 변수는 모두 고정하고 <strong>xᵢ 하나만 아주 조금(h) 늘렸을 때 함수가 얼마나 변하는가</strong>의 비율. 이 정의는 §11에서 "기울기가 양수면 W를 키울 때 loss도 커진다"를 설명하는 근거로 다시 쓰인다.</p>
@@ -1129,8 +1163,8 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </details>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Use chain rule</span><br>
-  ∂ℒ/∂wⱼ = Σₖ′ (∂ℒ/∂ŷₖ′) · (∂ŷₖ′/∂wⱼ)
+  <div class="fb-cap">🖥️ 슬라이드 11 — Use chain rule</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow></mfrac><mfrac><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
 </div>
 
 <p><strong>그림 7 읽는 법</strong> — 왼쪽의 입력 x와 parameter W가 가운데 예측 ŷ을 만들고, ŷ과 정답 y가 오른쪽 loss ℒ을 만든다. 예제별 ℒ을 모두 합(평균)한 것이 맨 오른쪽 𝒥다. 검은 화살표는 계산이 흘러가는 방향(forward), 빨간 글씨와 화살표는 미분이 거꾸로 전해지는 방향이다. W에서 ℒ로 바로 가는 화살표가 없다는 점을 보면 된다.</p>
@@ -1194,8 +1228,9 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </details>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Derivatives for cost function (average over training data points)</span><br>
-  ∂𝒥/∂wⱼ = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ = Σᵢ₌₁ᴺ Σₖ′ (∂ℒ⁽ⁱ⁾/∂ŷₖ′)(∂ŷₖ′/∂wⱼ), &nbsp;&nbsp; ℒ⁽ⁱ⁾ = ℒ(ŷ⁽ⁱ⁾, y⁽ⁱ⁾)
+  <div class="fb-cap">🖥️ 슬라이드 11 — Derivatives for cost function (average over training data points)</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow></mfrac><mfrac><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>=</mo><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mover accent="true"><mrow><mi>𝒚</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>𝒚</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <div class="warning">
@@ -1234,9 +1269,10 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </details>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 12 — Optimization: Analytic Solution</span><br>
-  Find critical points by setting partial derivatives = 0: &nbsp; ∂𝒥/∂wⱼ = 0<br><br>
-  <span style="color:#a5d6a7;">Pros: Exact solution</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span style="color:#ef9a9a;">Cons: Involves matrix inversion, a computationally expensive algorithm — 𝒪(d³) for linear model</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>
+  <div class="fb-cap">🖥️ 슬라이드 12 — Optimization: Analytic Solution</div>
+  <div class="fb-line">Find critical points by setting <b>partial derivatives = 0</b>:</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>
+  <div class="fb-line"><span class="t-g">Pros: Exact solution</span> &nbsp;|&nbsp; <span class="t-r">Cons: Involves matrix inversion, a computationally expensive algorithm — <math class="il"><mrow><mi>𝒪</mi><mrow><mo>(</mo><msup><mi>d</mi><mn>3</mn></msup><mo>)</mo></mrow></mrow></math> for linear model</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
 </div>
 
 <p>슬라이드의 𝒪(d³)이 얼마나 빨리 커지는지 보면 "computationally expensive"가 실감 난다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>.</p>
@@ -1735,9 +1771,9 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p>이어서 교수님은 슬라이드 15로 넘어가 미분의 부호로 이 규칙을 정당화한다. 근거는 §7의 편미분 정의, 곧 "x를 아주 조금 늘렸을 때 함수가 얼마나 변하는가"다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 15 — Gradient Descent: Observe</span><br>
-  If &nbsp;∂𝒥/∂wⱼ &gt; 0, then increasing wⱼ <strong>increases</strong> 𝒥<br>
-  If &nbsp;∂𝒥/∂wⱼ &lt; 0, then increasing wⱼ <strong>decreases</strong> 𝒥
+  <div class="fb-cap">🖥️ 슬라이드 15 — Gradient Descent: Observe</div>
+  <div class="fb-line">If &nbsp;<math class="il"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow></math>, then increasing <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> <b>increases</b> <math class="il"><mi>𝒥</mi></math></div>
+  <div class="fb-line">If &nbsp;<math class="il"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>&lt;</mo><mn>0</mn></mrow></math>, then increasing <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> <b>decreases</b> <math class="il"><mi>𝒥</mi></math></div>
 </div>
 
 <p>기울기가 양수면 W를 키울 때 cost도 커진다. 그러니 내려가려면 W를 줄여야 한다(왼쪽으로). 기울기가 음수면 W를 키울 때 loss가 줄어든다. 그러니 W를 키워야 한다(오른쪽으로). 어느 경우든 기울기의 반대로 간다.</p>
@@ -1822,9 +1858,9 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 <p>방향을 정했으니 남은 건 보폭이다. 슬라이드 15의 업데이트 식에 새 기호 α가 등장한다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 15 — Thus, the following update decreases the cost function</span><br>
-  wⱼ ← wⱼ − α · ∂𝒥/∂wⱼ<br><br>
-  <span style="font-size:0.88em;">α is a <strong>learning rate</strong> — aka step size · The larger it is, the faster wⱼ changes · Hyperparameter</span>
+  <div class="fb-cap">🖥️ 슬라이드 15 — Thus, the following update decreases the cost function</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">α is a <b>learning rate</b> — aka step size · The larger it is, the faster <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> changes · Hyperparameter</div>
 </div>
 
 <p>식의 부품은 세 개다. 이전 값 wⱼ, 방향(−∂𝒥/∂wⱼ, 마이너스가 "미분의 반대 방향"이라는 뜻), 그리고 보폭 α. 교수님은 α를 "앞으로 계속 쓰게 될 새 용어"인 learning rate로 소개한다. 모델이 데이터를 학습하는 동안 weight가 얼마나 빨리 업데이트되는지를 정하는 값이다. 과제와 이후 강의에서 계속 나오니 반드시 기억해 두자.</p>
@@ -2131,9 +2167,9 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 <p>지금까지는 기울기 ∂𝒥/∂wⱼ를 당연히 전체 training set으로 계산했다(§7의 "합의 미분 = 미분의 합"). 교수님은 이 방식에 batch gradient descent(BGD), 또는 batch training이라는 이름을 붙인다. batch는 데이터 묶음이고, BGD에서는 그 묶음이 training set 전체다. 한 걸음을 내딛기 위해 N개 예제의 기울기를 전부 계산해 더한다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 18 — Batch Gradient Descent</span><br>
-  wⱼ ← wⱼ − α · ∂𝒥/∂wⱼ, &nbsp;&nbsp;&nbsp; ∂𝒥/∂wⱼ = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ<br><br>
-  <span style="font-size:0.88em;">𝒥 has been the average loss over the entire training examples → batch gradient descent (BGD), or batch training · BGD is <span style="color:#ff8a80;">impractical</span> if you have a large dataset (e.g., ImageNet: millions of training examples)</span>
+  <div class="fb-cap">🖥️ 슬라이드 18 — Batch Gradient Descent</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">𝒥 has been the average loss over the entire training examples → batch gradient descent (BGD), or batch training · BGD is <span class="t-r">impractical</span> if you have a large dataset (e.g., ImageNet: millions of training examples)</div>
 </div>
 
 <p>문제는 데이터가 커질 때다. 인터넷에서 모을 수 있는 이미지를 전부 모았다고 생각해 보자. weight를 딱 한 걸음 업데이트하려고 그 전체에 대해 loss를 계산하고 미분해야 한다. 최신 GPU에 다 들어가지도 않을 수 있다. gradient descent는 수천에서 수만 걸음을 가야 하니, "한 걸음마다 전체 데이터"는 비실용적이다.</p>
@@ -2192,8 +2228,9 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </details>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 19 — Stochastic Gradient Descent (SGD)</span><br>
-  wⱼ ← wⱼ − α · ∂ℒ⁽ⁱ⁾/∂wⱼ &nbsp;&nbsp;&nbsp; (i: 균등하게 무작위로 고른 example 하나)
+  <div class="fb-cap">🖥️ 슬라이드 19 — Stochastic Gradient Descent (SGD)</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">(i: 균등하게 무작위로 고른 example 하나)</div>
 </div>
 
 <p>식에 새로 나온 i와 원래 있던 j는 다르다. i는 업데이트에 쓰려고 무작위로 고른 training example의 인덱스(위첨자), j는 parameter의 차원(아래첨자)이다. 식은 parameter 하나(j)에 대해 쓰여 있지만, 실제로는 같은 걸음에서 모든 parameter를 함께 업데이트한다.</p>
@@ -2249,9 +2286,9 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </details>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 19 — Mathematical Justification: SGD is an unbiased estimate of BGD</span><br>
-  𝔼[ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ = ∂𝒥/∂wⱼ<br><br>
-  <span style="font-size:0.88em; color:#c5e1a5;">✍️ 정확히는: i가 확률 1/N로 균등하게 뽑히므로 𝔼ᵢ[∂ℒ⁽ⁱ⁾/∂wⱼ] = Σᵢ (1/N)·∂ℒ⁽ⁱ⁾/∂wⱼ = ∂𝒥/∂wⱼ &nbsp;(𝒥 = 평균일 때 — §7 주의 박스와 같은 1/N 문제)</span>
+  <div class="fb-cap">🖥️ 슬라이드 19 — Mathematical Justification: SGD is an unbiased estimate of BGD</div>
+  <math display="block"><mrow><mi>𝔼</mi><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note"><span class="t-g">✍️ 정확히는: i가 확률 1/N로 균등하게 뽑히므로 <math class="il"><mrow><msub><mi>𝔼</mi><mi>i</mi></msub><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math> &nbsp;(𝒥 = 평균일 때 — §7 주의 박스와 같은 1/N 문제)</span></div>
 </div>
 
 <p>"평균적으로 맞다"와 "매번 맞다"가 어떻게 다른지 숫자로 보자.</p>
@@ -2327,10 +2364,13 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 <p>mini-batch가 클수록 기울기의 분산이 작아진다. 교수님은 이것이 확률과 통계에서 배운 분산의 성질로 정당화된다고 짚는다. 슬라이드 20의 식이다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 20 — Mini-batch Gradient Descent</span><br>
-  ℳ ⊂ {1, …, N} : mini-batch (uniformly at random) &nbsp;&nbsp;→&nbsp;&nbsp; <span style="color:#c5e1a5;">wⱼ ← wⱼ − α · (1/|ℳ|) Σᵢ∈ℳ ∂ℒ⁽ⁱ⁾/∂wⱼ &nbsp;(✍️ 슬라이드에 식으로는 없지만 위 정의대로 쓴 업데이트)</span><br><br>
-  larger mini-batches leads to smaller variance:<br>
-  Var[ (1/|ℳ|) Σᵢ∈ℳ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = (1/|ℳ|²) Σᵢ∈ℳ Var[ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = (1/|ℳ|) Var[ ∂ℒ⁽ⁱ⁾/∂wⱼ ]
+  <div class="fb-cap">🖥️ 슬라이드 20 — Mini-batch Gradient Descent</div>
+  <div class="fb-line"><math class="il"><mrow><mi>ℳ</mi><mo>⊂</mo><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo stretchy="false">}</mo></mrow></math> : mini-batch (uniformly at random) &nbsp;→&nbsp; <span class="t-g"><math class="il"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math> &nbsp;(✍️ 슬라이드에 식으로는 없지만 위 정의대로 쓴 업데이트)</span></div>
+  <div class="fb-line">larger mini-batches leads to smaller variance:</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mrow><mi>Var</mi></mrow><mrow><mo>[</mo><mrow><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow><mo>]</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><msup><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <p>식을 세 칸으로 나눠 읽으면 이렇다. ① 상수 1/|ℳ|을 밖으로 꺼내면 제곱이 된다: Var(cX) = c²·Var(X). ② 서로 독립인 것들의 합의 분산은 분산의 합이다. ③ 모든 예제의 기울기 분산이 σ²로 같으면 |ℳ|·σ² / |ℳ|² = σ² / |ℳ|. 배치를 키우면 노이즈가 1/|ℳ|로 줄어든다. 교수님 말로는 mini-batch의 분산이 mini-batch 크기에 반비례한다.</p>
@@ -2615,8 +2655,8 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 <p>이 논리를 화살표로 이으면 이렇다.</p>
 
 <div class="formula-block">
-  |ℳ| ↑ &nbsp;⇒&nbsp; Var[기울기] ∝ 1/|ℳ| ↓ &nbsp;⇒&nbsp; 방향을 더 믿을 수 있음 &nbsp;⇒&nbsp; 큰 α로도 안전 &nbsp;⇒&nbsp; 같은 거리를 더 적은 걸음에 (faster)<br><br>
-  |ℳ| ↓ &nbsp;⇒&nbsp; 노이즈 ↑ &nbsp;⇒&nbsp; 방향이 틀릴 수 있음 &nbsp;⇒&nbsp; 작은 α로 조심 &nbsp;⇒&nbsp; 틀린 걸음의 피해를 작게
+  <div class="fb-line"><math class="il"><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></math> ↑ &nbsp;⇒&nbsp; Var[기울기] ∝ <math class="il"><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac></math> ↓ &nbsp;⇒&nbsp; 방향을 더 믿을 수 있음 &nbsp;⇒&nbsp; 큰 α로도 안전 &nbsp;⇒&nbsp; 같은 거리를 더 적은 걸음에 (faster)</div>
+  <div class="fb-line"><math class="il"><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></math> ↓ &nbsp;⇒&nbsp; 노이즈 ↑ &nbsp;⇒&nbsp; 방향이 틀릴 수 있음 &nbsp;⇒&nbsp; 작은 α로 조심 &nbsp;⇒&nbsp; 틀린 걸음의 피해를 작게</div>
 </div>
 
 <p>질문부터 답까지 3분의 흐름을 시간순으로 보면 이렇다.</p>
@@ -3292,7 +3332,11 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
   <div class="qtext">BGD · SGD · mini-batch GD를 비교하고, SGD 기울기가 BGD 기울기의 unbiased estimate임과 mini-batch 기울기의 분산이 1/|ℳ|에 비례함을 보이시오.</div>
   <details class="answer"><summary>📝 모범 답안 보기</summary>
   <div class="ans-en" lang="en">BGD uses <u>all N examples</u> per step: exact but <u>impractical</u> for large data (cost, GPU memory). SGD uses <u>one random example</u>: cheap and makes progress early, but has <u>high variance</u> and wastes the GPU. Mini-batch GD uses <u>|ℳ| random examples without replacement</u>, as many as the GPU can hold: a balance between the two.</div>
-  <div class="formula-block">Unbiased: i ~ Uniform{1, …, N} ⇒ 𝔼ᵢ[∂ℒ⁽ⁱ⁾/∂wⱼ] = Σᵢ (1/N)·∂ℒ⁽ⁱ⁾/∂wⱼ = ∂𝒥/∂wⱼ<br><br>Variance: Var[(1/|ℳ|) Σᵢ∈ℳ gᵢ] = (1/|ℳ|²) Σᵢ∈ℳ Var[gᵢ] = σ² / |ℳ|  (gᵢ 독립, Var[gᵢ] = σ²)</div>
+  <div class="formula-block">
+  <math display="block"><mrow><mtext>Unbiased:</mtext><mspace width="0.5em"/><mi>i</mi><mo>∼</mo><mrow><mspace width="0.17em"/><mi>Uniform</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo stretchy="false">}</mo><mspace width="1.4em"/><mo>⇒</mo><mspace width="1.4em"/><msub><mi>𝔼</mi><mi>i</mi></msub><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mtext>Variance:</mtext><mspace width="0.5em"/><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><mrow><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><msub><mi>g</mi><mi>i</mi></msub></mrow><mo>]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msup><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><msub><mi>g</mi><mi>i</mi></msub><mo>]</mo></mrow><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac></mrow></math>
+  <div class="fb-note">(gᵢ 독립, Var[gᵢ] = σ²)</div>
+</div>
   <p>증명은 두 줄이면 된다. 첫 줄은 "i가 확률 1/N로 뽑힌다", 둘째 줄은 Var(cX) = c²Var(X)와 "독립이면 합의 분산 = 분산의 합"이 근거다.</p>
   <div class="must">✅ 채점 포인트: N개 / 1개 / |ℳ|개 · 정확 vs 노이즈 · GPU 활용 · 균등 확률 1/N · Var(cX) = c²Var(X) · 독립 → 분산의 합 · σ²/|ℳ|</div>
   <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>

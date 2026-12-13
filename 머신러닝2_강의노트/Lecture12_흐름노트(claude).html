@@ -49,7 +49,41 @@ h4 { color: #16a085; margin-top: 22px; }
 .prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #3d4852; font-size: 0.95em; line-height: 1.7; }
 .prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
 code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
-.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; overflow-x: auto; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
+/* 수식 카드 끝 */
 .slide-tag { display: inline-block; font-size: 0.78em; font-weight: bold; color: #c5cae9; letter-spacing: 0.3px; margin-bottom: 4px; }
 .table-wrap { overflow-x: auto; margin: 16px 0 22px; }
 .table-wrap > table { margin: 0; }
@@ -149,31 +183,40 @@ ol.ox li { margin: 4px 0; }
 body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 code, .formula, .formula-block, pre.pseudo { font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 .prof-quote .english, .qcard .qtext[lang="en"], .ans-en { font-family: Georgia, "Times New Roman", serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
-/* 수식 카드 — 슬라이드처럼 밝은 바탕 + MathML 조판 (검은 바탕 고정폭 블록 대체) */
-.formula-block { background: #fbfcff; color: #1b2631; border: 1px solid #dfe4f0; border-left: 4px solid #3949ab; border-radius: 10px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
-.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.18em; color: #1b2631; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
 .formula-block math[display="block"] { margin: 8px 0; }
 math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
 math.il { font-size: 1.08em; }
-.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #566573; }
-.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #3949ab; margin: 2px 0 0; }
-.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #566573; margin-top: 6px; line-height: 1.7; }
-.formula-block .c-r { color: #d32f2f; }
-.formula-block .c-b { color: #1565c0; }
-.formula-block .c-g { color: #7f8c8d; }
-.formula-block .dm { color: #3949ab; }
-.formula-block .hl { background: #fff3c4; border-radius: 4px; padding: 1px 4px; }
-.formula-block .u { border-bottom: 2px solid #e67e22; padding-bottom: 1px; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
 .formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
 .formula-block .al-grid .l { justify-self: end; }
 .formula-block .al-grid .r { justify-self: start; }
-.formula-block .al-grid math { font-size: 1.18em; }
-.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #3949ab; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
 .formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
 .formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
-/* 코드 — 밝은 회색 */
-code, .formula { background: #eef1f6; color: #1f2d3d; border: 1px solid #dde3ec; padding: 1px 6px; border-radius: 4px; }
-pre.code-block { background: #f7f9fb; color: #1f2d3d; border: 1px solid #e1e6ec; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.85em; line-height: 1.65; white-space: pre; overflow-x: auto; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -1088,7 +1131,7 @@ backpropagation = <strong>마지막 층에서 첫 층까지 gradient를 차례�
   <div class="al-grid">
     <span class="l"><math displaystyle="true"><mi>z</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>𝒙</mi><mo>+</mo><mi>b</mi></mrow></mrow></math></span>
     <span class="l"><math displaystyle="true"><mi>a</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow></mrow></math></span>
-    <span class="l"><math displaystyle="true"><mrow><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
   </div>
 </div>
 
@@ -1239,7 +1282,7 @@ backward의 순서는 언제나 "<strong>loss에 직접 연결된 것부터</str
   <div class="fb-cap">step 1 — 슬라이드 8 오른쪽</div>
   <div class="al-grid">
     <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>a</mi></mrow></mfrac><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
-    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>a</mi></mrow></mfrac><mrow><mo>[</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>a</mi></mrow></mfrac><mrow><mo>[</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></span>
     <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mfrac><mi>y</mi><mi>a</mi></mfrac></mrow><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></mrow></math></span>
   </div>
 </div>
@@ -2332,7 +2375,7 @@ PyTorch의 층 하나 = <strong>forward(값 계산 + z 저장) · backward(da와
 
 <div class="formula-block">
   <div class="fb-cap">슬라이드 20 — two flavors</div>
-  <math display="block"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mrow><msup><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">→</mo></mover><mi>⊤</mi></msup><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd><mtext>LR convention</mtext></mtd></mtr><mtr><mtd><mrow><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">←</mo></mover><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd><mtext>RL convention</mtext></mtd></mtr></mtable></mrow></mrow></math>
+  <math display="block"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mrow><msup><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">→</mo></mover><mi>⊤</mi></msup><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd displaystyle="true"><mtext>LR convention</mtext></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">←</mo></mover><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd displaystyle="true"><mtext>RL convention</mtext></mtd></mtr></mtable></mrow></mrow></math>
   <math display="block"><mrow><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">←</mo></mover><mo>=</mo><msub><mi>𝑾</mi><mi>RL</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow></msup><mo>,</mo><mspace width="1.4em"/><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">→</mo></mover><mo>=</mo><msub><mi>𝑾</mi><mi>LR</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="1.4em"/><msub><mi>𝑾</mi><mi>LR</mi></msub><mo>=</mo><msubsup><mi>𝑾</mi><mi>RL</mi><mi>⊤</mi></msubsup></mrow></math>
   <div class="fb-note">이 노트의 표와 본문은 슬라이드의 <math class="il"><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">←</mo></mover></math>를 <math class="il"><msub><mi>W</mi><mi>RL</mi></msub></math>(행 = 출력 노드), <math class="il"><mover accent="true"><mrow><mi>𝑾</mi></mrow><mo stretchy="false">→</mo></mover></math>를 <math class="il"><msub><mi>W</mi><mi>LR</mi></msub></math>로 쓴다. 숫자는 같고 자리만 전치다.</div>
 </div>
@@ -2872,7 +2915,7 @@ cost 𝒥 = (1/m) Σ ℒ<sup>(i)</sup>일 때 dW<sup>[2]</sup>, db<sup>[2]</sup>
 <div class="formula-block">
   <div class="al-grid">
     <span class="l"><math displaystyle="true"><mrow><mtext>①</mtext><mspace width="0.25em"/><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>𝑿</mi><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>−2</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
-    <span class="l"><math displaystyle="true"><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>ReLU</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>ReLU</mi></mrow><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
     <span class="l"><math displaystyle="true"><mrow><mtext>②</mtext><mspace width="0.25em"/><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1.5</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
     <span class="l"><math displaystyle="true"><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>σ</mi><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>0.8176</mn></mtd></mtr><mtr><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="0.5em"/><mi>ℒ</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>0.2014</mn></mtd></mtr><mtr><mtd><mn>2.1269</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="0.5em"/><mi>𝒥</mi><mo>=</mo><mn>1.1642</mn></mrow></mrow></math></span>
     <span class="l"><math displaystyle="true"><mrow><mtext>③</mtext><mspace width="0.25em"/><msup><mi>𝚫</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>−</mo><mi>𝒀</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>−0.1824</mn></mtd></mtr><mtr><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow><mspace width="1.4em"/><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo>×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math></span>

@@ -145,43 +145,40 @@ ol.ox li { margin: 4px 0; }
   th, td { padding: 7px 10px; }
   th:not(.num):not(.nowrap), td:not(.num):not(.nowrap) { min-width: 6.5em; }
 }
-/* 수식 카드 — 슬라이드처럼 밝은 바탕 + MathML 조판 (검은 바탕 고정폭 블록 대체) */
-.formula-block { background: #fbfcff; color: #1b2631; border: 1px solid #dfe4f0; border-left: 4px solid #3949ab; border-radius: 10px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
-.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.18em; color: #1b2631; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
 .formula-block math[display="block"] { margin: 8px 0; }
 math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
 math.il { font-size: 1.08em; }
-.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #566573; }
-.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #3949ab; margin: 2px 0 0; }
-.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #566573; margin-top: 6px; line-height: 1.7; }
-.formula-block .c-r { color: #d32f2f; }
-.formula-block .c-b { color: #1565c0; }
-.formula-block .c-g { color: #7f8c8d; }
-.formula-block .dm { color: #3949ab; }
-.formula-block .hl { background: #fff3c4; border-radius: 4px; padding: 1px 4px; }
-.formula-block .u { border-bottom: 2px solid #e67e22; padding-bottom: 1px; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
 .formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
 .formula-block .al-grid .l { justify-self: end; }
 .formula-block .al-grid .r { justify-self: start; }
-.formula-block .al-grid math { font-size: 1.18em; }
-.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #3949ab; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
 .formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
 .formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
-/* 코드 — 밝은 회색 */
-code, .formula { background: #eef1f6; color: #1f2d3d; border: 1px solid #dde3ec; padding: 1px 6px; border-radius: 4px; }
-pre.code-block { background: #f7f9fb; color: #1f2d3d; border: 1px solid #e1e6ec; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.85em; line-height: 1.65; white-space: pre; overflow-x: auto; }
-.formula-block .c-gn { color: #2e7d32; }
-.formula-block .c-o { color: #e67e22; }
 .formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
-.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; }
-.formula-block .fb-line math.il { font-size: 1.12em; }
 .formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
 .formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
-.formula-block .fb-pl { font-size: 0.86em; color: #34495e; margin-top: 4px; }
-.formula-block .fb-pair math[display="block"] { margin: 4px 0; text-align: left; }
-.formula-block .t-r { color: #d32f2f; } .formula-block .t-b { color: #1565c0; } .formula-block .t-g { color: #2e7d32; } .formula-block .t-o { color: #e67e22; }
-.formula-block .hl-t { background: #fff3c4; border-radius: 4px; padding: 1px 4px; }
-.formula-block .fb-line math.il { math-style: normal; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -491,7 +488,7 @@ function closeToggle(btn) {
   <div class="fb-cap">XOR · 원형 데이터를 위한 feature mapping <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
   <math display="block"><mrow><mtext>XOR:</mtext><mspace width="0.5em"/><mi>𝝍</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mtext>평면</mtext><mspace width="0.25em"/><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><msub><mi>z</mi><mn>3</mn></msub><mo>=</mo><mn>0.5</mn></mrow></math>
   <math display="block"><mrow><mtext>원형:</mtext><mspace width="0.5em"/><mi>𝝍</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><mi>z</mi><mo>=</mo><msup><mi>e</mi><msup><mrow><mo>−</mo><mi>r</mi></mrow><mn>2</mn></msup></msup><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mrow><mo>(</mo><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo lspace="0.08em" rspace="0.08em">+</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mo>)</mo></mrow></mrow></msup></mrow></math>
-  <div class="fb-line"><math class="il"><mrow><mi>z</mi><mo>&gt;</mo><mn>0.33</mn></mrow></math> → <span class="t-r">빨강 (안쪽)</span>, &nbsp; <math class="il"><mrow><mi>z</mi><mo>&lt;</mo><mn>0.33</mn></mrow></math> → <span class="t-g">초록 (바깥쪽)</span> &nbsp; ⟺ &nbsp; <math class="il"><mrow><mi>r</mi><mo>&lt;</mo><msqrt><mrow><mrow><mspace width="0.17em"/><mi>ln</mi><mspace width="0.17em"/></mrow><mn>3</mn></mrow></msqrt><mo>≈</mo><mn>1.05</mn></mrow></math></div>
+  <div class="fb-line"><math class="il"><mrow><mi>z</mi><mo>&gt;</mo><mn>0.33</mn></mrow></math> → <span class="t-r">빨강 (안쪽)</span>, &nbsp; <math class="il"><mrow><mi>z</mi><mo>&lt;</mo><mn>0.33</mn></mrow></math> → <span class="t-g">초록 (바깥쪽)</span> &nbsp; ⟺ &nbsp; <math class="il"><mrow><mi>r</mi><mo>&lt;</mo><msqrt><mrow><mrow><mi>ln</mi><mspace width="0.17em"/></mrow><mn>3</mn></mrow></msqrt><mo>≈</mo><mn>1.05</mn></mrow></math></div>
 </div>
 
 <p>여기까지는 "좋은 feature map이 있으면 된다"는 이야기다. 교수님은 곧바로 진짜 문제를 짚는다.</p>
@@ -1413,7 +1410,7 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 <div class="formula-block">
   <div class="fb-cap">다중 분류 출력층 예 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
   <div class="fb-line">마지막 hidden layer <math class="il"><mrow><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>L</mi><mo>]</mo></mrow></msup><mo>∈</mo><msup><mi>ℝ</mi><mn>256</mn></msup></mrow></math>, 클래스 10개</div>
-  <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mi>𝑾</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>L</mi><mo>]</mo></mrow></msup><mo>+</mo><mi>𝒃</mi><mo>,</mo><mspace width="1.4em"/><mi>𝑾</mi><mo>:</mo><mn>10</mn><mo>×</mo><mn>256</mn><mo>,</mo><mspace width="0.5em"/><mi>𝒃</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>10</mn></msup><mo>,</mo><mspace width="1.4em"/><mi>𝒚</mi><mo>=</mo><mrow><mspace width="0.17em"/><mi>softmax</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>𝒛</mi><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mi>𝑾</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>L</mi><mo>]</mo></mrow></msup><mo>+</mo><mi>𝒃</mi><mo>,</mo><mspace width="1.4em"/><mi>𝑾</mi><mo>:</mo><mn>10</mn><mo>×</mo><mn>256</mn><mo>,</mo><mspace width="0.5em"/><mi>𝒃</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>10</mn></msup><mo>,</mo><mspace width="1.4em"/><mi>𝒚</mi><mo>=</mo><mrow><mspace width="0.17em"/><mi>softmax</mi></mrow><mrow><mo>(</mo><mi>𝒛</mi><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow></math>
   <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>2.0</mn><mo>,</mo><mn>1.0</mn><mo>,</mo><mn>0.1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mi>e</mi><mi>𝒛</mi></msup><mo>≈</mo><mrow><mo>(</mo><mrow><mn>7.39</mn><mo>,</mo><mn>2.72</mn><mo>,</mo><mn>1.11</mn></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="0.5em"/><mtext>합</mtext><mo>≈</mo><mn>11.21</mn><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>𝒚</mi><mo>≈</mo><mrow class="hl"><mrow><mo>(</mo><mrow><mn>0.659</mn><mo>,</mo><mn>0.242</mn><mo>,</mo><mn>0.099</mn></mrow><mo>)</mo></mrow></mrow></mrow></math>
   <div class="fb-note">(클래스 3개만 보면) 가장 큰 z₁이 확률도 가장 크고, 합은 1</div>
 </div>
@@ -2373,11 +2370,11 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </details>
 
 <div class="formula-block">
-  <math display="block"><mrow><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mrow><mspace width="0.17em"/><mi>tanh</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>−1</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
-  <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> <math class="il"><mrow><mrow><mspace width="0.17em"/><mi>tanh</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>σ</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>z</mi></mrow><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></div>
+  <math display="block"><mrow><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mrow><mspace width="0.17em"/><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>−1</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> <math class="il"><mrow><mrow><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>σ</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>z</mi></mrow><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></div>
   <div class="al-grid">
     <span class="l"><math displaystyle="true"><mrow><mn>2</mn><mi>σ</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>z</mi></mrow><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mn>−2</mn><mi>z</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>−2</mn><mi>z</mi></mrow></msup></mrow></mfrac></mrow></math></span>
-    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>tanh</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></mrow></math></span>
   </div>
   <div class="fb-note">(분모 · 분자에 eᶻ를 곱하면 정의식)</div>
 </div>
@@ -2577,7 +2574,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </figure>
 
 <div class="formula-block">
-  <math display="block"><mrow><mrow><mspace width="0.17em"/><mi>ReLU</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mrow><mspace width="0.17em"/><mi>ReLU</mi><mspace width="0.17em"/></mrow><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
+  <math display="block"><mrow><mrow><mi>ReLU</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mrow><mspace width="0.17em"/><mi>ReLU</mi></mrow><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
   <div class="fb-note">양수 쪽: 출력 = 입력 그대로 (포화 없음, 기울기 1) &nbsp;|&nbsp; 음수 쪽: 출력 0, 기울기 0</div>
 </div>
 
@@ -2779,7 +2776,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 
 <div class="formula-block">
   <div class="fb-cap">🖥️ 슬라이드 43 — Non-linear activation functions</div>
-  <math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mtext>ReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>Leaky ReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mi>α</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>α</mi><mspace width="0.25em"/><mtext>고정 (보통 0.01)</mtext></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>PReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mrow><mi>α</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>α</mi><mspace width="0.25em"/><mtext>학습</mtext><mspace width="0.25em"/><mrow><mo>(</mo><mrow><mi>α</mi><mo>&lt;</mo><mn>1</mn><mspace width="0.25em"/><mtext>가정</mtext></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>ELU</mtext></mtd><mtd displaystyle="true"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mi>z</mi></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>α</mi><mrow><mo>(</mo><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mtext>가 아주 작으면</mtext><mspace width="0.25em"/><mo>−</mo><mi>α</mi><mtext>로 포화</mtext></mrow></mtd></mtr></mtable></math>
+  <math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mtext>ReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>Leaky ReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mi>α</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>α</mi><mspace width="0.25em"/><mtext>고정 (보통 0.01)</mtext></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>PReLU</mtext></mtd><mtd displaystyle="true"><mrow><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mi>α</mi><mi>z</mi><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>α</mi><mspace width="0.25em"/><mtext>학습</mtext><mspace width="0.25em"/><mrow><mo>(</mo><mrow><mi>α</mi><mo>&lt;</mo><mn>1</mn><mspace width="0.25em"/><mtext>가정</mtext></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>ELU</mtext></mtd><mtd displaystyle="true"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mi>z</mi></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>α</mi><mrow><mo>(</mo><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mtext>가 아주 작으면</mtext><mspace width="0.25em"/><mo>−</mo><mi>α</mi><mtext>로 포화</mtext></mrow></mtd></mtr></mtable></math>
   <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> <math class="il"><mrow><mi>z</mi><mo>=</mo><mn>−3</mn></mrow></math>일 때: ReLU 0, Leaky(0.01) −0.03, PReLU(α = 0.2) −0.6, ELU(α = 1) ≈ −0.950 &nbsp;|&nbsp; <math class="il"><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow></math>일 때: 넷 다 2</div>
 </div>
 
@@ -2912,7 +2909,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 <div class="formula-block">
   <div class="fb-cap">🖥️ 슬라이드 48 – 50의 도함수 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
   <math display="block"><mrow><mtext>sigmoid:</mtext><mspace width="0.5em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mi mathvariant="normal">d</mi><mrow><mi mathvariant="normal">d</mi><mi>z</mi></mrow></mfrac><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></math>
-  <math display="block"><mrow><mtext>tanh:</mtext><mspace width="0.5em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mrow><mrow><mspace width="0.17em"/><mi>tanh</mi><mspace width="0.17em"/></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+  <math display="block"><mrow><mtext>tanh:</mtext><mspace width="0.5em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
   <math display="block"><mrow><mtext>ReLU:</mtext><mspace width="0.5em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow><mspace width="1.4em"/><mtext>Leaky ReLU:</mtext><mspace width="0.5em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0.01</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
   <div class="fb-line">If <math class="il"><mrow><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>z</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow><mo>&gt;</mo><mn>10</mn><mo>→</mo><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>≈</mo><mn>0</mn></mrow></math> &nbsp;(sigmoid · tanh)</div>
   <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> sigmoid 유도: <math class="il"><mrow><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mo>)</mo></mrow><mn>−1</mn></msup></mrow></math></div>
