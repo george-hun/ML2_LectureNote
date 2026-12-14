@@ -4184,5 +4184,127 @@ dropout은 weight decay 등 다른 regularization · ensemble과 <strong>함께<
   <p>💡 본문 인용 25개 + 🎙️ 원문 토글 78개(교수님 발언 94개 전부, 영어 원문 + 한국어 번역 + 풀어쓰기 3단) + 인라인 SVG 도식 34개 + 표 18개 + 수식 블록 19개 + 코드 블록 2개 포함. 🎯 시험 대비: 계산 4문제 · 서술 5문제 · 수도코드 1개 · O/X 12문항.</p>
 </footer>
 
+
+<script>
+/* sp-spy: 강의노트 모음(index.html) 안에서 열렸을 때 지금 읽는 섹션을 목차에 알린다.
+   file://로 열어도 동작하도록 postMessage만 쓴다.
+   목차를 여닫으면 노트 폭이 바뀌어 글줄이 다시 감긴다. 허브가 hold를 보내면 읽는 선(화면 42%)에 걸린 블록을 잡아 두고,
+   폭이 바뀐 바로 그 프레임(그리기 전)에 그 블록을 같은 높이로 되돌린다. release가 오거나 직접 스크롤하면 놓는다. */
+(function () {
+  if (window.parent === window) return;
+  var root = document.documentElement;
+  var secs = [].slice.call(document.querySelectorAll('section.sec[id]'));
+  if (!secs.length) secs = [].slice.call(document.querySelectorAll('h2[id]'));
+  var file = (function () { try { return decodeURIComponent(location.pathname.split('/').pop()); } catch (e) { return ''; } })();
+  var last, t = 0, flashed = false, skipUntil = 0;
+  function cur() {
+    var c = null;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= 110) c = secs[i].id; else break; }
+    return c;
+  }
+  function send(force) {
+    t = 0;
+    if (!force && Date.now() < skipUntil) return;
+    var c = cur();
+    if (force || c !== last) { last = c; parent.postMessage({ sp: 'sec', sec: c, file: file }, '*'); }
+  }
+  function goTo(y) { var p = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; scrollTo(0, y); root.style.scrollBehavior = p; }
+  function flash(el) {
+    if (!flashed) {
+      flashed = true;
+      var st = document.createElement('style');
+      st.textContent = '@keyframes spflash{0%{box-shadow:0 0 0 6px rgba(57,73,171,.35);background-color:rgba(57,73,171,.12)}100%{box-shadow:0 0 0 6px rgba(57,73,171,0)}}.sp-flash{animation:spflash 1.3s ease-out;border-radius:10px}@media (prefers-reduced-motion:reduce){.sp-flash{animation:none}}';
+      document.head.appendChild(st);
+    }
+    var h = el.querySelector('.sec-head') || el.querySelector('h2') || el;
+    h.classList.remove('sp-flash'); void h.offsetWidth; h.classList.add('sp-flash');
+  }
+  function topPad() {
+    var bar = document.querySelector('.controls');
+    if (bar && getComputedStyle(bar).position === 'sticky') return Math.ceil(bar.getBoundingClientRect().height) + 12;
+    return 12;
+  }
+  // 읽던 자리: 블록 하나와, 읽는 선이 그 블록 높이의 어디쯤(f)에 걸렸는지. sticky · fixed(따라오는 슬라이드 등)는 스크롤해도 안 움직이니 빼고 고른다
+  var hold = null, holding = false, later = false, holdT = 0, seenW = innerWidth, BLOCK = /^(block|flex|grid|list-item|table|flow-root|-webkit-box)/;
+  function pinned(el) { for (; el && el !== document.body; el = el.parentElement) { var p = getComputedStyle(el).position; if (p === 'sticky' || p === 'fixed') return true; } return false; }
+  function blockAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    while (el && el !== document.body && !BLOCK.test(getComputedStyle(el).display)) el = el.parentElement;
+    return el && el !== document.body && el !== root && !pinned(el) ? el : null;
+  }
+  function grab() {
+    // 읽는 선에서 가까운 곳부터, 같은 거리면 아래쪽 먼저 (위아래 배치에서는 슬라이드 창 아래가 읽는 곳)
+    var H = innerHeight, W = root.clientWidth, best = null, ys = [.42, .5, .34, .58, .26, .66, .18, .74], xs = [.5, .72, .28, .88, .12];
+    for (var i = 0; i < ys.length; i++) for (var j = 0; j < xs.length; j++) {
+      var y = Math.round(H * ys[i]), el = blockAt(W * xs[j], y), r = el && el.getBoundingClientRect();
+      if (!r || r.height <= 0) continue;
+      var a = { el: el, y: y, f: (y - r.top) / r.height, h: r.height };
+      if (a.h <= H * .6) return a;               // 문단 · 카드 크기면 바로 쓴다
+      if (!best || a.h < best.h) best = a;       // 너무 큰 덩어리면 더 작은 것을 찾아 본다
+    }
+    return best;
+  }
+  // (x, y)를 덮고 있는 sticky · fixed 덩어리의 아래 끝 (없으면 0)
+  function coverAt(x, y) {
+    for (var p = document.elementFromPoint(x, y); p && p !== document.body; p = p.parentElement) {
+      var s = getComputedStyle(p).position;
+      if (s === 'sticky' || s === 'fixed') return p.getBoundingClientRect().bottom;
+    }
+    return 0;
+  }
+  function keep() {
+    if (!hold || !hold.el.isConnected) return;
+    var r = hold.el.getBoundingClientRect();
+    if (r.height <= 0) return;
+    var dy = r.top + hold.f * r.height - hold.y;
+    if (Math.abs(dy) >= 1) goTo(scrollY + dy);
+    // 되돌린 자리를 위에 붙은 슬라이드 창이 덮으면(나란히 → 위아래로 바뀔 때) 창 바로 아래로 내린다. 덮였는지는 그 블록의 가로 가운데에서 본다
+    r = hold.el.getBoundingClientRect();
+    var c = coverAt(Math.min(Math.max(r.left + r.width / 2, 1), root.clientWidth - 1), hold.y), y = Math.min(c + 12, innerHeight - 40);
+    if (c > hold.y && y > hold.y) goTo(scrollY - (y - hold.y));
+  }
+  function release() { if (!holding) return; keep(); holding = later = false; hold = null; clearTimeout(holdT); root.style.overflowAnchor = ''; }
+  if (window.ResizeObserver) new ResizeObserver(keep).observe(root); // 폭이 바뀐 바로 그 프레임, 그리기 전에
+  addEventListener('resize', function () {                            // 노트 자신의 resize 처리(슬라이드 창 크기 등)가 끝난 뒤 한 번 더
+    seenW = innerWidth; keep();
+    if (later) release();
+  });
+  ['wheel', 'touchstart', 'mousedown'].forEach(function (k) { addEventListener(k, release, { capture: true, passive: true }); });
+  addEventListener('keydown', function (e) { if (/^( |Page(Up|Down)|Arrow(Up|Down)|Home|End)$/.test(e.key)) release(); }, true);
+  addEventListener('scroll', function () { if (!t) t = setTimeout(send, 60); }, { passive: true });
+  addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || e.source !== parent) return;
+    if (m.sp === 'jump') {
+      var el = document.getElementById(m.sec);
+      if (!el) return;
+      skipUntil = Date.now() + 180;
+      goTo(el.getBoundingClientRect().top + scrollY - topPad());
+      flash(el);
+      last = m.sec;
+      parent.postMessage({ sp: 'sec', sec: m.sec, file: file }, '*');
+    } else if (m.sp === 'hold') {
+      release();
+      holding = true; hold = grab();
+      if (hold) root.style.overflowAnchor = 'none'; // 브라우저 자체 스크롤 고정이 엉뚱한 기준으로 끼어들지 않게
+      holdT = setTimeout(release, 3000);
+      parent.postMessage({ sp: 'held', id: m.id }, '*');
+    } else if (m.sp === 'release') {
+      if (innerWidth !== seenW) later = true; // 새 폭의 resize 이벤트가 아직이다: 노트가 그 처리를 마친 뒤에 놓는다
+      else release();
+    }
+  });
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var g = e.target;
+    if (g && (g.tagName === 'INPUT' || g.tagName === 'TEXTAREA' || g.isContentEditable)) return;
+    if ('[]\\/'.indexOf(e.key) >= 0) {
+      if (e.key === '/') e.preventDefault();
+      parent.postMessage({ sp: 'key', key: e.key }, '*');
+    }
+  });
+  send(true);
+})();
+</script>
 </body>
 </html>
