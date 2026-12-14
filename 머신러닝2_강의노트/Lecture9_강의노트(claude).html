@@ -57,6 +57,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
 .figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -80,6 +86,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
 .src-ppt { display: inline-block; font-size: 0.72em; font-weight: bold; color: #5b4b8a; background: #ece9f7; border: 1px solid #c9bce8; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; }
 .src-note { display: inline-block; font-size: 0.72em; font-weight: bold; color: #1e6b52; background: #e3f4ec; border: 1px solid #b5dfc9; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; font-style: normal; }
 .slide-tag { display: inline-block; font-size: 0.78em; font-weight: bold; color: #c5cae9; letter-spacing: 0.3px; margin-bottom: 4px; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -116,32 +156,33 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
+  <p class="toc-note">PPT 쪽은 PDF 쪽 번호다. 이 PDF(인쇄본)에는 원래 14번 슬라이드가 빠져 있어서, 14쪽부터는 슬라이드 모서리 번호와 본문의 "슬라이드 N"이 PDF 쪽보다 1 크다.</p>
   <ol>
-    <li><a href="#sec1">도입 — 머신러닝 3단계의 마지막 칸, Optimization</a> (00:04)</li>
-    <li><a href="#sec2">Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리</a> (01:30)</li>
-    <li><a href="#sec3">오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss</a> (03:05)</li>
-    <li><a href="#sec4">일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴</a> (04:47)</li>
-    <li><a href="#sec5">Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape</a> (06:47)</li>
-    <li><a href="#sec6">Random Search — 왜 "나쁜 아이디어"인가</a> (08:30)</li>
-    <li><a href="#sec7">해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용</a> (09:31)</li>
-    <li><a href="#sec8">Gradient Descent — 반복해서 조금씩 내려가기</a> (11:40)</li>
-    <li><a href="#sec9">초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문)</a> (12:35)</li>
-    <li><a href="#sec10">초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유</a> (17:15)</li>
-    <li><a href="#sec11">Steepest Descent — 기울기의 부호와 이동 방향</a> (19:20)</li>
-    <li><a href="#sec12">Update Rule과 Learning Rate α — 느림 · 진동 · 발산</a> (21:44)</li>
-    <li><a href="#sec13">Training Curve로 진단하기 — 곡선 모양이 알려 주는 α</a> (25:09)</li>
-    <li><a href="#sec14">Batch GD → Stochastic GD — 전체 vs 한 개</a> (26:52)</li>
-    <li><a href="#sec15">Mini-batch Gradient Descent — 양 극단 사이의 균형</a> (30:34)</li>
-    <li><a href="#sec16">큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문)</a> (32:22)</li>
-    <li><a href="#sec17">전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다</a> (36:02)</li>
-    <li><a href="#sec18">Epoch — 데이터셋을 한 바퀴</a> (39:24)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg none" title="슬라이드를 넘기기 전, 학기 첫 주의 &#x27;머신러닝 3단계&#x27; 지도를 말로 다시 꺼낸 도입">슬라이드 없음</span><a href="#sec1">도입 — 머신러닝 3단계의 마지막 칸, Optimization</a> (00:04)</li>
+    <li><span class="ppt-pg none" title="슬라이드를 넘기기 전 말로 설명 (Occam&#x27;s razor 문구는 p.6에 나온다)">슬라이드 없음</span><a href="#sec2">Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리</a> (01:30)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 2–5쪽">p.2–5</span><a href="#sec3">오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss</a> (03:05)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 6–7쪽">p.6–7</span><a href="#sec4">일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴</a> (04:47)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 8–9쪽">p.8–9</span><a href="#sec5">Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape</a> (06:47)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 10쪽">p.10</span><a href="#sec6">Random Search — 왜 "나쁜 아이디어"인가</a> (08:30)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 10–12쪽">p.10–12</span><a href="#sec7">해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용</a> (09:31)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec8">Gradient Descent — 반복해서 조금씩 내려가기</a> (11:40)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec9">초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문)</a> (12:35)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">p.13</span><a href="#sec10">초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유</a> (17:15)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 13–14쪽 · 슬라이드 모서리 번호는 15 (14쪽부터 +1)">p.13–14</span><a href="#sec11">Steepest Descent — 기울기의 부호와 이동 방향</a> (19:20)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 14–15쪽 · 슬라이드 모서리 번호는 15–16">p.14–15</span><a href="#sec12">Update Rule과 Learning Rate α — 느림 · 진동 · 발산</a> (21:44)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 16쪽 · 슬라이드 모서리 번호는 17">p.16</span><a href="#sec13">Training Curve로 진단하기 — 곡선 모양이 알려 주는 α</a> (25:09)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 17–18쪽 · 슬라이드 모서리 번호는 18–19">p.17–18</span><a href="#sec14">Batch GD → Stochastic GD — 전체 vs 한 개</a> (26:52)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">p.19</span><a href="#sec15">Mini-batch Gradient Descent — 양 극단 사이의 균형</a> (30:34)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">p.19</span><a href="#sec16">큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문)</a> (32:22)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 20쪽 · 슬라이드 모서리 번호는 21">p.20</span><a href="#sec17">전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다</a> (36:02)</li>
+    <li><span class="ppt-pg none" title="마지막 2분은 슬라이드 없이 화면에 직접 그리며 설명">판서</span><a href="#sec18">Epoch — 데이터셋을 한 바퀴</a> (39:24)</li>
+    <li><span class="ppt-pg" title="Lecture 9 - Optimization SOI1010 print.pdf 1–20쪽 · 슬라이드 모서리 번호는 15–21 (14쪽부터 +1) · 강의 전체">p.1–20</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 도입 — 머신러닝 3단계의 마지막 칸, Optimization <span class="timestamp">00:04</span></h2>
+<h2 id="sec1">1. 도입 — 머신러닝 3단계의 마지막 칸, Optimization <span class="timestamp">00:04</span> <span class="ppt-pg-h none" title="슬라이드를 넘기기 전, 학기 첫 주의 &#x27;머신러닝 3단계&#x27; 지도를 말로 다시 꺼낸 도입">슬라이드 없음</span></h2>
 
 <p>Lecture 8(Softmax)은 "The next topic is about optimization"이라는 예고로 끝났다. 오늘은 바로 그 주제로 들어간다. 그런데 교수님은 이번 강의 슬라이드를 넘기기 전에, <strong>학기 첫 주에 그려 둔 "머신러닝 3단계" 지도</strong>부터 다시 꺼낸다. 지금까지 배운 모델들(linear regression, logistic regression, softmax, SVM)이 이 지도의 어느 칸을 채웠는지 확인하고, 아직 비어 있는 칸 하나 — <strong>optimization</strong> — 이 오늘의 주제라는 것을 분명히 하려는 것이다.</p>
 
@@ -239,7 +280,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리 <span class="timestamp">01:39</span></h2>
+<h2 id="sec2">2. Occam's Razor와 ‖W‖ 최소화 — Hypothesis Class를 고르는 원리 <span class="timestamp">01:39</span> <span class="ppt-pg-h none" title="슬라이드를 넘기기 전 말로 설명 (Occam&#x27;s razor 문구는 p.6에 나온다)">슬라이드 없음</span></h2>
 
 <p>2단계를 복습하면서 교수님이 특히 힘을 준 부분은 "hypothesis class를 <em>현명하게</em> 고르는 방법"이다. 처음(Lecture 3)에는 모델을 아예 직선으로 못 박는 방식으로 hypothesis class를 정했다. 하지만 그건 너무 딱딱하다. 그래서 등장한 것이 <strong>Occam's razor</strong> — 복잡한 함수도 후보로 열어 두되, training 성적이 비슷하면 가장 단순한 것을 고르는 원리 — 이고, SVM에서 그것은 "margin 최대화 = ‖W‖ 최소화"라는 구체적인 식이 되었다.</p>
 
@@ -291,7 +332,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss <span class="timestamp">03:05</span></h2>
+<h2 id="sec3">3. 오늘의 질문과 SVM 복습 — Hard Margin → Soft Margin → Hinge Loss <span class="timestamp">03:05</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 2–5쪽">PPT p.2–5</span></h2>
 
 <p>지도의 마지막 칸으로 넘어가면서 교수님은 오늘의 질문을 정확히 던진다. "loss function은 여러 개 만들었는데, 그걸 <em>어떻게 최소화하는지</em>는 한 번도 얘기하지 않았다." 그리고 슬라이드로 돌아가, 최소화해야 할 loss들이 어떻게 생겼는지 SVM부터 하나씩 다시 보여 준다. 복습의 목적은 분명하다 — 이 loss들이 모두 <em>"데이터 항 + W 크기 항"</em>이라는 같은 꼴이라는 것, 그리고 그 꼴이 1학년 미적분으로 풀기엔 너무 복잡하다는 것을 보이는 것.</p>
 
@@ -415,12 +456,12 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 5 — Soft-margin SVM objective → Hinge loss</span><br>
-  min<sub>w, w₀, ξ</sub> &nbsp; ‖w‖₂ / 2 + γ Σᵢ₌₁ᴺ ξᵢ<br>
-  s.t. &nbsp; y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾) ≥ 1 − ξᵢ, &nbsp; ξᵢ ≥ 0 &nbsp; ∀i<br><br>
-  ⇒ &nbsp; ξᵢ = max{0, 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)}<br><br>
-  ⇒ &nbsp; min<sub>w, w₀</sub> &nbsp; Σᵢ₌₁ᴺ max{0, 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)} + ‖w‖₂ / (2γ)<br>
-  <span style="color:#ffd54f;">Hinge loss: ℒ<sub>H</sub>(ŷ, y) = max{0, 1 − ŷy}</span>
+  <div class="fb-cap">🖥️ 슬라이드 5 — Soft-margin SVM objective → Hinge loss</div>
+  <math display="block"><mrow><munder><mrow><mrow><mi>min</mi></mrow></mrow><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub><mo>,</mo><mi>𝝃</mi></mrow></munder><mspace width="0.5em"/><mfrac><mrow><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mi>γ</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>ξ</mi><mi>i</mi></msub></mrow></math>
+  <math display="block"><mrow><mtext>s.t.</mtext><mspace width="0.5em"/><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.4em"/><msub><mi>ξ</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mspace width="0.5em"/><mi>∀</mi><mi>i</mi></mrow></math>
+  <math display="block"><mrow><mo>⇒</mo><mspace width="1.4em"/><msub><mi>ξ</mi><mi>i</mi></msub><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo stretchy="false">}</mo></mrow></math>
+  <math display="block"><mrow><mo>⇒</mo><mspace width="1.4em"/><munder><mrow><mrow><mi>min</mi></mrow></mrow><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub></mrow></munder><mspace width="0.5em"/><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo stretchy="false">}</mo><mo>+</mo><mfrac><mrow><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac></mrow></math>
+  <math display="block"><mrow class="c-o"><mrow><mtext>Hinge loss:</mtext><mspace width="0.5em"/><msub><mi>ℒ</mi><mi>H</mi></msub><mrow><mo>(</mo><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi><mspace width="0.17em"/></mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mi>y</mi><mo stretchy="false">}</mo></mrow></mrow></math>
 </div>
 
 <p>슬라이드 5에는 제약식을 ξᵢ ≥ 1 − y⁽ⁱ⁾(w₀ + wᵀx⁽ⁱ⁾)로 다시 쓴 뒤 <strong>Case 1</strong>(1 − y⁽ⁱ⁾(…) ≤ 0이면 가장 작은 ξᵢ = 0)과 <strong>Case 2</strong>(&gt; 0이면 가장 작은 ξᵢ = 1 − y⁽ⁱ⁾(…))로 나눠 max 꼴을 얻는 유도가 적혀 있다 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>. 오늘은 교수님이 "we derived the final objective function, which was the hinge loss"라고 결과만 짚고 넘어갔고, 유도 자체는 Lecture 7(SVM II §12–§15)에서 다룬 내용이다.</p>
@@ -461,7 +502,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴 <span class="timestamp">04:47</span></h2>
+<h2 id="sec4">4. 일반형 𝒥 = Data Loss + λR(w) — Regularization의 세 얼굴 <span class="timestamp">04:47</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 6–7쪽">PPT p.6–7</span></h2>
 
 <p>SVM의 최종 목적 함수를 한 줄 올려 두고, 교수님은 이것을 <strong>모든 모델에 통하는 일반형</strong>으로 바꿔 쓴다. 앞부분은 training data 전체에 대한 평균 loss(<em>data loss</em>, 또는 empirical loss), 뒷부분은 W에 대한 벌점(<em>regularization</em>)이다. 오늘 최소화할 대상 𝒥가 정확히 이 꼴이다.</p>
 
@@ -494,8 +535,8 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  𝒥(w, w₀) = <span style="color:#81d4fa;">(1/N) Σᵢ₌₁ᴺ ℒ(ŷ⁽ⁱ⁾, y⁽ⁱ⁾)</span> + <span style="color:#ffd54f;">λR(w)</span><br><br>
-  <span style="font-size:0.85em;">SVM: ℒ = hinge, R(w) = ‖w‖₂ &nbsp;|&nbsp; Logistic · Softmax: ℒ = cross-entropy &nbsp;|&nbsp; Linear regression: ℒ = squared error</span>
+  <math display="block"><mrow><mi>𝒥</mi><mrow><mo>(</mo><mrow><mi>𝒘</mi><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><munder><munder><mrow><mrow class="c-b"><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>Data loss</mtext></mrow></munder><mo>+</mo><munder><munder><mrow><mrow class="c-o"><mrow><mi>λ</mi><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>Regularization</mtext></mrow></munder></mrow></math>
+  <div class="fb-note">SVM: ℒ = hinge, <math class="il"><mrow><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow><mo>=</mo><mi>‖</mi><mi>𝒘</mi><msub><mi>‖</mi><mn>2</mn></msub></mrow></math> &nbsp;|&nbsp; Logistic · Softmax: ℒ = cross-entropy &nbsp;|&nbsp; Linear regression: ℒ = squared error</div>
 </div>
 
 <div class="prof-quote">
@@ -583,15 +624,15 @@ regularization은 이름이 셋(Occam's razor · prior knowledge · 노이즈 �
 </div>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape <span class="timestamp">06:47</span></h2>
+<h2 id="sec5">5. Cross-Entropy 복습과 Optimization의 목표 — "미분 = 0"으로는 안 풀리는 Loss Landscape <span class="timestamp">06:47</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 8–9쪽">PPT p.8–9</span></h2>
 
 <p>복습의 마지막 조각은 logistic regression과 softmax에서 쓴 <strong>cross-entropy</strong>다. 이렇게 MSE, hinge + regularization, cross-entropy까지 늘어놓은 뒤 교수님이 내리는 결론은 하나다: <em>"보다시피 아주 복잡하다. 1학년 미적분 방식으로는 안 된다."</em> 그리고 바로 optimization의 정의와 loss landscape 그림으로 넘어간다. 오늘 강의가 "해석적 해법 → 수치적 해법"으로 흘러가는 이유가 이 몇 분 안에 다 들어 있다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 8 — Recap: Cross-entropy</span><br>
-  ℒ<sub>CE</sub> = − Σₖ₌₁ᴷ yₖ log ŷₖ<br><br>
-  <span style="font-size:0.9em;">For numerical stability, combine the softmax and cross-entropy: <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></span><br>
-  ℒ<sub>SCE</sub> = − Σₖ₌₁ᴷ yₖ log ( e<sup>zₖ</sup> / Σₖ′ e<sup>zₖ′</sup> ) = − Σₖ₌₁ᴷ ( yₖ zₖ − yₖ log Σₖ′ e<sup>zₖ′</sup> )
+  <div class="fb-cap">🖥️ 슬라이드 8 — Recap: Cross-entropy</div>
+  <math display="block"><mrow><msub><mi>ℒ</mi><mi mathvariant="normal">CE</mi></msub><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mi>k</mi></msub></mrow></math>
+  <div class="fb-line">For numerical stability, combine the <b>softmax</b> and <b>cross-entropy</b>: <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
+  <math display="block"><mrow><msub><mi>ℒ</mi><mi mathvariant="normal">SCE</mi></msub><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><msup><mi>e</mi><msub><mi>z</mi><msup><mi>k</mi><mo>′</mo></msup></msub></msup></mrow></mfrac><mo>=</mo><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>k</mi></msub><msub><mi>z</mi><mi>k</mi></msub><mo>−</mo><msub><mi>y</mi><mi>k</mi></msub><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><msup><mi>e</mi><msub><mi>z</mi><msup><mi>k</mi><mo>′</mo></msup></msub></msup></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <p>슬라이드 8의 아래 절반 — softmax와 cross-entropy를 한 식으로 합쳐 수치적으로 안정하게 만든 ℒ<sub>SCE</sub> — 는 Lecture 8에서 "log 0 문제를 식을 합쳐 해결한다"며 다룬 내용이고, 오늘은 말로 언급되지 않았다. 오늘 교수님이 짚은 것은 윗줄의 cross-entropy 자체다.</p>
@@ -706,7 +747,7 @@ regularization은 이름이 셋(Occam's razor · prior knowledge · 노이즈 �
 </div>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. Random Search — 왜 "나쁜 아이디어"인가 <span class="timestamp">08:30</span></h2>
+<h2 id="sec6">6. Random Search — 왜 "나쁜 아이디어"인가 <span class="timestamp">08:30</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 10쪽">PPT p.10</span></h2>
 
 <p>방정식을 풀 수 없다면 가장 먼저 떠오르는 순진한 방법은 "아무 W나 넣어 보고 제일 나은 걸 고르자"다. 교수님은 이 random search를 일부러 꺼내 놓고 왜 안 되는지 세 가지 이유로 무너뜨린다. 세 번째 이유가 특히 중요하다 — 우리가 그동안 loss를 <em>W의 식</em>으로 공들여 만든 이유가 바로 그 식의 정보를 쓰기 위해서였기 때문이다.</p>
 
@@ -770,7 +811,7 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용 <span class="timestamp">09:31</span></h2>
+<h2 id="sec7">7. 해석적 해법 — 편미분 · Chain Rule · 역행렬의 비용 <span class="timestamp">09:31</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 10–12쪽">PPT p.10–12</span></h2>
 
 <p>"더 나은 아이디어"로 가기 전에, 교수님은 우리가 이미 아는 방법 — 미분해서 critical point를 찾는 <strong>해석적 해법(analytic solution)</strong> — 을 제대로 정리한다. 여기서 나오는 도구(편미분, chain rule, 합의 미분)는 버려지는 게 아니라 gradient descent에서 <em>그대로</em> 다시 쓰인다. 버려지는 건 마지막 단계 "= 0으로 놓고 한 번에 풀기"뿐이다.</p>
 
@@ -783,8 +824,8 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Take partial derivatives</span><br>
-  ∂f/∂xᵢ (x₁, …, x_N) = lim<sub>h→0</sub> [ f(x₁, …, xᵢ + h, …, x_N) − f(x₁, …, xᵢ, …, x_N) ] / h
+  <div class="fb-cap">🖥️ 슬라이드 11 — Take partial derivatives</div>
+  <math display="block"><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow><mo>=</mo><munder><mrow><mrow><mi>lim</mi></mrow></mrow><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>h</mi><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mo>)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></math>
 </div>
 
 <p>편미분 = 다른 변수는 모두 고정하고 <strong>xᵢ 하나만 아주 조금(h) 늘렸을 때 함수가 얼마나 변하는가</strong>의 비율. 이 정의는 §11에서 "기울기가 양수면 W를 키울 때 loss도 커진다"를 설명하는 근거로 다시 쓰인다.</p>
@@ -798,8 +839,8 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Use chain rule</span><br>
-  ∂ℒ/∂wⱼ = Σₖ′ (∂ℒ/∂ŷₖ′) · (∂ŷₖ′/∂wⱼ)
+  <div class="fb-cap">🖥️ 슬라이드 11 — Use chain rule</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow></mfrac><mfrac><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
 </div>
 
 <div class="figure">
@@ -853,8 +894,9 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 — Derivatives for cost function (average over training data points)</span><br>
-  ∂𝒥/∂wⱼ = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ = Σᵢ₌₁ᴺ Σₖ′ (∂ℒ⁽ⁱ⁾/∂ŷₖ′)(∂ŷₖ′/∂wⱼ), &nbsp;&nbsp; ℒ⁽ⁱ⁾ = ℒ(ŷ⁽ⁱ⁾, y⁽ⁱ⁾)
+  <div class="fb-cap">🖥️ 슬라이드 11 — Derivatives for cost function (average over training data points)</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munder><mo>∑</mo><msup><mi>k</mi><mo>′</mo></msup></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow></mfrac><mfrac><mrow><mi>∂</mi><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><msup><mi>k</mi><mo>′</mo></msup></msub></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>=</mo><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mover accent="true"><mrow><mi>𝒚</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>𝒚</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <div class="warning">
@@ -878,9 +920,10 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 12 — Optimization: Analytic Solution</span><br>
-  Find critical points by setting partial derivatives = 0: &nbsp; ∂𝒥/∂wⱼ = 0<br><br>
-  <span style="color:#a5d6a7;">Pros: Exact solution</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span style="color:#ef9a9a;">Cons: Involves matrix inversion, a computationally expensive algorithm — 𝒪(d³) for linear model</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>
+  <div class="fb-cap">🖥️ 슬라이드 12 — Optimization: Analytic Solution</div>
+  <div class="fb-line">Find critical points by setting <b>partial derivatives = 0</b>:</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>
+  <div class="fb-line"><span class="t-g">Pros: Exact solution</span> &nbsp;|&nbsp; <span class="t-r">Cons: Involves matrix inversion, a computationally expensive algorithm — <math class="il"><mrow><mi>𝒪</mi><mrow><mo>(</mo><msup><mi>d</mi><mn>3</mn></msup><mo>)</mo></mrow></mrow></math> for linear model</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
 </div>
 
 <table>
@@ -905,7 +948,7 @@ random search가 나쁜 근본 이유: <strong>loss를 W의 식으로 만든 노
 </div>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Gradient Descent — 반복해서 조금씩 내려가기 <span class="timestamp">11:40</span></h2>
+<h2 id="sec8">8. Gradient Descent — 반복해서 조금씩 내려가기 <span class="timestamp">11:40</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p>드디어 오늘의 주인공이 등장한다. <strong>gradient descent</strong>는 방정식을 풀지 않는다. 현재 위치에서 기울기를 계산하고, 그 반대 방향으로 조금 움직이고, 다시 기울기를 계산하는 일을 loss가 충분히 작아질 때까지 반복한다. 교수님은 슬라이드 13을 띄워 두고 이후 약 9분(11:40 ~ 20:31) 동안 이 슬라이드 위에서 초기화 질문(§9–§10)과 steepest descent(§11)까지 설명한다.</p>
 
@@ -977,7 +1020,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 </div>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문) <span class="timestamp">12:35</span></h2>
+<h2 id="sec9">9. 초기화 ① — 왜 0 근처의 작은 값인가 (교수님 질문) <span class="timestamp">12:35</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p>gradient descent의 첫 단계는 출발점을 정하는 것이다. 슬라이드 13에는 "Randomly initialize weights to something reasonable — Small values near 0: <strong>why?</strong>"라고 질문이 그대로 적혀 있고, 교수님은 이 질문을 학생들에게 직접 던진 뒤 <strong>약 3분(12:54 ~ 15:40)</strong> 동안 힌트를 바꿔 가며 기다린다. 오늘 강의에서 가장 길게 머문 장면이자, 교수님이 "이렇게 생각하라"는 사고법까지 가르친 장면이다 — 시험 포인트일 가능성이 매우 높다.</p>
 
@@ -1076,7 +1119,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 </div>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유 <span class="timestamp">17:15</span></h2>
+<h2 id="sec10">10. 초기화 ② — "Why"에 답하는 사고법 · 정확히 0이 아닌 이유 <span class="timestamp">17:15</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13쪽">PPT p.13</span></h2>
 
 <p>정답을 정리한 뒤 교수님은 한 걸음 물러서서 <strong>이런 질문에 답하는 방법 자체</strong>를 가르친다. 이 수업에서 "왜 이렇게 설계하지?"라는 질문을 받으면 무엇을 떠올려야 하는지에 대한 공식이다. 그리고 미뤄 두었던 두 번째 질문 — 왜 <em>정확히</em> 0은 안 되는가 — 에 답한다.</p>
 
@@ -1165,7 +1208,7 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 </div>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. Steepest Descent — 기울기의 부호와 이동 방향 <span class="timestamp">19:20</span></h2>
+<h2 id="sec11">11. Steepest Descent — 기울기의 부호와 이동 방향 <span class="timestamp">19:20</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 13–14쪽 · 슬라이드 모서리 번호는 15 (14쪽부터 +1)">PPT p.13–14</span></h2>
 
 <p>출발점을 정했으니 이제 "어느 방향으로 움직이나?"다. 답은 슬라이드 13의 마지막 bullet — <strong>direction of steepest descent = the opposite direction of the gradient</strong>. 교수님은 슬라이드 13의 그림(검은 점 = Initial weight)을 손으로 짚어 가며 한 걸음씩 설명한 뒤(19:40 ~), 슬라이드 15로 넘어가 미분의 부호로 이 규칙을 정당화한다(20:31 ~).</p>
 
@@ -1186,9 +1229,9 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 15 — Gradient Descent: Observe</span><br>
-  If &nbsp;∂𝒥/∂wⱼ &gt; 0, then increasing wⱼ <strong>increases</strong> 𝒥<br>
-  If &nbsp;∂𝒥/∂wⱼ &lt; 0, then increasing wⱼ <strong>decreases</strong> 𝒥
+  <div class="fb-cap">🖥️ 슬라이드 15 — Gradient Descent: Observe</div>
+  <div class="fb-line">If &nbsp;<math class="il"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow></math>, then increasing <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> <b>increases</b> <math class="il"><mi>𝒥</mi></math></div>
+  <div class="fb-line">If &nbsp;<math class="il"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>&lt;</mo><mn>0</mn></mrow></math>, then increasing <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> <b>decreases</b> <math class="il"><mi>𝒥</mi></math></div>
 </div>
 
 <div class="prof-quote">
@@ -1247,14 +1290,14 @@ gradient descent = <strong>"현재 위치의 기울기만 보고, 반대 방향�
 </div>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. Update Rule과 Learning Rate α — 느림 · 진동 · 발산 <span class="timestamp">21:44</span></h2>
+<h2 id="sec12">12. Update Rule과 Learning Rate α — 느림 · 진동 · 발산 <span class="timestamp">21:44</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 14–15쪽 · 슬라이드 모서리 번호는 15–16">PPT p.14–15</span></h2>
 
 <p>방향(기울기의 반대)을 정했으니 남은 건 <strong>보폭</strong>이다. 슬라이드 15의 업데이트 식에 새 기호 α가 등장하고, 교수님은 이것이 "앞으로 계속 쓸 새 용어" <strong>learning rate</strong>라고 소개한다. 이어서 α가 너무 작을 때, 너무 클 때, 훨씬 더 클 때 무슨 일이 생기는지를 슬라이드 16의 세 그림으로 보여 준다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 15 — Thus, the following update decreases the cost function</span><br>
-  wⱼ ← wⱼ − α · ∂𝒥/∂wⱼ<br><br>
-  <span style="font-size:0.88em;">α is a <strong>learning rate</strong> — aka step size · The larger it is, the faster wⱼ changes · Hyperparameter</span>
+  <div class="fb-cap">🖥️ 슬라이드 15 — Thus, the following update decreases the cost function</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">α is a <b>learning rate</b> — aka step size · The larger it is, the faster <math class="il"><msub><mi>w</mi><mi>j</mi></msub></math> changes · Hyperparameter</div>
 </div>
 
 <div class="prof-quote">
@@ -1366,7 +1409,7 @@ learning rate α는 <strong>보폭</strong>이다. 너무 작으면 느리고(sl
 </div>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Training Curve로 진단하기 — 곡선 모양이 알려 주는 α <span class="timestamp">25:09</span></h2>
+<h2 id="sec13">13. Training Curve로 진단하기 — 곡선 모양이 알려 주는 α <span class="timestamp">25:09</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 16쪽 · 슬라이드 모서리 번호는 17">PPT p.16</span></h2>
 
 <p>learning rate에 정답이 없다면, 지금 고른 α가 좋은지는 어떻게 아나? 교수님의 답은 "학습시키면서 그래프를 그려 봐라"다. 반복(iteration)에 따라 loss가 어떻게 줄어드는지 — <strong>training curve</strong> — 의 <em>모양</em>이 α가 너무 작은지, 적당한지, 너무 큰지를 알려 준다. 교수님은 슬라이드 17을 띄워 놓고 곡선을 손으로 그려 가며 설명한다.</p>
 
@@ -1452,14 +1495,14 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </div>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Batch GD → Stochastic GD — 전체 vs 한 개 <span class="timestamp">26:52</span></h2>
+<h2 id="sec14">14. Batch GD → Stochastic GD — 전체 vs 한 개 <span class="timestamp">26:52</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 17–18쪽 · 슬라이드 모서리 번호는 18–19">PPT p.17–18</span></h2>
 
 <p>지금까지는 기울기 ∂𝒥/∂wⱼ를 <em>당연히</em> 전체 training set으로 계산했다(§7: "합의 미분 = 미분의 합"). 교수님은 이 방식에 이름을 붙이고(<strong>batch gradient descent</strong>), 데이터가 커지면 왜 현실적으로 쓸 수 없는지 보인 뒤, 정반대 극단인 <strong>stochastic gradient descent</strong>로 간다. 다음 절의 mini-batch는 이 둘의 절충이다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 18 — Batch Gradient Descent</span><br>
-  wⱼ ← wⱼ − α · ∂𝒥/∂wⱼ, &nbsp;&nbsp;&nbsp; ∂𝒥/∂wⱼ = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ<br><br>
-  <span style="font-size:0.88em;">𝒥 has been the average loss over the entire training examples → batch gradient descent (BGD), or batch training · BGD is <span style="color:#ff8a80;">impractical</span> if you have a large dataset (e.g., ImageNet: millions of training examples)</span>
+  <div class="fb-cap">🖥️ 슬라이드 18 — Batch Gradient Descent</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">𝒥 has been the average loss over the entire training examples → batch gradient descent (BGD), or batch training · BGD is <span class="t-r">impractical</span> if you have a large dataset (e.g., ImageNet: millions of training examples)</div>
 </div>
 
 <div class="prof-quote">
@@ -1491,8 +1534,9 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 19 — Stochastic Gradient Descent (SGD)</span><br>
-  wⱼ ← wⱼ − α · ∂ℒ⁽ⁱ⁾/∂wⱼ &nbsp;&nbsp;&nbsp; (i: 균등하게 무작위로 고른 example 하나)
+  <div class="fb-cap">🖥️ 슬라이드 19 — Stochastic Gradient Descent (SGD)</div>
+  <math display="block"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note">(i: 균등하게 무작위로 고른 example 하나)</div>
 </div>
 
 <div class="prof-quote">
@@ -1519,9 +1563,9 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 19 — Mathematical Justification: SGD is an unbiased estimate of BGD</span><br>
-  𝔼[ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = Σᵢ₌₁ᴺ ∂ℒ⁽ⁱ⁾/∂wⱼ = ∂𝒥/∂wⱼ<br><br>
-  <span style="font-size:0.88em; color:#c5e1a5;">✍️ 정확히는: i가 확률 1/N로 균등하게 뽑히므로 𝔼ᵢ[∂ℒ⁽ⁱ⁾/∂wⱼ] = Σᵢ (1/N)·∂ℒ⁽ⁱ⁾/∂wⱼ = ∂𝒥/∂wⱼ &nbsp;(𝒥 = 평균일 때 — §7 주의 박스와 같은 1/N 문제)</span>
+  <div class="fb-cap">🖥️ 슬라이드 19 — Mathematical Justification: SGD is an unbiased estimate of BGD</div>
+  <math display="block"><mrow><mi>𝔼</mi><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+  <div class="fb-note"><span class="t-g">✍️ 정확히는: i가 확률 1/N로 균등하게 뽑히므로 <math class="il"><mrow><msub><mi>𝔼</mi><mi>i</mi></msub><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math> &nbsp;(𝒥 = 평균일 때 — §7 주의 박스와 같은 1/N 문제)</span></div>
 </div>
 
 <div class="example">
@@ -1541,7 +1585,7 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </div>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Mini-batch Gradient Descent — 양 극단 사이의 균형 <span class="timestamp">30:34</span></h2>
+<h2 id="sec15">15. Mini-batch Gradient Descent — 양 극단 사이의 균형 <span class="timestamp">30:34</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">PPT p.19</span></h2>
 
 <p>BGD는 정확하지만 한 걸음이 너무 비싸고, SGD는 싸지만 너무 시끄럽고 GPU를 놀린다. 교수님 말대로 "여러분이 예상하는 것" — <strong>중간을 고른다</strong>. 한 걸음에 GPU가 담을 수 있는 만큼의 예제를 무작위로 뽑아 쓰는 <strong>mini-batch gradient descent</strong>다. 실제 딥러닝에서 "SGD"라고 부르는 것도 대부분 이 mini-batch 방식이다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>.</p>
 
@@ -1562,10 +1606,13 @@ learning rate는 <strong>그래프를 보고 고른다</strong>. training loss�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 20 — Mini-batch Gradient Descent</span><br>
-  ℳ ⊂ {1, …, N} : mini-batch (uniformly at random) &nbsp;&nbsp;→&nbsp;&nbsp; <span style="color:#c5e1a5;">wⱼ ← wⱼ − α · (1/|ℳ|) Σᵢ∈ℳ ∂ℒ⁽ⁱ⁾/∂wⱼ &nbsp;(✍️ 슬라이드에 식으로는 없지만 위 정의대로 쓴 업데이트)</span><br><br>
-  larger mini-batches leads to smaller variance:<br>
-  Var[ (1/|ℳ|) Σᵢ∈ℳ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = (1/|ℳ|²) Σᵢ∈ℳ Var[ ∂ℒ⁽ⁱ⁾/∂wⱼ ] = (1/|ℳ|) Var[ ∂ℒ⁽ⁱ⁾/∂wⱼ ]
+  <div class="fb-cap">🖥️ 슬라이드 20 — Mini-batch Gradient Descent</div>
+  <div class="fb-line"><math class="il"><mrow><mi>ℳ</mi><mo>⊂</mo><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo stretchy="false">}</mo></mrow></math> : mini-batch (uniformly at random) &nbsp;→&nbsp; <span class="t-g"><math class="il"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><msub><mi>w</mi><mi>j</mi></msub><mo>−</mo><mi>α</mi><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow></math> &nbsp;(✍️ 슬라이드에 식으로는 없지만 위 정의대로 쓴 업데이트)</span></div>
+  <div class="fb-line">larger mini-batches leads to smaller variance:</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mrow><mi>Var</mi></mrow><mrow><mo>[</mo><mrow><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow><mo>]</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><msup><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>ℳ</mi></mrow></munder><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><mrow><mspace width="0.17em"/><mi>Var</mi></mrow><mrow><mo>[</mo><mfrac><mrow><mi>∂</mi><msup><mi>ℒ</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>]</mo></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <div class="prof-quote">
@@ -1635,7 +1682,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 </div>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. 큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문) <span class="timestamp">32:22</span></h2>
+<h2 id="sec16">16. 큰 Mini-batch엔 큰 Learning Rate — "Leap of Faith" (교수님 질문) <span class="timestamp">32:22</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 19쪽 · 슬라이드 모서리 번호는 20">PPT p.19</span></h2>
 
 <p>슬라이드 20의 마지막 줄 — "Set the learning rate accordingly: If large |ℳ|: larger learning rate / If small |ℳ|: smaller learning rate" — 에서 교수님은 오늘 두 번째 질문을 던진다. 이번에는 첫 질문(§9)과 달리 <strong>"힌트: 항상 generalization에 관한 건 아니다"</strong>라고 못 박는다. §10에서 교수님이 남긴 단서 "Although it's not always generalization"이 여기서 회수된다. 질문부터 정답까지 약 3분(32:44 ~ 36:00).</p>
 
@@ -1764,8 +1811,8 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 </div>
 
 <div class="formula-block">
-  |ℳ| ↑ &nbsp;⇒&nbsp; Var[기울기] ∝ 1/|ℳ| ↓ &nbsp;⇒&nbsp; 방향을 더 믿을 수 있음 &nbsp;⇒&nbsp; 큰 α로도 안전 &nbsp;⇒&nbsp; 같은 거리를 더 적은 걸음에 (faster)<br><br>
-  |ℳ| ↓ &nbsp;⇒&nbsp; 노이즈 ↑ &nbsp;⇒&nbsp; 방향이 틀릴 수 있음 &nbsp;⇒&nbsp; 작은 α로 조심 &nbsp;⇒&nbsp; 틀린 걸음의 피해를 작게
+  <div class="fb-line"><math class="il"><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></math> ↑ &nbsp;⇒&nbsp; Var[기울기] ∝ <math class="il"><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac></math> ↓ &nbsp;⇒&nbsp; 방향을 더 믿을 수 있음 &nbsp;⇒&nbsp; 큰 α로도 안전 &nbsp;⇒&nbsp; 같은 거리를 더 적은 걸음에 (faster)</div>
+  <div class="fb-line"><math class="il"><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>ℳ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></math> ↓ &nbsp;⇒&nbsp; 노이즈 ↑ &nbsp;⇒&nbsp; 방향이 틀릴 수 있음 &nbsp;⇒&nbsp; 작은 α로 조심 &nbsp;⇒&nbsp; 틀린 걸음의 피해를 작게</div>
 </div>
 
 <table>
@@ -1787,7 +1834,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 </div>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. 전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다 <span class="timestamp">36:02</span></h2>
+<h2 id="sec17">17. 전체 학습 알고리즘 — 하나의 루프로 모든 모델을 학습한다 <span class="timestamp">36:02</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 20쪽 · 슬라이드 모서리 번호는 21">PPT p.20</span></h2>
 
 <p>지금까지의 조각(초기화 · mini-batch · 기울기 · update rule · 멈춤 기준)을 교수님이 하나의 알고리즘으로 조립한다. 중요한 건 이 루프가 <strong>모델과 무관하다</strong>는 점이다. SVM이든 softmax든 linear regression이든 바뀌는 건 "forward에서 ŷ을 어떻게 계산하느냐"와 "어떤 loss를 쓰느냐"뿐, 학습 절차는 같다. §3 표의 "최소화 방법: 얘기한 적 없음" 칸이 전부 이 알고리즘으로 채워진다.</p>
 
@@ -1880,7 +1927,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 </div>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. Epoch — 데이터셋을 한 바퀴 <span class="timestamp">39:24</span></h2>
+<h2 id="sec18">18. Epoch — 데이터셋을 한 바퀴 <span class="timestamp">39:24</span> <span class="ppt-pg-h none" title="마지막 2분은 슬라이드 없이 화면에 직접 그리며 설명">판서</span></h2>
 
 <p>강의의 마지막 2분은 <strong>슬라이드 없이</strong> 진행된다. 교수님이 데이터 포인트 10개를 예로 들어(화면에 직접 그리며 "this, this, this"로 가리킴) <strong>epoch</strong>라는 용어를 정의한다. §15에서 교수님이 말로 덧붙였던 "<em>without replacement</em>"가 여기서 의미를 갖는다. 과제에서 바로 쓰이는 용어라고 강조했으니 정의를 정확히 기억하자.</p>
 
@@ -1988,7 +2035,7 @@ mini-batch gradient descent = <strong>"하나도 아니고 전체도 아닌, GPU
 </div>
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:04 ~ 41:13</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:04 ~ 41:13</span> <span class="ppt-pg-h" title="Lecture 9 - Optimization SOI1010 print.pdf 1–20쪽 · 슬라이드 모서리 번호는 15–21 (14쪽부터 +1) · 강의 전체">PPT p.1–20</span></h2>
 
 <p>41분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드)이 함께 흘러갔다. 본문 곳곳에 그 순간의 슬라이드를 🖥️ 박스로 끼워 넣었지만, 마지막으로 어느 슬라이드가 강의 시간축의 어디에 있었는지, 그리고 교수님이 질문을 던지고 기다린 두 장면이 어디였는지 한눈에 정리한다.</p>
 

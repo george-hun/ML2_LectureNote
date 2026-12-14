@@ -67,6 +67,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -101,6 +107,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
   th, td { padding: 7px 10px; }
   th:not(.num):not(.nowrap), td:not(.num):not(.nowrap) { min-width: 6.5em; }
 }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -143,32 +183,32 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다</a> (00:02)</li>
-    <li><a href="#sec2">XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기</a> (02:18)</li>
-    <li><a href="#sec3">손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words</a> (03:48)</li>
-    <li><a href="#sec4">Representation Learning — φ를 찾는 일이 곧 딥러닝</a> (06:37)</li>
-    <li><a href="#sec5">φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나</a> (07:54)</li>
-    <li><a href="#sec6">깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것"</a> (09:57)</li>
-    <li><a href="#sec7">뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b)</a> (11:16)</li>
-    <li><a href="#sec8">구조 입히기 — 층 · Feedforward · 세 구성요소</a> (14:10)</li>
-    <li><a href="#sec9">입력층과 출력층 — 출력층은 "이미 배운 것"</a> (15:51)</li>
-    <li><a href="#sec10">Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다</a> (18:48)</li>
-    <li><a href="#sec11">DAG · Fully Connected · MLP — 함수의 합성과 Modularity</a> (20:49)</li>
-    <li><a href="#sec12">다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화</a> (24:17)</li>
-    <li><a href="#sec13">Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든</a> (28:34)</li>
-    <li><a href="#sec14">Overfitting → Regularization — "자유는 주되 단순하게"</a> (30:55)</li>
-    <li><a href="#sec15">Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient</a> (36:28)</li>
-    <li><a href="#sec16">Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout)</a> (39:32)</li>
-    <li><a href="#sec17">도함수(건너뛰었지만 필수)와 실전 조언</a> (45:25)</li>
-    <li><a href="#sec18">다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게?</a> (47:13)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 2–3쪽">p.2–3</span><a href="#sec1">ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다</a> (00:02)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 4–6쪽">p.4–6</span><a href="#sec2">XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기</a> (02:18)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 7–9쪽">p.7–9</span><a href="#sec3">손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words</a> (03:48)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 10–13쪽">p.10–13</span><a href="#sec4">Representation Learning — φ를 찾는 일이 곧 딥러닝</a> (06:37)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 14–16쪽">p.14–16</span><a href="#sec5">φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나</a> (07:54)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 17–19쪽">p.17–19</span><a href="#sec6">깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것"</a> (09:57)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 20–25쪽">p.20–25</span><a href="#sec7">뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b)</a> (11:16)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 26–28쪽">p.26–28</span><a href="#sec8">구조 입히기 — 층 · Feedforward · 세 구성요소</a> (14:10)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 29–33쪽">p.29–33</span><a href="#sec9">입력층과 출력층 — 출력층은 "이미 배운 것"</a> (15:51)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 34쪽">p.34</span><a href="#sec10">Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다</a> (18:48)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 35–37쪽">p.35–37</span><a href="#sec11">DAG · Fully Connected · MLP — 함수의 합성과 Modularity</a> (20:49)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 38–40쪽">p.38–40</span><a href="#sec12">다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화</a> (24:17)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 41–42쪽">p.41–42</span><a href="#sec13">Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든</a> (28:34)</li>
+    <li><span class="ppt-pg none" title="이번 PDF에 없는 이전 강의 슬라이드(Lecture 5 p.4 · Lecture 9 p.6)를 띄운 것으로 추정">이전 강의</span><a href="#sec14">Overfitting → Regularization — "자유는 주되 단순하게"</a> (30:55)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 43–44쪽">p.43–44</span><a href="#sec15">Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient</a> (36:28)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 45–47쪽">p.45–47</span><a href="#sec16">Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout)</a> (39:32)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 48–51쪽">p.48–51</span><a href="#sec17">도함수(건너뛰었지만 필수)와 실전 조언</a> (45:25)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 52쪽">p.52</span><a href="#sec18">다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게?</a> (47:13)</li>
+    <li><span class="ppt-pg" title="Lecture 11 Feedforward Neural Networks (1).pdf 1–52쪽 · 강의 전체">p.1–52</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다 <span class="timestamp">00:02</span></h2>
+<h2 id="sec1">1. ML 1-2-3 복습 — 오늘은 첫 칸 "feature"로 돌아간다 <span class="timestamp">00:02</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 2–3쪽">PPT p.2–3</span></h2>
 
 <p>Lecture 9 – 10의 두 번에 걸쳐 optimization(SGD → momentum → Adam)을 끝냈다. 오늘부터 새 주제 <strong>deep neural network</strong>가 시작된다. 그런데 교수님은 새 주제를 꺼내자마자 학기 첫날의 그림, "머신러닝 1-2-3"으로 돌아간다. 오늘 배울 것이 그 세 칸 중 <em>아직 제대로 다루지 않은 한 칸</em>을 채우는 이야기이기 때문이다.</p>
 
@@ -244,7 +284,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기 <span class="timestamp">02:18</span></h2>
+<h2 id="sec2">2. XOR와 Feature Map — 선형 분류기의 한계를 공간 이동으로 넘기 <span class="timestamp">02:18</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 4–6쪽">PPT p.4–6</span></h2>
 
 <p>"feature가 왜 중요한가?"에 대한 교수님의 답은 분류 단원에서 이미 한 번 본 장면이다. 직선(초평면) 하나로는 절대 나눌 수 없는 데이터가 있고, 그런 데이터도 <strong>적당한 공간으로 옮기면</strong> 직선 하나로 나뉜다.</p>
 
@@ -346,9 +386,9 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span><br>
-  ψ(x₁, x₂) = ( x₁, x₂, z ),&nbsp;&nbsp; z = e^(−r²) = e^(−(x₁² + x₂²))<br><br>
-  분류: z &gt; 0.33 → 빨강 (안쪽),&nbsp;&nbsp; z &lt; 0.33 → 초록 (바깥쪽) &nbsp;⟺&nbsp; r &lt; √(ln 3) ≈ 1.05
+  <div class="fb-cap">원형 데이터를 위한 feature mapping <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
+  <math display="block"><mrow><mi>𝝍</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><mi>z</mi><mo>=</mo><msup><mi>e</mi><msup><mrow><mo>−</mo><mi>r</mi></mrow><mn>2</mn></msup></msup><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mrow><mo>(</mo><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo lspace="0.08em" rspace="0.08em">+</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mo>)</mo></mrow></mrow></msup></mrow></math>
+  <div class="fb-line">분류: <math class="il"><mrow><mi>z</mi><mo>&gt;</mo><mn>0.33</mn></mrow></math> → <span class="t-r">빨강 (안쪽)</span>, &nbsp; <math class="il"><mrow><mi>z</mi><mo>&lt;</mo><mn>0.33</mn></mrow></math> → <span class="t-g">초록 (바깥쪽)</span> &nbsp; ⟺ &nbsp; <math class="il"><mrow><mi>r</mi><mo>&lt;</mo><msqrt><mrow><mrow><mi>ln</mi><mspace width="0.17em"/></mrow><mn>3</mn></mrow></msqrt><mo>≈</mo><mn>1.05</mn></mrow></math></div>
 </div>
 
 <div class="prof-quote">
@@ -364,7 +404,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words <span class="timestamp">03:48</span></h2>
+<h2 id="sec3">3. 손으로 설계한 Feature 세 가지 — Color Histogram · HoG · Bag of Words <span class="timestamp">03:48</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 7–9쪽">PPT p.7–9</span></h2>
 
 <p>딥러닝 이전의 컴퓨터 비전은 "좋은 φ"를 사람이 고안했다. 교수님은 그 대표 세 가지를 차례로 보여 주는데, 각각이 앞의 것의 약점을 메우는 순서로 되어 있다 — 색만 보기 → 구조만 보기 → 둘 다 보기.</p>
 
@@ -489,7 +529,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. Representation Learning — φ를 찾는 일이 곧 딥러닝 <span class="timestamp">06:37</span></h2>
+<h2 id="sec4">4. Representation Learning — φ를 찾는 일이 곧 딥러닝 <span class="timestamp">06:37</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 10–13쪽">PPT p.10–13</span></h2>
 
 <p>여기서 강의의 방향이 정해진다. 선형 모델 Wᵀ(·) + b는 그대로 두고, 그 앞에 들어가는 φ를 데이터에서 찾는다. 교수님은 이 분야의 이름과 딥러닝의 위치를 한 문장에 정리한다.</p>
 
@@ -555,9 +595,9 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  y = wᵀ φ(x) + b<br><br>
-  φ : feature mapping — representation learning이 찾는 것 (슬라이드 13: "Learn φ")<br>
-  w, b : 선형 모델 — 지금까지 배운 회귀 · 분류 (슬라이드 13: "Learn w")
+  <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>ϕ</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>+</mo><mi>b</mi></mrow></math>
+  <div class="fb-note"><math class="il"><mi>ϕ</mi></math> : feature mapping — representation learning이 찾는 것 (슬라이드 13: "Learn ϕ")</div>
+  <div class="fb-note"><math class="il"><mrow><mi>𝒘</mi><mo>,</mo><mi>b</mi></mrow></math> : 선형 모델 — 지금까지 배운 회귀 · 분류 (슬라이드 13: "Learn 𝐰")</div>
 </div>
 
 <div class="key">
@@ -566,7 +606,7 @@ function closeToggle(btn) {
 
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나 <span class="timestamp">07:54</span></h2>
+<h2 id="sec5">5. φ(x)의 각 차원도 W처럼 학습 — 선형이면 왜 안 되나 <span class="timestamp">07:54</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 14–16쪽">PPT p.14–16</span></h2>
 
 <p>"φ를 학습한다"는 말은 아직 추상적이다. 교수님은 이걸 그림 한 장으로 구체화한다. 선형 모델에서 입력과 출력을 잇는 선 하나하나가 parameter였던 것처럼, φ(x)의 <strong>각 차원</strong>도 앞 단계와 선으로 이어 두고 그 선들을 배우면 된다.</p>
 
@@ -587,8 +627,15 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  슬라이드 15: φᵢ(x) = θᵢᵀx &nbsp;&nbsp;(i = 1, …, m) &nbsp;&nbsp;→&nbsp;&nbsp; φ(x) = Θx &nbsp;&nbsp;(Θ의 i번째 행 = θᵢᵀ)<br><br>
-  y = wᵀφ(x) = wᵀΘx = (Θᵀw)ᵀx = w′ᵀx &nbsp;&nbsp;← 결국 선형 모델 하나 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>
+  <div class="fb-cap">🖥️ 슬라이드 15 — 선형 feature mapping이면 결국 선형 모델 하나</div>
+  <math display="block"><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>=</mo><msubsup><mi>𝜽</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>𝒙</mi><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>ϕ</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>=</mo><mi>Θ</mi><mi>𝒙</mi><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>Θ</mi><mtext>의</mtext><mspace width="0.25em"/><mi>i</mi><mtext>번째 행</mtext><mo>=</mo><msubsup><mi>𝜽</mi><mi>i</mi><mi>⊤</mi></msubsup></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mi>y</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>ϕ</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>Θ</mi><mi>𝒙</mi></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mrow><mo>(</mo><mrow><msup><mi>Θ</mi><mi>⊤</mi></msup><mi>𝒘</mi></mrow><mo>)</mo></mrow><mi>⊤</mi></msup><mi>𝒙</mi></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow class="hl"><mrow><msup><msup><mi>𝒘</mi><mo>′</mo></msup><mi>⊤</mi></msup><mi>𝒙</mi></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">← 결국 선형 모델 하나 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
 </div>
 
 <div class="example">
@@ -604,9 +651,10 @@ function closeToggle(btn) {
 </div>
 
 <div class="formula-block">
-  슬라이드 16: φᵢ(x) = g(θᵢᵀx) &nbsp;&nbsp;→&nbsp;&nbsp; φ(x) = g(Θx) &nbsp;&nbsp;(g는 원소마다 따로 적용)<br><br>
-  y = wᵀ g(Θx) &nbsp;&nbsp;← g가 사이에 끼어 있어서 Θᵀw처럼 하나로 합칠 수 없다<br>
-  g(·) : non-linear activation function &nbsp;&nbsp;(다른 표기: σ(·))
+  <div class="fb-cap">🖥️ 슬라이드 16 — 비선형 activation 함수를 끼워 넣기</div>
+  <math display="block"><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>=</mo><mrow class="c-r"><mi>g</mi></mrow><mrow><mo>(</mo><mrow><msubsup><mi>𝜽</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>𝒙</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>ϕ</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>=</mo><mrow class="c-r"><mi>g</mi></mrow><mrow><mo>(</mo><mrow><mi>Θ</mi><mi>𝒙</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>g</mi><mtext>는 원소마다 따로 적용</mtext></mrow><mo>)</mo></mrow></mrow></math>
+  <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><mrow class="c-r"><mi>g</mi></mrow><mrow><mo>(</mo><mrow><mi>Θ</mi><mi>𝒙</mi></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-note">← <math class="il"><mi>g</mi></math>가 사이에 끼어 있어서 <math class="il"><mrow><msup><mi>Θ</mi><mi>⊤</mi></msup><mi>𝒘</mi></mrow></math>처럼 하나로 합칠 수 없다 &nbsp;|&nbsp; <span class="t-r"><math class="il"><mrow><mi>g</mi><mrow><mo>(</mo><mo>·</mo><mo>)</mo></mrow></mrow></math></span> : non-linear activation function &nbsp;(다른 표기: <span class="t-r"><math class="il"><mrow><mi>σ</mi><mrow><mo>(</mo><mo>·</mo><mo>)</mo></mrow></mrow></math></span>)</div>
 </div>
 
 <p>지금까지 나온 φ의 세 가지 선택지를 나란히 놓으면, 왜 "학습 가능한 <em>비선형</em> φ"여야 하는지 분명해진다.</p>
@@ -659,7 +707,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것" <span class="timestamp">09:57</span></h2>
+<h2 id="sec6">6. 깊게 쌓기 — a⁽ˡ⁾ · h⁽ˡ⁾ 표기와 "학습되는 것" <span class="timestamp">09:57</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 17–19쪽">PPT p.17–19</span></h2>
 
 <p>한 층으로 φ를 배울 수 있다면, 그 φ 위에 또 φ를 쌓으면 어떨까? 이것이 "deep"이라는 이름의 뜻이다. 교수님은 쌓는 이유를 한 문장으로 말하고, 쌓은 층들을 부르는 이름 두 가지를 정리한다.</p>
 
@@ -751,7 +799,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b) <span class="timestamp">11:16</span></h2>
+<h2 id="sec7">7. 뇌에서 얻은 영감 — 뉴런 하나 = g(wᵀx + b) <span class="timestamp">11:16</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 20–25쪽">PPT p.20–25</span></h2>
 
 <p>"neural network"라는 이름은 뇌의 뉴런에서 왔다. 교수님은 이 비유를 소개하면서 첫 문장부터 선을 긋는다 — 영감을 얻었을 뿐, 뇌를 흉내 내려는 게 아니다.</p>
 
@@ -863,7 +911,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. 구조 입히기 — 층 · Feedforward · 세 구성요소 <span class="timestamp">14:10</span></h2>
+<h2 id="sec8">8. 구조 입히기 — 층 · Feedforward · 세 구성요소 <span class="timestamp">14:10</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 26–28쪽">PPT p.26–28</span></h2>
 
 <p>뉴런 하나의 식은 얻었다. 이제 뉴런들을 <em>어떻게 연결할지</em>가 문제다. 뇌를 그대로 따라가면 연결이 제멋대로라 컴퓨터로 다루기 어렵다. 교수님은 여기서 "영감만 얻는다"는 말의 실제 의미를 보여 준다 — 구조를 우리가 정한다.</p>
 
@@ -949,7 +997,7 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 </div>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 입력층과 출력층 — 출력층은 "이미 배운 것" <span class="timestamp">15:51</span></h2>
+<h2 id="sec9">9. 입력층과 출력층 — 출력층은 "이미 배운 것" <span class="timestamp">15:51</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 29–33쪽">PPT p.29–33</span></h2>
 
 <p>세 구성 요소 중 양 끝부터 본다. 입력층은 데이터를 모델이 먹을 수 있는 모양으로 만드는 곳이고, 출력층은 지금까지 배운 선형 회귀 · 분류가 그대로 들어가는 곳이다. 교수님의 결론은 이 절 끝의 한 문장이다 — "새로운 건 hidden layer뿐이다."</p>
 
@@ -1052,10 +1100,11 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 <p>네 줄 모두 "a⁽ᴸ⁾ 위의 선형 모델"이다. 출력층은 새로 배울 것이 없고, 손실 함수도 각 모델에서 MLE로 유도했던 것(제곱 오차, cross-entropy)을 그대로 쓴다.</p>
 
 <div class="formula-block">
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> 다중 분류 출력층 예: 마지막 hidden layer a⁽ᴸ⁾ ∈ ℝ²⁵⁶, 클래스 10개<br>
-  z = Wa⁽ᴸ⁾ + b,&nbsp;&nbsp; W: 10 × 256,&nbsp;&nbsp; b ∈ ℝ¹⁰,&nbsp;&nbsp; y = softmax(z),&nbsp;&nbsp; yₖ = e^(zₖ) / Σⱼ e^(zⱼ)<br><br>
-  z = (2.0, 1.0, 0.1)이면 e^z ≈ (7.39, 2.72, 1.11), 합 ≈ 11.21<br>
-  → y ≈ (0.659, 0.242, 0.099) &nbsp;&nbsp;(가장 큰 z₁이 확률도 가장 크고, 합은 1)
+  <div class="fb-cap">다중 분류 출력층 예 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
+  <div class="fb-line">마지막 hidden layer <math class="il"><mrow><msup><mi>𝒂</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup><mo>∈</mo><msup><mi>ℝ</mi><mn>256</mn></msup></mrow></math>, 클래스 10개</div>
+  <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mi>𝑾</mi><msup><mi>𝒂</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup><mo>+</mo><mi>𝒃</mi><mo>,</mo><mspace width="1.4em"/><mi>𝑾</mi><mo>:</mo><mn>10</mn><mo>×</mo><mn>256</mn><mo>,</mo><mspace width="0.5em"/><mi>𝒃</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>10</mn></msup><mo>,</mo><mspace width="1.4em"/><mi>𝒚</mi><mo>=</mo><mrow><mspace width="0.17em"/><mi>softmax</mi></mrow><mrow><mo>(</mo><mi>𝒛</mi><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>2.0</mn><mo>,</mo><mn>1.0</mn><mo>,</mo><mn>0.1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mi>e</mi><mi>𝒛</mi></msup><mo>≈</mo><mrow><mo>(</mo><mrow><mn>7.39</mn><mo>,</mo><mn>2.72</mn><mo>,</mo><mn>1.11</mn></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="0.5em"/><mtext>합</mtext><mo>≈</mo><mn>11.21</mn><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>𝒚</mi><mo>≈</mo><mrow class="hl"><mrow><mo>(</mo><mrow><mn>0.659</mn><mo>,</mo><mn>0.242</mn><mo>,</mo><mn>0.099</mn></mrow><mo>)</mo></mrow></mrow></mrow></math>
+  <div class="fb-note">(가장 큰 z₁이 확률도 가장 크고, 합은 1)</div>
 </div>
 
 <div class="prof-quote">
@@ -1071,7 +1120,7 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 </div>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다 <span class="timestamp">18:48</span></h2>
+<h2 id="sec10">10. Hidden Layer — Fan-in으로 모으고 Fan-out으로 보낸다 <span class="timestamp">18:48</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 34쪽">PPT p.34</span></h2>
 
 <p>유일하게 새로운 구성 요소인 hidden layer를 들여다본다. 안에서 일어나는 일은 §7의 뉴런 하나와 같다 — 모으고, g를 씌우고, 넘긴다. 다만 이번에는 그것을 <strong>층 전체</strong>에 대해, 첨자를 붙여 정확히 쓴다.</p>
 
@@ -1117,9 +1166,10 @@ Feedforward network = 뉴런을 <strong>층으로 묶고</strong> 신호를 <str
 </div>
 
 <div class="formula-block">
-  unit j 하나: &nbsp;&nbsp;a⁽ˡ⁺¹⁾ⱼ = g( w⁽ˡ⁺¹⁾ⱼ · a⁽ˡ⁾ + bⱼ ) &nbsp;&nbsp;— 출력은 스칼라<br>
-  층 전체: &nbsp;&nbsp;a⁽ˡ⁺¹⁾ = g( W⁽ˡ⁺¹⁾ a⁽ˡ⁾ + b ) &nbsp;&nbsp;— 출력은 벡터, g는 원소마다 적용<br><br>
-  W⁽ˡ⁺¹⁾의 j번째 행 = (w⁽ˡ⁺¹⁾ⱼ)ᵀ,&nbsp;&nbsp; b의 j번째 원소 = bⱼ
+  <div class="fb-cap">🖥️ 슬라이드 34 — Hidden layers (unit 하나 vs 층 전체)</div>
+  <math display="block"><mrow><mtext>unit</mtext><mspace width="0.25em"/><mi>j</mi><mspace width="0.25em"/><mtext>하나:</mtext><mspace width="0.5em"/><msubsup><mi>a</mi><mi>j</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msubsup><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝒘</mi><mi>j</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msubsup><mo>·</mo><msup><mi>𝒂</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mtext>— 출력은 스칼라</mtext></mrow></math>
+  <math display="block"><mrow><mtext>층 전체:</mtext><mspace width="0.5em"/><msup><mi>𝒂</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msup><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mrow><msup><mi>𝑾</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msup><msup><mi>𝒂</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mo>+</mo><mi>𝒃</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mtext>— 출력은 벡터, g는 원소마다 적용</mtext></mrow></math>
+  <div class="fb-note"><math class="il"><msup><mi>𝑾</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msup></math>의 <math class="il"><mi>j</mi></math>번째 행 = <math class="il"><msup><mrow><mo>(</mo><msubsup><mi>𝒘</mi><mi>j</mi><mrow><mo>(</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>)</mo></mrow></msubsup><mo>)</mo></mrow><mi>⊤</mi></msup></math>, &nbsp; <math class="il"><mi>𝒃</mi></math>의 <math class="il"><mi>j</mi></math>번째 원소 = <math class="il"><msub><mi>b</mi><mi>j</mi></msub></math></div>
 </div>
 
 <p>"스칼라 대신 벡터, 벡터 대신 행렬"이 무슨 뜻인지, 이전 층 unit이 n개 · 이번 층 unit이 m개일 때 각 기호의 모양으로 확인해 두자.</p>
@@ -1149,7 +1199,7 @@ Hidden unit = 이전 층 전체에서 <strong>fan-in</strong>으로 모아 wᵀa
 </div>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. DAG · Fully Connected · MLP — 함수의 합성과 Modularity <span class="timestamp">20:49</span></h2>
+<h2 id="sec11">11. DAG · Fully Connected · MLP — 함수의 합성과 Modularity <span class="timestamp">20:49</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 35–37쪽">PPT p.35–37</span></h2>
 
 <p>층 하나를 식으로 썼으니, 이제 층들을 이은 네트워크 전체를 세 가지 관점으로 본다 — 그래프로 보면 DAG, 연결 방식으로 보면 fully connected(MLP), 함수로 보면 합성 함수. 마지막 관점에서 "modularity"라는 장점이 나온다.</p>
 
@@ -1203,8 +1253,14 @@ Hidden unit = 이전 층 전체에서 <strong>fan-in</strong>으로 모아 wᵀa
 </div>
 
 <div class="formula-block">
-  a⁽¹⁾ = f⁽¹⁾(x),&nbsp;&nbsp; a⁽²⁾ = f⁽²⁾(a⁽¹⁾),&nbsp;&nbsp; …,&nbsp;&nbsp; y = f⁽ᴸ⁾(a⁽ᴸ⁻¹⁾)<br><br>
-  y = f⁽ᴸ⁾ ∘ ⋯ ∘ f⁽²⁾ ∘ f⁽¹⁾(x),&nbsp;&nbsp;&nbsp; f⁽ˡ⁾(a) = g⁽ˡ⁾( W⁽ˡ⁾a + b⁽ˡ⁾ ) &nbsp;&nbsp;(슬라이드 37)
+  <div class="fb-cap">🖥️ 슬라이드 37 — Multilayer Perceptron (함수의 합성)</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><msup><mi>𝒂</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><msup><mi>𝒂</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup><mrow><mo>(</mo><msup><mi>𝒂</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mo>⋮</mo></math></span>
+    <span class="l"><math displaystyle="true"><mi>𝒚</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>f</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><msup><mi>𝒂</mi><mrow><mo>(</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>)</mo></mrow></msup><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <math display="block"><mrow><mi>𝒚</mi><mo>=</mo><msup><mi>f</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup><mo>∘</mo><mo>⋯</mo><mo>∘</mo><msup><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup><mo>∘</mo><msup><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msup><mi>f</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>𝒂</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>g</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mrow><msup><mi>𝑾</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mi>𝒂</mi><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <div class="prof-quote">
@@ -1264,7 +1320,7 @@ Feedforward network는 <strong>DAG</strong>(loop · feedback 없음, a⁽⁰⁾ 
 </div>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. 다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화 <span class="timestamp">24:17</span></h2>
+<h2 id="sec12">12. 다시 보는 Feature Learning — "Nothing New"와 첫 층 시각화 <span class="timestamp">24:17</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 38–40쪽">PPT p.38–40</span></h2>
 
 <p>합성 함수 관점을 §4의 feature learning 관점과 겹치면, 오늘 강의 전체가 한 식으로 접힌다. 교수님은 여기서 "새로 배운 게 없다"고 두 번 말하고, 학습된 feature를 실제로 들여다보는 방법으로 넘어간다.</p>
 
@@ -1492,7 +1548,7 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 </div>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든 <span class="timestamp">28:34</span></h2>
+<h2 id="sec13">13. Expressive Power — 선형만 쌓으면 선형, 비선형이면 무엇이든 <span class="timestamp">28:34</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 41–42쪽">PPT p.41–42</span></h2>
 
 <p>"층을 여러 개 쌓으면 정말 더 강해지는가?" §5에서 한 번 짚은 질문을 교수님이 이번엔 네트워크 전체에 대해 묻는다. 답은 activation g에 달려 있다 — g가 없으면 층 수와 상관없이 선형 모델 하나이고, g가 있으면 이론적으로 어떤 함수든 근사할 수 있다.</p>
 
@@ -1505,11 +1561,12 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 </div>
 
 <div class="formula-block">
-  슬라이드 41: &nbsp;y = W⁽ᴸ⁾ W⁽ᴸ⁻¹⁾ ⋯ W⁽¹⁾ x = W′x &nbsp;&nbsp;(W′ = W⁽ᴸ⁾ ⋯ W⁽¹⁾)<br><br>
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> bias가 있어도 같다:<br>
-  W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂) = W′x + b′<br><br>
-  예: W₁ = [[1, 2], [0, 1]], &nbsp;W₂ = [[1, −1]]<br>
-  → W′ = W₂W₁ = [[1·1 + (−1)·0, &nbsp;1·2 + (−1)·1]] = [[1, 1]] &nbsp;→&nbsp; y = x₁ + x₂
+  <div class="fb-cap">🖥️ 슬라이드 41 — 선형만 쌓으면 선형 (Expressive Power)</div>
+  <math display="block"><mrow><mi>𝒚</mi><mo>=</mo><munder><munder><mrow><mrow><msup><mi>𝑾</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup><msup><mi>𝑾</mi><mrow><mo>(</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>)</mo></mrow></msup><mo>⋯</mo><msup><mi>𝑾</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><msup><mi>𝑾</mi><mo>′</mo></msup></mrow></munder><mi>𝒙</mi></mrow></math>
+  <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> bias가 있어도 같다:</div>
+  <math display="block"><mrow><msub><mi>𝑾</mi><mn>2</mn></msub><mrow><mo>(</mo><mrow><msub><mi>𝑾</mi><mn>1</mn></msub><mi>𝒙</mi><mo>+</mo><msub><mi>𝒃</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><msub><mi>𝒃</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>(</mo><mrow><msub><mi>𝑾</mi><mn>2</mn></msub><msub><mi>𝑾</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mi>𝒙</mi><mo>+</mo><mrow><mo>(</mo><mrow><msub><mi>𝑾</mi><mn>2</mn></msub><msub><mi>𝒃</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝒃</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><msup><mi>𝑾</mi><mo>′</mo></msup><mi>𝒙</mi><mo>+</mo><msup><mi>𝒃</mi><mo>′</mo></msup></mrow></math>
+  <math display="block"><mrow><mtext>예:</mtext><mspace width="0.5em"/><msub><mi>𝑾</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="0.5em"/><msub><mi>𝑾</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>−1</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>
+  <math display="block"><mrow><msup><mi>𝑾</mi><mo>′</mo></msup><mo>=</mo><msub><mi>𝑾</mi><mn>2</mn></msub><msub><mi>𝑾</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mrow><mn>1</mn><mo>·</mo><mn>1</mn><mo>+</mo><mrow><mo>(</mo><mn>−1</mn><mo>)</mo></mrow><mo>·</mo><mn>0</mn></mrow></mtd><mtd><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mrow><mo>(</mo><mn>−1</mn><mo>)</mo></mrow><mo>·</mo><mn>1</mn></mrow></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow class="hl"><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>y</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow></math>
 </div>
 
 <p>숫자 예에서 두 층(2 → 2 → 1)이 y = x₁ + x₂ 한 줄로 줄어든다. §5에서 본 Θᵀw와 같은 현상이고, bias를 넣어도 b′ 하나로 모일 뿐이다.</p>
@@ -1581,7 +1638,7 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 </div>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Overfitting → Regularization — "자유는 주되 단순하게" <span class="timestamp">30:55</span></h2>
+<h2 id="sec14">14. Overfitting → Regularization — "자유는 주되 단순하게" <span class="timestamp">30:55</span> <span class="ppt-pg-h none" title="이번 PDF에 없는 이전 강의 슬라이드(Lecture 5 p.4 · Lecture 9 p.6)를 띄운 것으로 추정">이전 강의</span></h2>
 
 <p>"어떤 함수든 배울 수 있다"는 정리를 손에 쥐면 자신감이 생긴다. 교수님은 바로 그 자신감을 겨냥해 이 강좌의 단골 질문을 던지고, 학기 초에 SVM을 배운 이유를 여기서 회수한다.</p>
 
@@ -1663,10 +1720,8 @@ MLP = <strong>f⁽ᴸ⁾ ∘ ψ(x)</strong>: 마지막 층은 선형 회귀 · �
 </div>
 
 <div class="formula-block">
-  𝒥(w) = (1/N) Σᵢ ℒ( ŷ⁽ⁱ⁾, y⁽ⁱ⁾ ) &nbsp;+&nbsp; λ R(w)<br><br>
-  앞 항 = data loss: 데이터를 설명하라<br>
-  뒤 항 = regularization: 단순하게 (예: R(w) = ‖w‖²)<br><br>
-  λ ↑ → 단순 (underfit 쪽) &nbsp;&nbsp;|&nbsp;&nbsp; λ ↓ → 복잡 (overfit 쪽)
+  <math display="block"><mrow><mi>𝒥</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow><mo>=</mo><munder><munder><mrow><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>data loss: 데이터를 설명하라</mtext></mrow></munder><mo>+</mo><munder><munder><mrow><mrow><mi>λ</mi><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>regularization: 단순하게</mtext></mrow></munder></mrow></math>
+  <div class="fb-note">예: <math class="il"><mrow><mi>R</mi><mrow><mo>(</mo><mi>𝒘</mi><mo>)</mo></mrow><mo>=</mo><mi>‖</mi><mi>𝒘</mi><msup><mi>‖</mi><mn>2</mn></msup></mrow></math> &nbsp;|&nbsp; <math class="il"><mrow><mi>λ</mi><mo>↑</mo></mrow></math> → 단순 (underfit 쪽) &nbsp;|&nbsp; <math class="il"><mrow><mi>λ</mi><mo>↓</mo></mrow></math> → 복잡 (overfit 쪽)</div>
 </div>
 
 <p>교수님이 대비시킨 두 가지 제약을 나란히 정리한다.</p>
@@ -1740,7 +1795,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </div>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient <span class="timestamp">36:28</span></h2>
+<h2 id="sec15">15. Activation 함수 ① — Sigmoid · tanh의 포화와 Vanishing Gradient <span class="timestamp">36:28</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 43–44쪽">PPT p.43–44</span></h2>
 
 <p>비선형 activation이 핵심이라는 건 확인했다. 그럼 g로 무엇을 써야 할까? 교수님은 선택지를 "역사적 선택"과 "실전 선택"으로 나누고, 역사적 선택인 sigmoid · tanh부터 왜 물러났는지 설명한다.</p>
 
@@ -1786,9 +1841,13 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </div>
 
 <div class="formula-block">
-  σ(z) = 1 / (1 + e⁻ᶻ) &nbsp;∈ (0, 1) &nbsp;&nbsp;&nbsp;&nbsp; tanh(z) = (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ) &nbsp;∈ (−1, 1)<br><br>
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> tanh(z) = 2σ(2z) − 1<br>
-  확인: 2σ(2z) − 1 = (1 − e⁻²ᶻ) / (1 + e⁻²ᶻ) = tanh z &nbsp;(분모 · 분자에 eᶻ를 곱하면 정의식)
+  <math display="block"><mrow><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mrow><mspace width="0.17em"/><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mrow><mo>(</mo><mrow><mn>−1</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> <math class="il"><mrow><mrow><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>σ</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>z</mi></mrow><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mn>2</mn><mi>σ</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>z</mi></mrow><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mn>−2</mn><mi>z</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>−2</mn><mi>z</mi></mrow></msup></mrow></mfrac></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>tanh</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">(분모 · 분자에 <math class="il"><msup><mi>e</mi><mi>z</mi></msup></math>를 곱하면 정의식)</div>
 </div>
 
 <div class="prof-quote">
@@ -1877,7 +1936,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </div>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout) <span class="timestamp">39:32</span></h2>
+<h2 id="sec16">16. Activation 함수 ② — ReLU와 변형들 (Leaky · PReLU · ELU · Maxout) <span class="timestamp">39:32</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 45–47쪽">PPT p.45–47</span></h2>
 
 <p>"실전 선택"으로 넘어간다. 주인공은 ReLU다. 교수님은 ReLU의 장점과 약점(dying neuron)을 짚은 뒤, 그 약점을 고치려는 변형들을 하나씩 보여 주고 마지막에 한 문장으로 공통점을 정리한다 — "양수 쪽은 y = x, 음수 쪽은 자유롭게".</p>
 
@@ -2040,7 +2099,7 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </div>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. 도함수(건너뛰었지만 필수)와 실전 조언 <span class="timestamp">45:25</span></h2>
+<h2 id="sec17">17. 도함수(건너뛰었지만 필수)와 실전 조언 <span class="timestamp">45:25</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 48–51쪽">PPT p.48–51</span></h2>
 
 <p>activation을 고르는 기준에는 "미분이 쉬운가"도 들어간다. 학습은 결국 gradient로 하기 때문이다. 교수님은 도함수 슬라이드 세 장(48 – 50)을 넘기면서 "건너뛰었다고 시험에서 빠지는 게 아니다"라고 못 박고, 슬라이드보다 엄격한 실전 조언을 남긴다.</p>
 
@@ -2078,16 +2137,19 @@ Universal approximator는 곧 <strong>overfitting 위험</strong>(→ poor gener
 </div>
 
 <div class="formula-block">
-  <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span> 슬라이드 48 – 50의 도함수<br>
-  sigmoid: &nbsp;g(z) = 1 / (1 + e⁻ᶻ),&nbsp;&nbsp; g′(z) = g(z)(1 − g(z))<br>
-  tanh: &nbsp;g(z) = (e⁺ᶻ − e⁻ᶻ) / (e⁺ᶻ + e⁻ᶻ),&nbsp;&nbsp; g′(z) = 1 − tanh²(z) = 1 − g(z)²<br>
-  ReLU: &nbsp;g(z) = max(0, z),&nbsp;&nbsp; g′(z) = 0 (z &lt; 0), 1 (z ≥ 0)<br>
-  Leaky ReLU: &nbsp;g(z) = max(0.01z, z),&nbsp;&nbsp; g′(z) = 0.01 (z &lt; 0), 1 (z ≥ 0)<br><br>
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> sigmoid 유도: &nbsp;g(z) = (1 + e⁻ᶻ)⁻¹<br>
-  g′(z) = e⁻ᶻ / (1 + e⁻ᶻ)² = [1 / (1 + e⁻ᶻ)] · [e⁻ᶻ / (1 + e⁻ᶻ)]<br>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= g(z) · (1 − g(z)) &nbsp;&nbsp;(e⁻ᶻ / (1 + e⁻ᶻ) = 1 − g(z)이므로)<br>
-  z = 0이면 g = 0.5 → g′ = 0.5 × 0.5 = 0.25 (최댓값)<br>
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> ReLU는 z = 0에서 미분이 정의되지 않지만, 슬라이드처럼 한쪽 값(1)으로 정해 쓴다.
+  <div class="fb-cap">🖥️ 슬라이드 48 – 50의 도함수 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
+  <math display="block"><mrow><mtext>sigmoid:</mtext><mspace width="0.5em"/><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></math>
+  <math display="block"><mrow><mtext>tanh:</mtext><mspace width="0.5em"/><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo lspace="0.08em" rspace="0.08em">+</mo><mi>z</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mrow><msup><mi>e</mi><mrow><mo lspace="0.08em" rspace="0.08em">+</mo><mi>z</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mspace width="0.17em"/><mi>tanh</mi></mrow><mn>2</mn></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+  <math display="block"><mrow><mtext>ReLU:</mtext><mspace width="0.5em"/><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
+  <math display="block"><mrow><mtext>Leaky ReLU:</mtext><mspace width="0.5em"/><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mspace width="0.17em"/><mi>max</mi></mrow><mrow><mo>(</mo><mrow><mn>0.01</mn><mi>z</mi><mo>,</mo><mi>z</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mn>0.01</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mn>1</mn></mtd><mtd displaystyle="true"><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
+  <div class="fb-line"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> sigmoid 유도: <math class="il"><mrow><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mo>)</mo></mrow><mn>−1</mn></msup></mrow></math></div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">(<math class="il"><mrow><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></math>이므로) &nbsp;|&nbsp; <math class="il"><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math>이면 <math class="il"><mrow><mi>g</mi><mo>=</mo><mn>0.5</mn><mo>→</mo><msup><mi>g</mi><mo>′</mo></msup><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.25</mn></mrow></math> (최댓값)</div>
+  <div class="fb-note"><span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> ReLU는 z = 0에서 미분이 정의되지 않지만, 슬라이드처럼 한쪽 값(1)으로 정해 쓴다.</div>
 </div>
 
 <p>네 도함수의 모양을 한 표로 비교하면 왜 실전에서 ReLU 가족을 쓰는지 숫자로 보인다. 표의 식은 모두 슬라이드 48 – 50의 것이다 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>.</p>
@@ -2144,7 +2206,7 @@ activation의 도함수(σ′ = σ(1 − σ), tanh′ = 1 − tanh², ReLU′ = 
 </div>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게? <span class="timestamp">47:13</span></h2>
+<h2 id="sec18">18. 다음 질문 — 수십억 개 Parameter의 Gradient를 어떻게? <span class="timestamp">47:13</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 52쪽">PPT p.52</span></h2>
 
 <p>구조(§8 – §12), 표현력(§13), 규제(§14), activation(§15 – §17)까지 모델 쪽 이야기는 끝났다. 남은 것은 ML 1-2-3의 셋째 칸, optimization이다. 교수님은 새 슬라이드로 넘어가기 전에 질문 하나를 던지고, 그 답을 다음 강의로 넘긴다.</p>
 
@@ -2165,8 +2227,9 @@ activation의 도함수(σ′ = σ(1 − σ), tanh′ = 1 − tanh², ReLU′ = 
 </div>
 
 <div class="formula-block">
-  W ← W − α · ∂ℒ/∂W &nbsp;&nbsp;(가장 단순한 gradient descent, α = learning rate)<br><br>
-  필요한 것: 모든 층의 모든 parameter에 대한 ∂ℒ/∂W⁽¹⁾, ∂ℒ/∂b⁽¹⁾, …, ∂ℒ/∂W⁽ᴸ⁾, ∂ℒ/∂b⁽ᴸ⁾
+  <math display="block"><mrow><mi>𝑾</mi><mo>←</mo><mi>𝑾</mi><mo>−</mo><mi>α</mi><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mi>𝑾</mi></mrow></mfrac></mrow></math>
+  <div class="fb-note">(가장 단순한 gradient descent, α = learning rate)</div>
+  <div class="fb-line">필요한 것: 모든 층의 모든 parameter에 대한 <math class="il"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></mrow></mfrac><mo>,</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝒃</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></mrow></mfrac><mo>,</mo><mo>…</mo><mo>,</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup></mrow></mfrac><mo>,</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝒃</mi><mrow><mo>(</mo><mi>L</mi><mo>)</mo></mrow></msup></mrow></mfrac></mrow></math></div>
 </div>
 
 <div class="prof-quote">
@@ -2250,7 +2313,7 @@ activation의 도함수(σ′ = σ(1 − σ), tanh′ = 1 − tanh², ReLU′ = 
 </div>
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 51:41</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 51:41</span> <span class="ppt-pg-h" title="Lecture 11 Feedforward Neural Networks (1).pdf 1–52쪽 · 강의 전체">PPT p.1–52</span></h2>
 
 <p>52분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드 52장, 그리고 잠깐 다시 띄운 이전 강의 슬라이드 두 장)이 함께 흘러갔다. 강의는 네 덩어리와 예고 하나로 나뉜다 — <strong>왜 feature를 학습하나</strong>(손 설계 φ의 한계 → representation learning), <strong>feedforward network의 구조</strong>(비선형 φ → 층 → 뉴런 → 입력 · hidden · 출력 → MLP → "nothing new"), <strong>표현력과 규제</strong>(비선형이면 universal approximator → 그래서 regularization), <strong>activation 함수</strong>(sigmoid · tanh의 포화 → ReLU 가족 → 실전 조언), 그리고 <strong>다음 질문</strong>(수많은 parameter의 gradient). 아래 두 그림이 시간 순서와 논리 순서를 한 장씩 보여 준다.</p>
 

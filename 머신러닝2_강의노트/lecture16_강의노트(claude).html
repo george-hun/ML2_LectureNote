@@ -228,6 +228,10 @@ ol.wsteps { list-style: none; margin: 0; padding: 0; max-width: none; }
 .toc li { break-inside: avoid; margin: 0.2em 0; font-size: 0.94em; }
 .toc a { color: var(--ink); text-decoration: none; }
 .toc a:hover { color: var(--blue); text-decoration: underline; }
+.toc h3 { display: flex; align-items: baseline; justify-content: space-between; max-width: none; }
+.toc h3 .toc-col { font-size: 0.68em; font-weight: 600; color: var(--faint); letter-spacing: 0.02em; }
+.toc .part { break-after: avoid; }
+.toc .ppt-pg { float: right; margin: 0.15em 0 0 8px; padding: 0 7px; border: 1px solid #d6daf5; border-radius: 10px; background: var(--indigo-bg); color: var(--indigo); font-size: 0.78em; font-weight: 600; line-height: 1.65; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
 .toc .done-mark { color: var(--teal); font-weight: 800; font-size: 0.8em; margin-left: 4px; }
 .toc .todo { color: var(--faint); }
 
@@ -561,32 +565,32 @@ details.deep-stt > summary { cursor: pointer; color: var(--muted); font-weight: 
 </div>
 
 <nav class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
     <li class="part">① 입력 전처리 — Data Preprocessing</li>
-    <li value="1"><a href="#sec1">평균 빼기 · 정규화 · 탈상관 · 백색화</a></li>
-    <li value="2"><a href="#sec2">왜 도움이 되나 — 손실 지형과 지그재그</a></li>
-    <li value="3"><a href="#sec3">검증 · 테스트에도 — 통계는 학습 데이터에서만</a></li>
+    <li value="1"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 2–6쪽">p.2–6</span><a href="#sec1">평균 빼기 · 정규화 · 탈상관 · 백색화</a></li>
+    <li value="2"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 7쪽">p.7</span><a href="#sec2">왜 도움이 되나 — 손실 지형과 지그재그</a></li>
+    <li value="3"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 8쪽">p.8</span><a href="#sec3">검증 · 테스트에도 — 통계는 학습 데이터에서만</a></li>
     <li class="part">② 층마다 정규화 — Feature Normalization</li>
-    <li value="4"><a href="#sec4">Feature Normalization — 모든 층의 입력을</a></li>
-    <li value="5"><a href="#sec5">네 가지 정규화 — 어느 축으로 통계를 내나</a></li>
-    <li value="6"><a href="#sec6">Recap: Feature dimensions — 테두리 색과 채움 색</a></li>
-    <li value="7"><a href="#sec7">FC 층에서는 H = W = 1</a></li>
+    <li value="4"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 9쪽">p.9</span><a href="#sec4">Feature Normalization — 모든 층의 입력을</a></li>
+    <li value="5"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 10쪽">p.10</span><a href="#sec5">네 가지 정규화 — 어느 축으로 통계를 내나</a></li>
+    <li value="6"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 11쪽">p.11</span><a href="#sec6">Recap: Feature dimensions — 테두리 색과 채움 색</a></li>
+    <li value="7"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 12–13쪽">p.12–13</span><a href="#sec7">FC 층에서는 H = W = 1</a></li>
     <li class="part">③ Batch Normalization — 학습과 추론</li>
-    <li value="8"><a href="#sec8">Batch Norm — 학습과 추론에서 다르게</a></li>
-    <li value="9"><a href="#sec9">model.train() / model.eval() — Dropout도</a></li>
-    <li value="10"><a href="#sec10">Running average — 저장하지 않고 평균 내기</a></li>
-    <li value="11"><a href="#sec11">학습엔 배치 통계, 추론엔 running 통계</a></li>
+    <li value="8"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 14쪽">p.14</span><a href="#sec8">Batch Norm — 학습과 추론에서 다르게</a></li>
+    <li value="9"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 14쪽">p.14</span><a href="#sec9">model.train() / model.eval() — Dropout도</a></li>
+    <li value="10"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 15–16쪽">p.15–16</span><a href="#sec10">Running average — 저장하지 않고 평균 내기</a></li>
+    <li value="11"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 17쪽">p.17</span><a href="#sec11">학습엔 배치 통계, 추론엔 running 통계</a></li>
     <li class="part">④ BN의 친척들 — 배치를 쓰지 않는 정규화</li>
-    <li value="12"><a href="#sec12">Group Norm — 배치가 작을 때</a></li>
-    <li value="13"><a href="#sec13">Layer Norm — FC · RNN · Transformer</a></li>
-    <li value="14"><a href="#sec14">Instance Norm — 스타일 바꾸기 (🧪 실습)</a></li>
+    <li value="12"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 18쪽">p.18</span><a href="#sec12">Group Norm — 배치가 작을 때</a></li>
+    <li value="13"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 19쪽">p.19</span><a href="#sec13">Layer Norm — FC · RNN · Transformer</a></li>
+    <li value="14"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 20쪽">p.20</span><a href="#sec14">Instance Norm — 스타일 바꾸기 (🧪 실습)</a></li>
     <li class="part">⑤ 효과와 affine 변환</li>
-    <li value="15"><a href="#sec15">효과 — 그런데 항상 평균 0, 분산 1이 좋을까?</a></li>
-    <li value="16"><a href="#sec16">Affine 변환 γ, β — 필요하면 되돌린다</a></li>
-    <li value="17"><a href="#sec17">PyTorch 문서로 확인하기 (🧪 실습)</a></li>
+    <li value="15"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 21쪽">p.21</span><a href="#sec15">효과 — 그런데 항상 평균 0, 분산 1이 좋을까?</a></li>
+    <li value="16"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 22쪽">p.22</span><a href="#sec16">Affine 변환 γ, β — 필요하면 되돌린다</a></li>
+    <li value="17"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 22, 17쪽 · 화면은 PyTorch 문서">p.22 · 17</span><a href="#sec17">PyTorch 문서로 확인하기 (🧪 실습)</a></li>
     <li class="part">마무리</li>
-    <li value="18"><a href="#summary">📝 최종 요약 · 헷갈리는 포인트</a></li>
+    <li value="18"><span class="ppt-pg" title="Lecture 16 CNN II - Batch Normalization (1).pdf 1–22쪽 · 강의 전체">p.1–22</span><a href="#summary">📝 최종 요약 · 헷갈리는 포인트</a></li>
     <li value="19"><a href="#quiz">✅ 셀프 퀴즈 14문항</a></li>
   </ol>
 </nav>

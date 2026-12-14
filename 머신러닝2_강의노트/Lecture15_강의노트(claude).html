@@ -67,6 +67,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -109,6 +115,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
 body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 code, .formula, .formula-block { font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 .prof-quote .english { font-family: Georgia, "Times New Roman", serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -160,38 +200,38 @@ function closeToggle(btn) {
 
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">오늘의 주제 — CNN, "무엇"보다 "왜"</a> (00:02)</li>
-    <li><a href="#sec2">FC 층으로 이미지를 받으면 — 파라미터 폭발</a> (00:49)</li>
-    <li><a href="#sec3">가정을 구조에 심는다 — Grid topology와 Inductive bias</a> (03:45)</li>
-    <li><a href="#sec4">인간 시각 시스템의 위계</a> (08:39)</li>
-    <li><a href="#sec5">왜 가중치를 공유하나 — 벽의 조명까지 외우는 FC</a> (11:01)</li>
-    <li><a href="#sec6">CNN은 어디가 바뀌나 — Wa 대신 w ∗ a</a> (13:13)</li>
-    <li><a href="#sec7">Convolution의 정의 — 뒤집고 · 곱하고 · 더하기 = 내적</a> (14:10)</li>
-    <li><a href="#sec8">창문 비유와 경계 처리</a> (19:28)</li>
-    <li><a href="#sec9">2D Convolution과 Cross-correlation</a> (21:58)</li>
-    <li><a href="#sec10">필터 = 특징 검출기</a> (25:47)</li>
-    <li><a href="#sec11">컬러 이미지의 Convolution — "공간은 국소, 깊이는 전부"</a> (29:54)</li>
-    <li><a href="#sec12">CNN 전체 구조와 위계적 특징 학습</a> (34:30)</li>
-    <li><a href="#sec13">Parameter Sharing과 Sparse Connectivity</a> (36:56)</li>
-    <li><a href="#sec14">Receptive Field</a> (38:25)</li>
-    <li><a href="#sec15">Convolutional Layer 정리 — 유연성과 출력 Volume</a> (40:48)</li>
-    <li><a href="#sec16">Spatial Arrangement — Depth · Stride · Zero-padding</a> (44:50)</li>
-    <li><a href="#sec17">Padding 세 종류 — Valid · Same · Full</a> (49:31)</li>
-    <li><a href="#sec18">출력 크기 공식과 Layer l의 파라미터 수</a> (53:51)</li>
-    <li><a href="#sec19">Pooling — Receptive Field를 층 수와 떼어 놓기</a> (59:00)</li>
-    <li><a href="#sec20">Pooling을 버릴 때 — 요약 vs 세부</a> (1:03:46)</li>
-    <li><a href="#sec21">LeNet-5 — 필터 수 ↑, 공간 크기 ↓</a> (1:05:37)</li>
-    <li><a href="#sec22">중간 요약 — 교수님의 한 장 정리</a> (1:10:54)</li>
-    <li><a href="#sec23">Equivariance vs Invariance</a> (1:12:16)</li>
+    <li><span class="ppt-pg none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span><a href="#sec1">오늘의 주제 — CNN, "무엇"보다 "왜"</a> (00:02)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 2–3쪽">p.2–3</span><a href="#sec2">FC 층으로 이미지를 받으면 — 파라미터 폭발</a> (00:49)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 4–5쪽">p.4–5</span><a href="#sec3">가정을 구조에 심는다 — Grid topology와 Inductive bias</a> (03:45)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 6–8쪽">p.6–8</span><a href="#sec4">인간 시각 시스템의 위계</a> (08:39)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 3쪽 · p.3의 FC 그림으로 돌아가 설명">p.3</span><a href="#sec5">왜 가중치를 공유하나 — 벽의 조명까지 외우는 FC</a> (11:01)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 9–10쪽">p.9–10</span><a href="#sec6">CNN은 어디가 바뀌나 — Wa 대신 w ∗ a</a> (13:13)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 11–14쪽">p.11–14</span><a href="#sec7">Convolution의 정의 — 뒤집고 · 곱하고 · 더하기 = 내적</a> (14:10)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 15쪽">p.15</span><a href="#sec8">창문 비유와 경계 처리</a> (19:28)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 16–21쪽">p.16–21</span><a href="#sec9">2D Convolution과 Cross-correlation</a> (21:58)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 22–24쪽">p.22–24</span><a href="#sec10">필터 = 특징 검출기</a> (25:47)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 25–27쪽">p.25–27</span><a href="#sec11">컬러 이미지의 Convolution — "공간은 국소, 깊이는 전부"</a> (29:54)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 28–29쪽">p.28–29</span><a href="#sec12">CNN 전체 구조와 위계적 특징 학습</a> (34:30)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 30–32쪽">p.30–32</span><a href="#sec13">Parameter Sharing과 Sparse Connectivity</a> (36:56)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 33쪽">p.33</span><a href="#sec14">Receptive Field</a> (38:25)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 34–36쪽">p.34–36</span><a href="#sec15">Convolutional Layer 정리 — 유연성과 출력 Volume</a> (40:48)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 37–40쪽">p.37–40</span><a href="#sec16">Spatial Arrangement — Depth · Stride · Zero-padding</a> (44:50)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 41–42쪽">p.41–42</span><a href="#sec17">Padding 세 종류 — Valid · Same · Full</a> (49:31)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 43–44쪽">p.43–44</span><a href="#sec18">출력 크기 공식과 Layer l의 파라미터 수</a> (53:51)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 45–47쪽">p.45–47</span><a href="#sec19">Pooling — Receptive Field를 층 수와 떼어 놓기</a> (59:00)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 48–49쪽">p.48–49</span><a href="#sec20">Pooling을 버릴 때 — 요약 vs 세부</a> (1:03:46)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 50쪽">p.50</span><a href="#sec21">LeNet-5 — 필터 수 ↑, 공간 크기 ↓</a> (1:05:37)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 51쪽">p.51</span><a href="#sec22">중간 요약 — 교수님의 한 장 정리</a> (1:10:54)</li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 52–54쪽">p.52–54</span><a href="#sec23">Equivariance vs Invariance</a> (1:12:16)</li>
     <li><a href="#sec24">✍️ 시험 대비 — 계산 · 서술 · 수도코드 · O/X</a> (00:02 ~ 1:17:52)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 15 Convolutional Neural Networks.pdf 1–54쪽 · 강의 전체">p.1–54</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 오늘의 주제 — CNN, "무엇"보다 "왜" <span class="timestamp">00:02</span></h2>
+<h2 id="sec1">1. 오늘의 주제 — CNN, "무엇"보다 "왜" <span class="timestamp">00:02</span> <span class="ppt-pg-h none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span></h2>
 
 <p>Lecture 11 ~ 14에서 우리는 fully connected 층을 쌓은 신경망(MLP)을 만들고(Lecture 11), backpropagation으로 학습시키고(Lecture 12), hyperparameter를 고르고(Lecture 13), 과적합을 막는 정규화(Lecture 14)까지 배웠다. 오늘부터는 <strong>입력이 이미지일 때 쓰는 새 구조</strong>, convolutional neural network(CNN)로 넘어간다. 교수님은 첫마디에서 이 강의를 듣는 태도부터 정해 준다 — 세부 사항을 외우지 말고 "왜 이런 구조가 나왔는가"를 따라가라는 것이다.</p>
 
@@ -251,7 +291,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. FC 층으로 이미지를 받으면 — 파라미터 폭발 <span class="timestamp">00:49</span></h2>
+<h2 id="sec2">2. FC 층으로 이미지를 받으면 — 파라미터 폭발 <span class="timestamp">00:49</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 2–3쪽">PPT p.2–3</span></h2>
 
 <p>"왜"의 첫 단계는 이미 아는 것의 약점을 찾는 일이다. 교수님은 새 구조를 배우는 동기를 "옛 구조의 무엇이 잘못됐나"라는 질문에서 끌어낸다. 대상은 지금까지 배운 MLP, 즉 fully connected 층을 쌓은 신경망이다.</p>
 
@@ -299,9 +339,12 @@ function closeToggle(btn) {
 
 <p>교수님이 말로 짚은 두 숫자를 이어 붙여 층 하나의 가중치 수까지 계산해 보자. 편향(bias)은 출력 뉴런마다 하나씩이다.</p>
 <div class="formula-block">
-출력 뉴런 1개의 가중치 = 200 × 200 × 3 = <strong>120,000</strong> &nbsp;&nbsp;(입력 픽셀 × 채널 전부와 연결)<br>
-출력 200 × 200 × 5에 필요한 뉴런 수 = 200 × 200 × 5 = <strong>200,000</strong><br>
-층 하나의 가중치 = 200,000 × 120,000 = <strong>2.4 × 10¹⁰ (약 240억 개)</strong> &nbsp;+ 편향 200,000개
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mtext>출력 뉴런 1개의 가중치</mtext></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mn>200</mn><mo>×</mo><mn>200</mn><mo>×</mo><mn>3</mn><mo>=</mo><mrow class="hl"><mrow><mn>120</mn><mo>,</mo><mn>000</mn></mrow></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>출력</mtext><mspace width="0.25em"/><mn>200</mn><mo>×</mo><mn>200</mn><mo>×</mo><mn>5</mn><mtext>에 필요한 뉴런 수</mtext></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mn>200</mn><mo>×</mo><mn>200</mn><mo>×</mo><mn>5</mn><mo>=</mo><mrow class="hl"><mrow><mn>200</mn><mo>,</mo><mn>000</mn></mrow></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mtext>층 하나의 가중치</mtext></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mn>200</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>120</mn><mo>,</mo><mn>000</mn><mo>=</mo><mrow class="c-r"><mrow><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow></mrow><mspace width="0.5em"/><mtext>(약 240억 개)</mtext></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">입력 픽셀 × 채널 전부와 연결 &nbsp;|&nbsp; + 편향 200,000개</div>
 </div>
 <p>가중치 하나를 4바이트(float32)로 저장하면 이 층 하나만 약 96GB다. 학습은 고사하고 메모리에 올리지도 못한다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 
@@ -340,7 +383,7 @@ function closeToggle(btn) {
 </details>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 가정을 구조에 심는다 — Grid topology와 Inductive bias <span class="timestamp">03:45</span></h2>
+<h2 id="sec3">3. 가정을 구조에 심는다 — Grid topology와 Inductive bias <span class="timestamp">03:45</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 4–5쪽">PPT p.4–5</span></h2>
 
 <p>파라미터를 줄이는 방법은 여러 가지가 있지만(Lecture 14의 weight decay처럼 값을 작게 누르는 방법 등), 교수님이 택한 길은 <strong>입력에 대한 가정을 구조 자체에 넣는 것</strong>이다. "입력은 이미지다"라고 명시적으로 가정하면, 학습으로 알아내야 했던 것의 일부를 미리 알려 줄 수 있다.</p>
 
@@ -492,7 +535,7 @@ function closeToggle(btn) {
 
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 인간 시각 시스템의 위계 <span class="timestamp">08:39</span></h2>
+<h2 id="sec4">4. 인간 시각 시스템의 위계 <span class="timestamp">08:39</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 6–8쪽">PPT p.6–8</span></h2>
 
 <p>두 관찰에 세 번째 근거가 더해진다. 사람의 시각 시스템도 비슷한 원리로 움직인다는 것이다. 교수님은 "100% 정확한 모델은 아니다"라는 단서를 달고, 위계(hierarchy)와 같은 뉴런의 재사용이라는 두 가지만 가져온다.</p>
 
@@ -563,7 +606,7 @@ function closeToggle(btn) {
 <p>앞의 두 원리는 따로 노는 것이 아니라 <strong>convolution이라는 한 연산 안에 함께 들어 있다</strong>. 이 점이 §13에서 두 그림(슬라이드 30 · 31)으로 다시 갈라져 설명된다.</p>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. 왜 가중치를 공유하나 — 벽의 조명까지 외우는 FC <span class="timestamp">11:01</span></h2>
+<h2 id="sec5">5. 왜 가중치를 공유하나 — 벽의 조명까지 외우는 FC <span class="timestamp">11:01</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 3쪽 · p.3의 FC 그림으로 돌아가 설명">PPT p.3</span></h2>
 
 <p>local connectivity는 직관적이지만 parameter sharing은 의문이 남는다. 위치마다 다른 가중치를 쓰면 더 유연하지 않을까? 교수님은 슬라이드 3(FC 층 그림)으로 돌아가 이 질문에 답한다. 답의 핵심어는 <strong>노이즈</strong>다.</p>
 
@@ -645,7 +688,7 @@ function closeToggle(btn) {
 </details>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. CNN은 어디가 바뀌나 — Wa 대신 w ∗ a <span class="timestamp">13:13</span></h2>
+<h2 id="sec6">6. CNN은 어디가 바뀌나 — Wa 대신 w ∗ a <span class="timestamp">13:13</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 9–10쪽">PPT p.9–10</span></h2>
 
 <p>"왜"가 끝났으니 이제 "무엇"이다. 교수님은 convolution을 정의하기 전에, 그것이 신경망의 <strong>어디에</strong> 들어가는지부터 보여 준다. 답은 놀랄 만큼 간단하다 — MLP의 행렬 곱 한 군데만 바뀐다.</p>
 
@@ -685,8 +728,12 @@ function closeToggle(btn) {
 
 <p>교수님 말을 슬라이드의 기호 그대로 쓰면, 층 l + 1의 계산에서 아래 한 줄만 바뀐다(g = 비선형 활성화 함수).</p>
 <div class="formula-block">
-슬라이드 9 (MLP): &nbsp; a<sup>[l+1]</sup> = g( W<sup>[l+1]</sup> a<sup>[l]</sup> + b<sup>[l+1]</sup> ) &nbsp;&nbsp;(행렬 곱: 모든 입력 × 모든 출력)<br>
-슬라이드 10 (CNN): &nbsp; a<sup>[l+1]</sup> = g( w<sup>[l+1]</sup> ∗ a<sup>[l]</sup> + b<sup>[l+1]</sup> ) &nbsp;&nbsp;(convolution: 작은 필터를 모든 위치에)
+  <div class="fb-cap">🖥️ 슬라이드 9 · 10 — MLP vs CNN</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mtext>슬라이드 9 (MLP):</mtext><mspace width="0.5em"/><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>g</mi><mrow><mo>(</mo><mrow><msup><mi>𝑾</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>슬라이드 10 (CNN):</mtext><mspace width="0.5em"/><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>g</mi><mrow><mo>(</mo><mrow><mrow class="hl"><mrow><msup><mi>𝒘</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup><mo>∗</mo><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">MLP: 행렬 곱(모든 입력 × 모든 출력) &nbsp;|&nbsp; CNN: convolution(작은 필터를 모든 위치에)</div>
 </div>
 
 <p>두 층을 같은 기준으로 비교하면 차이는 "누구와 연결하나"와 "가중치를 몇 벌 두나" 두 가지로 모인다. 이 표의 두 행이 곧 §3의 두 관찰이다.</p>
@@ -708,7 +755,7 @@ function closeToggle(btn) {
 
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. Convolution의 정의 — 뒤집고 · 곱하고 · 더하기 = 내적 <span class="timestamp">14:10</span></h2>
+<h2 id="sec7">7. Convolution의 정의 — 뒤집고 · 곱하고 · 더하기 = 내적 <span class="timestamp">14:10</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 11–14쪽">PPT p.11–14</span></h2>
 
 <p>이제 질문은 하나다. "그럼 convolution이 뭔데?" 교수님은 신호 처리를 배운 학생과 아닌 학생을 모두 의식하면서, 수식을 하나씩 "깨뜨려(break down)" 설명하겠다고 예고한다.</p>
 
@@ -804,13 +851,14 @@ function closeToggle(btn) {
 
 <p>그림의 숫자를 식으로 옮기면 다음과 같다. 커널이 세 칸에만 정의돼 있으니 무한 합이 세 항으로 줄어든다.</p>
 <div class="formula-block">
-s(t) = Σ<sub>a</sub> u(a) · w(t − a) &nbsp;&nbsp;(w는 w(−1), w(0), w(1)만 0이 아님)<br>
-s(2) = u(1)·w(1) + u(2)·w(0) + u(3)·w(−1) = 0·3 + 2·2 + 3·1 = <strong>7</strong><br>
-s(1), s(2), s(3), s(4) = <strong>5, 7, 12, 10</strong> &nbsp;&nbsp;(같은 내적을 한 칸씩 옮기며 반복)
+  <math display="block"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>a</mi></munder><mi>u</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>·</mo><mi>w</mi><mrow><mo>(</mo><mrow><mi>t</mi><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></math>
+  <math display="block"><mrow><mi>s</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mi>w</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mi>u</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>·</mo><mi>w</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>+</mo><mi>u</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>·</mo><mi>w</mi><mrow><mo>(</mo><mn>−1</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>1</mn><mo>=</mo><mrow class="hl"><mn>7</mn></mrow></mrow></math>
+  <math display="block"><mrow><mi>s</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>,</mo><mi>s</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>,</mo><mi>s</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>,</mo><mi>s</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mrow class="hl"><mrow><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>10</mn></mrow></mrow></mrow></math>
+  <div class="fb-note">(<math class="il"><mi>w</mi></math>는 <math class="il"><mrow><mi>w</mi><mrow><mo>(</mo><mn>−1</mn><mo>)</mo></mrow><mo>,</mo><mi>w</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>,</mo><mi>w</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>만 0이 아님 &nbsp;|&nbsp; 같은 내적을 한 칸씩 옮기며 반복)</div>
 </div>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. 창문 비유와 경계 처리 <span class="timestamp">19:28</span></h2>
+<h2 id="sec8">8. 창문 비유와 경계 처리 <span class="timestamp">19:28</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 15쪽">PPT p.15</span></h2>
 
 <p>수식 다음은 직관이다. 교수님은 커널을 "무늬가 새겨진 창문"에 비유한다. 이 비유는 §10(필터 = 특징 검출기)으로 가는 다리 역할을 한다.</p>
 
@@ -923,7 +971,7 @@ s(1), s(2), s(3), s(4) = <strong>5, 7, 12, 10</strong> &nbsp;&nbsp;(같은 내�
 <p>①을 반복하면 층마다 출력이 줄어들고, ②는 크기를 지킨다 — 이 차이가 왜 중요한지는 §16에서 "5 × 5 → 3 × 3 → 1 × 1" 예로 나온다.</p>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 2D Convolution과 Cross-correlation <span class="timestamp">21:58</span></h2>
+<h2 id="sec9">9. 2D Convolution과 Cross-correlation <span class="timestamp">21:58</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 16–21쪽">PPT p.16–21</span></h2>
 
 <p>이미지는 2차원이므로 1D 이야기를 2D로 넓혀야 한다. 교수님은 "새 차원이 하나 더 생길 뿐 똑같다"고 말한 뒤, 오늘 가장 중요한 실무적 사실 하나를 알려 준다 — 딥러닝이 실제로 하는 것은 엄밀한 의미의 convolution이 아니다.</p>
 
@@ -947,9 +995,13 @@ s(1), s(2), s(3), s(4) = <strong>5, 7, 12, 10</strong> &nbsp;&nbsp;(같은 내�
 
 <p>슬라이드의 2D 식을 유니코드로 옮기면 아래와 같다. 1D 식에서 인덱스만 둘로 늘었다.</p>
 <div class="formula-block">
-2D convolution: &nbsp; S(i, j) = (I ∗ K)(i, j) = Σ<sub>m</sub> Σ<sub>n</sub> I(m, n) · K(i − m, j − n)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = Σ<sub>m</sub> Σ<sub>n</sub> I(i − m, j − n) · K(m, n) &nbsp;&nbsp;(교환 법칙)<br>
-2D cross-correlation: &nbsp; S(i, j) = Σ<sub>m</sub> Σ<sub>n</sub> I(i + m, j + n) · K(m, n) &nbsp;&nbsp;(뒤집지 않음 — 딥러닝 라이브러리가 실제로 하는 것)
+  <div class="fb-cap">2D Convolution vs 2D Cross-correlation</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mtext>2D convolution:</mtext><mspace width="0.5em"/><mi>S</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>(</mo><mrow><mi>I</mi><mo>∗</mo><mi>K</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><mo>)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>m</mi></munder><munder><mo>∑</mo><mi>n</mi></munder><mi>I</mi><mrow><mo>(</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><mo>)</mo></mrow><mo>·</mo><mi>K</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>−</mo><mi>m</mi><mo>,</mo><mi>j</mi><mo>−</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><mo>∑</mo><mi>m</mi></munder><munder><mo>∑</mo><mi>n</mi></munder><mi>I</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>−</mo><mi>m</mi><mo>,</mo><mi>j</mi><mo>−</mo><mi>n</mi></mrow><mo>)</mo></mrow><mo>·</mo><mi>K</mi><mrow><mo>(</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mtext>(교환 법칙)</mtext></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>2D cross-correlation:</mtext><mspace width="0.5em"/><mi>S</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><mo>∑</mo><mi>m</mi></munder><munder><mo>∑</mo><mi>n</mi></munder><mi>I</mi><mrow><mo>(</mo><mrow><mi>i</mi><mrow class="c-r"><mo>+</mo></mrow><mi>m</mi><mo>,</mo><mi>j</mi><mrow class="c-r"><mo>+</mo></mrow><mi>n</mi></mrow><mo>)</mo></mrow><mo>·</mo><mi>K</mi><mrow><mo>(</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">cross-correlation: <span class="t-r">뒤집지 않음</span> — 딥러닝 라이브러리가 실제로 하는 것</div>
 </div>
 
 <div class="figure slide">
@@ -1047,7 +1099,7 @@ s(1), s(2), s(3), s(4) = <strong>5, 7, 12, 10</strong> &nbsp;&nbsp;(같은 내�
 
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 필터 = 특징 검출기 <span class="timestamp">25:47</span></h2>
+<h2 id="sec10">10. 필터 = 특징 검출기 <span class="timestamp">25:47</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 22–24쪽">PPT p.22–24</span></h2>
 
 <p>convolution이 "미끄러지며 반복하는 내적"이라는 걸 알았으니, 이제 그 내적이 <strong>무엇을 계산하는지</strong> 물을 차례다. 교수님은 내적의 기본 성질 하나로 "필터가 왜 특징 검출기인가"를 설명한다.</p>
 
@@ -1061,9 +1113,9 @@ s(1), s(2), s(3), s(4) = <strong>5, 7, 12, 10</strong> &nbsp;&nbsp;(같은 내�
 
 <p>"닮을수록 내적이 크다"는 말은 내적을 길이와 각도로 쓰면 바로 보인다. 교수님이 말로 짚은 성질을 식으로 옮겨 두자. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 <div class="formula-block">
-w · x = ‖w‖ · ‖x‖ · cos θ &nbsp;&nbsp;(θ = 두 벡터 사이의 각)<br>
-θ = 0 (같은 방향, 무늬가 닮음) → cos θ = 1 → 내적 최대<br>
-θ = 90° (관련 없음) → 내적 0 &nbsp;&nbsp;·&nbsp;&nbsp; θ = 180° (정반대 무늬) → 내적 최소(음수)
+  <math display="block"><mrow><mi>𝒘</mi><mo>·</mo><mi>𝒙</mi><mo>=</mo><mi>‖</mi><mi>𝒘</mi><mi>‖</mi><mo>·</mo><mi>‖</mi><mi>𝒙</mi><mi>‖</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/></mrow><mi>θ</mi><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>θ</mi><mo>=</mo><mtext>두 벡터 사이의 각</mtext></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-line"><math class="il"><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow></math> (같은 방향, 무늬가 닮음) → <math class="il"><mrow><mrow><mi>cos</mi><mspace width="0.17em"/></mrow><mi>θ</mi><mo>=</mo><mn>1</mn></mrow></math> → <span class="t-g">내적 최대</span></div>
+  <div class="fb-line"><math class="il"><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mi>°</mi></mrow></math> (관련 없음) → 내적 <math class="il"><mn>0</mn></math> &nbsp;·&nbsp; <math class="il"><mrow><mi>θ</mi><mo>=</mo><mn>180</mn><mi>°</mi></mrow></math> (정반대 무늬) → <span class="t-r">내적 최소(음수)</span></div>
 </div>
 <p>조각의 밝기(‖x‖)가 클수록 값이 커지는 효과도 섞이지만, 같은 밝기라면 "필터와 얼마나 같은 모양인가"가 출력을 정한다. 아래 그림이 이것을 숫자로 보여 준다.</p>
 
@@ -1277,7 +1329,7 @@ w · x = ‖w‖ · ‖x‖ · cos θ &nbsp;&nbsp;(θ = 두 벡터 사이의 각
 <p>결국 convolution이라는 연산은 같고, 바뀐 것은 <strong>커널의 숫자를 누가 정하느냐</strong>뿐이다 — 그 차이가 깊은 층에서 결정적이 된다.</p>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. 컬러 이미지의 Convolution — "공간은 국소, 깊이는 전부" <span class="timestamp">29:54</span></h2>
+<h2 id="sec11">11. 컬러 이미지의 Convolution — "공간은 국소, 깊이는 전부" <span class="timestamp">29:54</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 25–27쪽">PPT p.25–27</span></h2>
 
 <p>지금까지는 흑백(채널 1개) 이미지였다. 실제 이미지는 대부분 컬러, 즉 빨강 · 초록 · 파랑 세 채널을 가진다. 채널이 생기면 커널은 어떻게 바뀔까? 교수님은 이 절에서 학생들이 가장 많이 헷갈리는 지점을 두 번씩 반복해 강조한다.</p>
 
@@ -1318,9 +1370,9 @@ w · x = ‖w‖ · ‖x‖ · cos θ &nbsp;&nbsp;(θ = 두 벡터 사이의 각
 
 <p>교수님 말을 식으로 쓰면, 컬러 입력의 convolution은 2D 식에 채널 합 하나가 더해진 것이다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 <div class="formula-block">
-s(i, j) = Σ<sub>c</sub> Σ<sub>m</sub> Σ<sub>n</sub> x(i + m, j + n, c) · w(m, n, c) + b<br>
-&nbsp;&nbsp;&nbsp;&nbsp;m, n: 커널 크기(예: 3 × 3)만큼만 → 공간은 국소 &nbsp;&nbsp;·&nbsp;&nbsp; c: 입력 채널 전부 → 깊이는 전부<br>
-커널 하나의 가중치 = 3 × 3 × 3 = 27개 + 편향 1개 &nbsp;→&nbsp; 출력은 채널이 1개인 2D 맵
+  <math display="block"><mrow><mi>s</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><mo>)</mo></mrow><mo>=</mo><munder><munder><mrow><mrow><munder><mo>∑</mo><mi>c</mi></munder><munder><mo>∑</mo><mi>m</mi></munder><munder><mo>∑</mo><mi>n</mi></munder><mi>x</mi><mrow><mo>(</mo><mrow><mi>i</mi><mo>+</mo><mi>m</mi><mo>,</mo><mi>j</mi><mo>+</mo><mi>n</mi><mo>,</mo><mi>c</mi></mrow><mo>)</mo></mrow><mo>·</mo><mi>w</mi><mrow><mo>(</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi><mo>,</mo><mi>c</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>공간(m, n)은 국소 · 깊이(c)는 전부</mtext></mrow></munder><mo>+</mo><mi>b</mi></mrow></math>
+  <div class="fb-note"><math class="il"><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow></math>: 커널 크기(예: <math class="il"><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math>)만큼만 → 공간은 국소 &nbsp;·&nbsp; <math class="il"><mi>c</mi></math>: 입력 채널 전부 → 깊이는 전부</div>
+  <div class="fb-note">커널 하나의 가중치 = <math class="il"><mrow><mn>3</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>27</mn></mrow></math>개 + 편향 1개 → 출력은 채널이 1개인 2D 맵</div>
 </div>
 
 <div class="prof-quote">
@@ -1486,7 +1538,7 @@ s(i, j) = Σ<sub>c</sub> Σ<sub>m</sub> Σ<sub>n</sub> x(i + m, j + n, c) · w(m
 </div>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. CNN 전체 구조와 위계적 특징 학습 <span class="timestamp">34:30</span></h2>
+<h2 id="sec12">12. CNN 전체 구조와 위계적 특징 학습 <span class="timestamp">34:30</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 28–29쪽">PPT p.28–29</span></h2>
 
 <p>convolution 층 하나를 이해했으니 다시 한 발 물러나 전체 신경망을 본다. §6에서 본 MLP 그림의 은닉층 자리에 convolution 층이 들어가고, 거기에 아직 배우지 않은 pooling 층이 끼어든다.</p>
 
@@ -1600,7 +1652,7 @@ s(i, j) = Σ<sub>c</sub> Σ<sub>m</sub> Σ<sub>n</sub> x(i + m, j + n, c) · w(m
 
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Parameter Sharing과 Sparse Connectivity <span class="timestamp">36:56</span></h2>
+<h2 id="sec13">13. Parameter Sharing과 Sparse Connectivity <span class="timestamp">36:56</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 30–32쪽">PPT p.30–32</span></h2>
 
 <p>§4에서 convolution 안에 두 원리(local connectivity · parameter sharing)가 함께 들어 있다고 했다. 슬라이드 30 ~ 32는 같은 1D 그림(입력 5칸, 출력 5칸, 커널 크기 3)을 두 번 그려서 두 원리를 <strong>따로 떼어</strong> 보여 준다. 위는 conv 층, 아래는 FC 층이다.</p>
 
@@ -1687,7 +1739,7 @@ s(i, j) = Σ<sub>c</sub> Σ<sub>m</sub> Σ<sub>n</sub> x(i + m, j + n, c) · w(m
 <p><strong>sparse connectivity는 연결 수를, parameter sharing은 서로 다른 가중치 수를 줄인다.</strong> 둘은 다른 효과이고, conv는 둘을 동시에 얻는다. (연결 13 = 양 끝 출력 2개 × 2 + 가운데 출력 3개 × 3. 양 끝은 커널이 입력 밖으로 나가 두 칸만 겹친다.)</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Receptive Field <span class="timestamp">38:25</span></h2>
+<h2 id="sec14">14. Receptive Field <span class="timestamp">38:25</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 33쪽">PPT p.33</span></h2>
 
 <p>§12 끝에 남긴 의문을 교수님이 직접 꺼낸다. 학생들에게 질문이 없자 "그럼 내가 질문하겠다"며 던진 질문이다.</p>
 
@@ -1733,9 +1785,9 @@ s(i, j) = Σ<sub>c</sub> Σ<sub>m</sub> Σ<sub>n</sub> x(i + m, j + n, c) · w(m
 
 <p>2D 이미지에서 3 × 3 conv를 쌓으면 receptive field는 층마다 사방으로 한 칸씩 넓어진다. 일반식은 다음과 같다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 <div class="formula-block">
-stride 1, 커널 k인 conv를 L층 쌓았을 때: &nbsp; r = 1 + L · (k − 1)<br>
-k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 × 5, 3층 7 × 7, …<br>
-슬라이드 33 확인: L = 2, k = 3 → r = 5 &nbsp;(g₃가 x₁ ~ x₅를 봄)
+  <div class="fb-cap">Receptive Field (stride 1, 커널 크기 k, L층)</div>
+  <math display="block"><mrow><mi>r</mi><mo>=</mo><mrow class="hl"><mrow><mn>1</mn><mo>+</mo><mi>L</mi><mo>·</mo><mrow><mo>(</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mrow><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>k</mi><mo>=</mo><mn>3</mn><mtext>이면</mtext><mspace width="0.25em"/><mi>r</mi><mo>=</mo><mn>2</mn><mi>L</mi><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-note">1층 <math class="il"><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math>, 2층 <math class="il"><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow></math>, 3층 <math class="il"><mrow><mn>7</mn><mo>×</mo><mn>7</mn></mrow></math>, … &nbsp;|&nbsp; 슬라이드 33 확인: <math class="il"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>3</mn><mo>→</mo><mi>r</mi><mo>=</mo><mn>5</mn></mrow></math> (<math class="il"><msub><mi>g</mi><mn>3</mn></msub></math>가 <math class="il"><msub><mi>x</mi><mn>1</mn></msub></math> ~ <math class="il"><msub><mi>x</mi><mn>5</mn></msub></math>를 봄)</div>
 </div>
 
 <div class="figure">
@@ -1770,7 +1822,7 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 <p>receptive field가 층마다 2칸씩만 자란다는 점이 나중에 문제가 된다. 공식대로라면 1000 × 1000 이미지 전체를 보려면 2L + 1 ≥ 1000, 즉 약 500층이 필요하다. 교수님은 §19에서 바로 이 계산으로 pooling의 필요성을 설명한다.</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Convolutional Layer 정리 — 유연성과 출력 Volume <span class="timestamp">40:48</span></h2>
+<h2 id="sec15">15. Convolutional Layer 정리 — 유연성과 출력 Volume <span class="timestamp">40:48</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 34–36쪽">PPT p.34–36</span></h2>
 
 <p>여기까지 나온 conv 층의 장점을 슬라이드 34가 한 장에 모은다. 교수님은 앞에서 다룬 parameter sharing과 sparse interactions를 짧게 되짚고, 새 장점 하나(flexibility)를 더한다.</p>
 
@@ -1944,7 +1996,7 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Spatial Arrangement — Depth · Stride · Zero-padding <span class="timestamp">44:50</span></h2>
+<h2 id="sec16">16. Spatial Arrangement — Depth · Stride · Zero-padding <span class="timestamp">44:50</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 37–40쪽">PPT p.37–40</span></h2>
 
 <p>conv 층의 출력이 "어떤 모양"인지는 알았다. 이제 "어떤 <em>크기</em>"인지를 계산할 차례다. 교수님은 출력 부피의 크기를 정하는 세 가지 hyperparameter를 소개하고, 그중 깊이를 정하는 것과 공간 크기를 정하는 것을 분명히 나눈다.</p>
 
@@ -2164,7 +2216,7 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 </div>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Padding 세 종류 — Valid · Same · Full <span class="timestamp">49:31</span></h2>
+<h2 id="sec17">17. Padding 세 종류 — Valid · Same · Full <span class="timestamp">49:31</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 41–42쪽">PPT p.41–42</span></h2>
 
 <p>padding을 얼마나 덧대느냐에 따라 이름이 붙은 세 종류가 있다. 교수님은 stride를 1로 두고, 입력 크기 m과 커널 크기 k만으로 출력 크기를 비교한다.</p>
 
@@ -2268,7 +2320,7 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 </div>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 출력 크기 공식과 Layer l의 파라미터 수 <span class="timestamp">53:51</span></h2>
+<h2 id="sec18">18. 출력 크기 공식과 Layer l의 파라미터 수 <span class="timestamp">53:51</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 43–44쪽">PPT p.43–44</span></h2>
 
 <p>padding만 다룬 앞 절을 stride까지 포함해 일반화한다. 이 절의 두 공식(출력 크기 · 파라미터 수)은 시험의 계산 문제에 가장 직접적으로 쓰인다.</p>
 
@@ -2301,9 +2353,10 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 </div>
 
 <div class="formula-block">
-출력 크기 = ⌊ (m + 2p − k) / s ⌋ + 1 &nbsp;&nbsp;(가로 · 세로 각각)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;s = 1, p = 0 (valid) → m − k + 1 &nbsp;&nbsp;·&nbsp;&nbsp; s = 1, p = (k − 1)/2 (same, k 홀수) → m<br>
-예: m = 32, k = 5, p = 0, s = 1 → 28 &nbsp;&nbsp;·&nbsp;&nbsp; m = 7, k = 3, p = 1, s = 2 → ⌊6/2⌋ + 1 = 4
+  <div class="fb-cap">출력 크기 공식 (가로 · 세로 각각)</div>
+  <math display="block"><mrow><mtext>출력 크기</mtext><mo>=</mo><mrow class="hl"><mrow><mo>⌊</mo><mfrac><mrow><mi>m</mi><mo>+</mo><mn>2</mn><mi>p</mi><mo>−</mo><mi>k</mi></mrow><mi>s</mi></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn></mrow></mrow></mrow></math>
+  <div class="fb-line"><math class="il"><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>p</mi><mo>=</mo><mn>0</mn></mrow></math> (valid) → <math class="il"><mrow><mi>m</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> &nbsp;·&nbsp; <math class="il"><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>p</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow></math> (same, <math class="il"><mi>k</mi></math> 홀수) → <math class="il"><mi>m</mi></math></div>
+  <div class="fb-note">예: <math class="il"><mrow><mi>m</mi><mo>=</mo><mn>32</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>5</mn><mo>,</mo><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>s</mi><mo>=</mo><mn>1</mn><mo>→</mo><mn>28</mn></mrow></math> &nbsp;·&nbsp; <math class="il"><mrow><mi>m</mi><mo>=</mo><mn>7</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>p</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>s</mi><mo>=</mo><mn>2</mn><mo>→</mo><mo>⌊</mo><mfrac><mn>6</mn><mn>2</mn></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow></math></div>
 </div>
 
 <p>교수님이 공식의 각 조각에 붙인 설명을 표로 모으면 다음과 같다.</p>
@@ -2396,11 +2449,16 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 
 <p>슬라이드 44의 내용을 한 블록에 모아 두자. 시험에서 층 하나의 모양과 파라미터를 물으면 이 다섯 줄로 답한다.</p>
 <div class="formula-block">
-입력: n<sub>H</sub><sup>[l−1]</sup> × n<sub>W</sub><sup>[l−1]</sup> × n<sub>c</sub><sup>[l−1]</sup> &nbsp;&nbsp;(미니배치 m장이면 앞에 m ×)<br>
-필터 하나: f<sup>[l]</sup> × f<sup>[l]</sup> × n<sub>c</sub><sup>[l−1]</sup> &nbsp;&nbsp;(깊이 = 이전 층의 필터 수)<br>
-출력: n<sub>H</sub><sup>[l]</sup> × n<sub>W</sub><sup>[l]</sup> × n<sub>c</sub><sup>[l]</sup>, &nbsp; n<sub>H</sub><sup>[l]</sup> = ⌊(n<sub>H</sub><sup>[l−1]</sup> + 2p<sup>[l]</sup> − f<sup>[l]</sup>) / s<sup>[l]</sup>⌋ + 1 &nbsp;(n<sub>W</sub>도 같음)<br>
-가중치 수 = f<sup>[l]</sup> · f<sup>[l]</sup> · n<sub>c</sub><sup>[l−1]</sup> · n<sub>c</sub><sup>[l]</sup> &nbsp;&nbsp;·&nbsp;&nbsp; 편향 수 = n<sub>c</sub><sup>[l]</sup><br>
-층 l의 파라미터 수 = (f<sup>[l]</sup> · f<sup>[l]</sup> · n<sub>c</sub><sup>[l−1]</sup> + 1) · n<sub>c</sub><sup>[l]</sup>
+  <div class="fb-cap">🖥️ 슬라이드 44 — Layer <math class="il"><mi>l</mi></math> 크기와 파라미터 수</div>
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl">입력 (미니배치 <math class="il"><mi>m</mi></math>장이면 앞에 <math class="il"><mrow><mi>m</mi><mo>×</mo></mrow></math>)</div><math display="block"><mrow><msubsup><mi>n</mi><mi>H</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup><mo>×</mo><msubsup><mi>n</mi><mi>W</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup><mo>×</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">필터 하나 (깊이 = 이전 층 필터 수)</div><math display="block"><mrow><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>×</mo><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>×</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">출력 (<math class="il"><msubsup><mi>n</mi><mi>W</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup></math>도 같은 식)</div><math display="block"><mrow><msubsup><mi>n</mi><mi>H</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup><mo>×</mo><msubsup><mi>n</mi><mi>W</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup><mo>×</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">출력 높이</div><math display="block"><mrow><msubsup><mi>n</mi><mi>H</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup><mo>=</mo><mo>⌊</mo><mfrac><mrow><msubsup><mi>n</mi><mi>H</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup><mo>+</mo><mn>2</mn><msup><mi>p</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>−</mo><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow><msup><mi>s</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">가중치 수</div><math display="block"><mrow><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>·</mo><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>·</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup><mo>·</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">편향 수</div><math display="block"><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup></math></div>
+  </div>
+  <math display="block"><mrow><mtext>층</mtext><mspace width="0.25em"/><mi>l</mi><mspace width="0.25em"/><mtext>의 파라미터 수</mtext><mo>=</mo><mrow class="hl"><mrow><mrow><mo>(</mo><mrow><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>·</mo><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>·</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msubsup><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>·</mo><msubsup><mi>n</mi><mi>c</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msubsup></mrow></mrow></mrow></math>
 </div>
 
 <div class="figure">
@@ -2433,7 +2491,7 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 
 
 <!-- ============ SECTION 19 ============ -->
-<h2 id="sec19">19. Pooling — Receptive Field를 층 수와 떼어 놓기 <span class="timestamp">59:00</span></h2>
+<h2 id="sec19">19. Pooling — Receptive Field를 층 수와 떼어 놓기 <span class="timestamp">59:00</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 45–47쪽">PPT p.45–47</span></h2>
 
 <p>conv 층의 계산을 마친 교수님은 §4에서 예고한 세 번째 원리, <strong>pooling(subsampling)</strong>으로 넘어간다. 이번에도 "무엇"보다 "왜"가 먼저다. 그 "왜"는 §14의 receptive field 이야기에서 나온다.</p>
 
@@ -2593,13 +2651,18 @@ k = 3이면: &nbsp; r = 2L + 1 &nbsp;&nbsp;→&nbsp;&nbsp; 1층 3 × 3, 2층 5 �
 <p>세 종류 모두 파라미터가 없고 출력 크기도 같다. 다른 것은 "블록을 대표하는 숫자를 어떻게 고르나"뿐이다 — max는 가장 강한 신호, average는 평균적인 신호, L2-norm은 큰 값에 가중을 둔 크기를 남긴다.</p>
 
 <div class="formula-block">
-pooling 출력 크기 = ⌊(m − f)/s⌋ + 1 &nbsp;&nbsp;(보통 padding 없음, f = 창 크기) &nbsp;→&nbsp; 4 × 4, f = 2, s = 2 → 2 × 2<br>
-max: y = max<sub>(i, j) ∈ 창</sub> x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; average: y = (1/|창|) Σ x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; L2-norm: y = √(Σ x<sub>ij</sub>²)<br>
-채널: 입력 채널 수 그대로 (채널마다 따로) &nbsp;&nbsp;·&nbsp;&nbsp; 파라미터: 0개
+  <div class="fb-cap">Pooling 출력 크기와 연산 3종</div>
+  <math display="block"><mrow><mtext>pooling 출력 크기</mtext><mo>=</mo><mo>⌊</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mi>f</mi></mrow><mi>s</mi></mfrac><mo>⌋</mo><mo>+</mo><mn>1</mn><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mn>4</mn><mo>×</mo><mn>4</mn><mo>,</mo><mspace width="0.5em"/><mi>f</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.5em"/><mi>s</mi><mo>=</mo><mn>2</mn><mo>→</mo><mn>2</mn><mo>×</mo><mn>2</mn></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl">max pooling</div><math display="block"><mrow><mi>y</mi><mo>=</mo><munder><mrow><mrow><mi>max</mi></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><mo>)</mo></mrow><mo>∈</mo><mtext>창</mtext></mrow></munder><mspace width="0.25em"/><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">average pooling</div><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mtext>창</mtext><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl">L2-norm pooling</div><math display="block"><mrow><mi>y</mi><mo>=</mo><msqrt><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow></math></div>
+  </div>
+  <div class="fb-note">보통 padding 없음, f = 창 크기 &nbsp;|&nbsp; 채널: 입력 채널 수 그대로 (채널마다 따로) &nbsp;·&nbsp; 파라미터: 0개</div>
 </div>
 
 <!-- ============ SECTION 20 ============ -->
-<h2 id="sec20">20. Pooling을 버릴 때 — 요약 vs 세부 <span class="timestamp">1:03:46</span></h2>
+<h2 id="sec20">20. Pooling을 버릴 때 — 요약 vs 세부 <span class="timestamp">1:03:46</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 48–49쪽">PPT p.48–49</span></h2>
 
 <p>pooling이 언제나 좋은 것은 아니다. 교수님은 "75%를 버린다"는 사실을 다시 꺼내, 그 대가가 문제가 되는 경우를 짚는다.</p>
 
@@ -2699,7 +2762,7 @@ max: y = max<sub>(i, j) ∈ 창</sub> x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; 
 </div>
 
 <!-- ============ SECTION 21 ============ -->
-<h2 id="sec21">21. LeNet-5 — 필터 수 ↑, 공간 크기 ↓ <span class="timestamp">1:05:37</span></h2>
+<h2 id="sec21">21. LeNet-5 — 필터 수 ↑, 공간 크기 ↓ <span class="timestamp">1:05:37</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 50쪽">PPT p.50</span></h2>
 
 <p>오늘 배운 부품(conv · pooling · FC)을 모두 조립한 실제 신경망이 LeNet-5다. 교수님은 구조를 외우게 하는 대신, 구조에서 보이는 <strong>두 가지 경향</strong>에 "왜?"를 묻는다. 이것이 hyperparameter를 "아무렇게나가 아니라 추론으로" 고르는 연습이라고 말한다.</p>
 
@@ -2826,7 +2889,7 @@ max: y = max<sub>(i, j) ∈ 창</sub> x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; 
 
 
 <!-- ============ SECTION 22 ============ -->
-<h2 id="sec22">22. 중간 요약 — 교수님의 한 장 정리 <span class="timestamp">1:10:54</span></h2>
+<h2 id="sec22">22. 중간 요약 — 교수님의 한 장 정리 <span class="timestamp">1:10:54</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 51쪽">PPT p.51</span></h2>
 
 <p>LeNet-5까지 마친 교수님은 요약 슬라이드로 오늘의 내용을 한 번 묶는다. §3 · §4에서 세운 설계도가 그대로 되풀이된다는 점을 확인하며 읽으면 된다.</p>
 
@@ -2858,7 +2921,7 @@ max: y = max<sub>(i, j) ∈ 창</sub> x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; 
 </div>
 
 <!-- ============ SECTION 23 ============ -->
-<h2 id="sec23">23. Equivariance vs Invariance <span class="timestamp">1:12:16</span></h2>
+<h2 id="sec23">23. Equivariance vs Invariance <span class="timestamp">1:12:16</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 52–54쪽">PPT p.52–54</span></h2>
 
 <p>강의 중간에 두 번(41:25, 1:01:48) "나중에 다룬다"며 미뤄 둔 이야기를 마지막에 꺼낸다. 슬라이드 34의 "translationally-invariant structure"와 슬라이드 46의 "invariance to (local) translation"이 무엇을 뜻하는지, 그리고 그것이 equivariance와 어떻게 다른지가 주제다.</p>
 
@@ -2871,9 +2934,12 @@ max: y = max<sub>(i, j) ∈ 창</sub> x<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; 
 </div>
 
 <div class="formula-block">
-equivariance (등변성): &nbsp; f( T(x) ) = T( f(x) ) &nbsp;&nbsp;— 입력을 바꾸면 출력도 <strong>같은 방식으로</strong> 바뀐다<br>
-invariance (불변성): &nbsp;&nbsp;&nbsp;&nbsp; f( T(x) ) = f(x) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 입력을 바꿔도 출력은 <strong>그대로</strong>다<br>
-예: f = convolution, T = 오른쪽으로 2칸 이동 → conv(이동한 x) = 이동한 conv(x) &nbsp;(shift equivariance)
+  <div class="fb-cap">Equivariance vs Invariance</div>
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl"><b>equivariance (등변성)</b> — 입력을 바꾸면 출력도 <b>같은 방식으로</b> 바뀐다</div><math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>T</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mo>=</mo><mi>T</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><b>invariance (불변성)</b> — 입력을 바꿔도 출력은 <b>그대로</b>다</div><math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>T</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow></math></div>
+  </div>
+  <div class="fb-note">예: <math class="il"><mi>f</mi></math> = convolution, <math class="il"><mi>T</mi></math> = 오른쪽으로 2칸 이동 → conv(이동한 <math class="il"><mi>x</mi></math>) = 이동한 conv(<math class="il"><mi>x</mi></math>) (shift equivariance)</div>
 </div>
 <p>(엄밀하게는 equivariance의 오른쪽 T가 출력 공간에서의 대응하는 변환 T′일 수 있다. 이 강의의 예에서는 입력과 출력이 같은 격자라 같은 T로 써도 된다.) <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 
@@ -3152,7 +3218,7 @@ invariance (불변성): &nbsp;&nbsp;&nbsp;&nbsp; f( T(x) ) = f(x) &nbsp;&nbsp;&n
 
 <p><strong>C2. 작은 convolution 직접 계산.</strong> 4 × 4 입력 X와 3 × 3 커널 K(세로 경계 검출기)가 있다. padding 0, stride 1, 편향 0.</p>
 <div class="formula-block">
-X = [[3, 1, 0, 2], [2, 0, 1, 4], [1, 2, 0, 3], [0, 1, 2, 1]] &nbsp;&nbsp;&nbsp;&nbsp; K = [[1, 0, −1], [1, 0, −1], [1, 0, −1]]
+  <math display="block"><mrow><mi>𝑿</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mspace width="1.4em"/><mi>𝑲</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>−1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>−1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>−1</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>
 </div>
 <ol>
   <li>딥러닝 라이브러리 방식(cross-correlation)으로 출력 2 × 2를 구하라.</li>
@@ -3335,27 +3401,25 @@ X = [[3, 1, 0, 2], [2, 0, 1, 4], [1, 2, 0, 3], [0, 1, 2, 1]] &nbsp;&nbsp;&nbsp;&
 <details class="toggle-section">
   <summary>📝 수도코드 보기 — CONV2D_FORWARD · MAXPOOL_FORWARD <span class="toggle-hint">클릭해서 펼치기</span></summary>
   <div class="toggle-content">
-  <div class="formula-block">
-procedure CONV2D_FORWARD(X, W, b, s, p)<br>
-&nbsp;&nbsp;# X: H × W_in × C_in &nbsp;·&nbsp; W: K filters, each f × f × C_in &nbsp;·&nbsp; b: K biases ··· §11, §18<br>
-&nbsp;&nbsp;Xp ← zero-pad X with p zeros on each side &nbsp;&nbsp;# (H + 2p) × (W_in + 2p) × C_in ··· §16<br>
-&nbsp;&nbsp;H_out ← ⌊(H + 2p − f)/s⌋ + 1; &nbsp; W_out ← ⌊(W_in + 2p − f)/s⌋ + 1 ··· §18<br>
-&nbsp;&nbsp;for k = 1 … K: &nbsp;&nbsp;# one filter → one 2D map ··· §15<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for i = 0 … H_out − 1: &nbsp;&nbsp;# raster scan order ··· §16<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for j = 0 … W_out − 1:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;patch ← Xp[i·s : i·s + f, &nbsp;j·s : j·s + f, &nbsp;all channels] &nbsp;&nbsp;# local in space, full in depth ··· §11<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y[i, j, k] ← sum( patch ⊙ W[k] ) + b[k] &nbsp;&nbsp;# dot product, same W[k] everywhere ··· §7, §13<br>
-&nbsp;&nbsp;return g(Y) &nbsp;&nbsp;# nonlinear activation (e.g., ReLU); Y: H_out × W_out × K ··· §6, §12<br>
-<br>
-procedure MAXPOOL_FORWARD(A, f, s)<br>
-&nbsp;&nbsp;# A: H × W_in × C &nbsp;·&nbsp; no parameters ··· §19<br>
-&nbsp;&nbsp;H_out ← ⌊(H − f)/s⌋ + 1; &nbsp; W_out ← ⌊(W_in − f)/s⌋ + 1<br>
-&nbsp;&nbsp;for c = 1 … C: &nbsp;&nbsp;# each channel independently → C stays the same ··· §19<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for i = 0 … H_out − 1:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for j = 0 … W_out − 1:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;P[i, j, c] ← max( A[i·s : i·s + f, &nbsp;j·s : j·s + f, &nbsp;c] ) &nbsp;&nbsp;# keep only the strongest signal ··· §19<br>
-&nbsp;&nbsp;return P &nbsp;&nbsp;# H_out × W_out × C
-  </div>
+  <pre class="code-block">procedure CONV2D_FORWARD(X, W, b, s, p)
+  # X: H × W_in × C_in  ·  W: K filters, each f × f × C_in  ·  b: K biases ··· §11, §18
+  Xp ← zero-pad X with p zeros on each side   # (H + 2p) × (W_in + 2p) × C_in ··· §16
+  H_out ← ⌊(H + 2p − f)/s⌋ + 1;   W_out ← ⌊(W_in + 2p − f)/s⌋ + 1 ··· §18
+  for k = 1 … K:   # one filter → one 2D map ··· §15
+      for i = 0 … H_out − 1:   # raster scan order ··· §16
+          for j = 0 … W_out − 1:
+              patch ← Xp[i·s : i·s + f,  j·s : j·s + f,  all channels]   # local in space, full in depth ··· §11
+              Y[i, j, k] ← sum( patch ⊙ W[k] ) + b[k]   # dot product, same W[k] everywhere ··· §7, §13
+  return g(Y)   # nonlinear activation (e.g., ReLU); Y: H_out × W_out × K ··· §6, §12
+
+procedure MAXPOOL_FORWARD(A, f, s)
+  # A: H × W_in × C  ·  no parameters ··· §19
+  H_out ← ⌊(H − f)/s⌋ + 1;   W_out ← ⌊(W_in − f)/s⌋ + 1
+  for c = 1 … C:   # each channel independently → C stays the same ··· §19
+      for i = 0 … H_out − 1:
+          for j = 0 … W_out − 1:
+              P[i, j, c] ← max( A[i·s : i·s + f,  j·s : j·s + f,  c] )   # keep only the strongest signal ··· §19
+  return P   # H_out × W_out × C</pre>
   <p>파라미터 수를 함께 물으면: CONV2D는 K · (f · f · C_in + 1), MAXPOOL은 0. 반복문의 가장 안쪽에서 W[k]가 (i, j)와 상관없이 같다는 점이 parameter sharing이고, patch가 f × f로 작다는 점이 sparse connectivity다.</p>
   <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
   </div>
@@ -3405,7 +3469,7 @@ procedure MAXPOOL_FORWARD(A, f, s)<br>
 
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 1:17:52</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:02 ~ 1:17:52</span> <span class="ppt-pg-h" title="Lecture 15 Convolutional Neural Networks.pdf 1–54쪽 · 강의 전체">PPT p.1–54</span></h2>
 
 <p>78분 동안 음성 트랙(교수님의 말)과 시각 트랙(슬라이드 50장을 재현한 🖥️ 박스 44개)이 함께 흘러갔다. 강의는 여섯 덩어리로 나뉜다 — <strong>왜 CNN인가</strong>(§1 – §5), <strong>convolution이라는 연산</strong>(§6 – §11), <strong>conv 층의 장점과 receptive field</strong>(§12 – §15), <strong>출력 크기 계산</strong>(§16 – §18), <strong>pooling과 구조 설계</strong>(§19 – §22), <strong>equivariance vs invariance</strong>(§23). 아래 그림은 녹취 시간 위에 화면에 떠 있던 슬라이드 번호를 겹쳐 그린 것이다.</p>
 

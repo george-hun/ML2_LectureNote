@@ -67,6 +67,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -105,6 +111,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
 body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 code, .formula, .formula-block { font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 .prof-quote .english { font-family: Georgia, "Times New Roman", serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -150,33 +190,33 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">오늘의 질문 — 수많은 parameter의 도함수를 효율적으로</a> (00:01)</li>
-    <li><a href="#sec2">Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘</a> (00:47)</li>
-    <li><a href="#sec3">Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity</a> (03:46)</li>
-    <li><a href="#sec4">판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다</a> (05:19)</li>
-    <li><a href="#sec5">마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저</a> (08:01)</li>
-    <li><a href="#sec6">표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원</a> (10:41)</li>
-    <li><a href="#sec7">Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프</a> (13:03)</li>
-    <li><a href="#sec8">Logistic Regression ② — da에서 dz = a − y까지</a> (16:43)</li>
-    <li><a href="#sec9">2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용</a> (20:02)</li>
-    <li><a href="#sec10">2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming"</a> (21:20)</li>
-    <li><a href="#sec11">Backprop은 optimization 안의 미분 — "Nothing New"</a> (23:54)</li>
-    <li><a href="#sec12">PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를</a> (24:51)</li>
-    <li><a href="#sec13">Overall — 층을 이어 붙이면</a> (28:03)</li>
-    <li><a href="#sec14">Vectorized Representation — 출력이 여럿이면 행렬, 그런데 두 가지</a> (29:36)</li>
-    <li><a href="#sec15">RL vs LR Convention — 같은 가중치, 다른 배치</a> (31:16)</li>
-    <li><a href="#sec16">Mini-batch 배치와 Forward · Backward 함수</a> (35:06)</li>
-    <li><a href="#sec17">Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL</a> (37:09)</li>
-    <li><a href="#sec18">시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention</a> (39:30)</li>
-    <li><a href="#sec19">마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴</a> (40:48)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span><a href="#sec1">오늘의 질문 — 수많은 parameter의 도함수를 효율적으로</a> (00:01)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 2쪽">p.2</span><a href="#sec2">Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘</a> (00:47)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 3쪽">p.3</span><a href="#sec3">Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity</a> (03:46)</li>
+    <li><span class="ppt-pg none" title="슬라이드를 잠시 두고 판서로 연쇄 법칙 설명">판서</span><a href="#sec4">판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다</a> (05:19)</li>
+    <li><span class="ppt-pg none" title="판서 계속 — 같은 내용이 p.13–15에서 다시 나온다">판서</span><a href="#sec5">마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저</a> (08:01)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 4–5쪽">p.4–5</span><a href="#sec6">표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원</a> (10:41)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 6–7쪽">p.6–7</span><a href="#sec7">Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프</a> (13:03)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 8쪽">p.8</span><a href="#sec8">Logistic Regression ② — da에서 dz = a − y까지</a> (16:43)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 9–10쪽">p.9–10</span><a href="#sec9">2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용</a> (20:02)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 11–12쪽">p.11–12</span><a href="#sec10">2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming"</a> (21:20)</li>
+    <li><span class="ppt-pg none" title="새 슬라이드 없이 말로 정리">슬라이드 없음</span><a href="#sec11">Backprop은 optimization 안의 미분 — "Nothing New"</a> (23:54)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 13–14쪽">p.13–14</span><a href="#sec12">PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를</a> (24:51)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 15쪽">p.15</span><a href="#sec13">Overall — 층을 이어 붙이면</a> (28:03)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 16–17쪽">p.16–17</span><a href="#sec14">Vectorized Representation — 출력이 여럿이면 행렬, 그런데 두 가지</a> (29:36)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 18–20쪽">p.18–20</span><a href="#sec15">RL vs LR Convention — 같은 가중치, 다른 배치</a> (31:16)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 21–23쪽">p.21–23</span><a href="#sec16">Mini-batch 배치와 Forward · Backward 함수</a> (35:06)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 24–26쪽">p.24–26</span><a href="#sec17">Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL</a> (37:09)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 24쪽 · p.24 표를 두고 한 시험 이야기">p.24</span><a href="#sec18">시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention</a> (39:30)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 27–28쪽">p.27–28</span><a href="#sec19">마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴</a> (40:48)</li>
+    <li><span class="ppt-pg" title="Lecture 12 Backpropagation (1).pdf 1–28쪽 · 강의 전체">p.1–28</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 오늘의 질문 — 수많은 parameter의 도함수를 효율적으로 <span class="timestamp">00:01</span></h2>
+<h2 id="sec1">1. 오늘의 질문 — 수많은 parameter의 도함수를 효율적으로 <span class="timestamp">00:01</span> <span class="ppt-pg-h none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span></h2>
 
 <p>Lecture 11은 "feature를 사람이 설계하지 말고 모델이 배우게 하자"는 이야기로 feedforward neural network를 세웠고, 마지막에 질문 하나를 남겼다. <strong>층마다 W와 b가 있고 그것이 수십억 개로 늘어나면, loss를 그 하나하나로 미분한 값은 어떻게 구하나?</strong> 오늘 강의는 그 질문에 대한 답, <strong>backpropagation</strong>이다. 교수님은 첫 문장에서 강의 전체를 한 줄로 요약하고 시작한다.</p>
 
@@ -232,8 +272,9 @@ function closeToggle(btn) {
 
 <p>오늘 구하려는 것을 식으로 적으면 다음 두 묶음이다. 층이 L개면 2L개의 행렬 · 벡터에 대한 미분이 한꺼번에 필요하다.</p>
 <div class="formula-block">
-목표:&nbsp; 모든 층 l = 1, …, L 에 대해&nbsp; ∂𝒥/∂W<sup>[l]</sup> &nbsp;와&nbsp; ∂𝒥/∂b<sup>[l]</sup><br>
-(𝒥 = cost, 예제 하나일 때는 loss ℒ과 같다)
+  <div class="fb-cap">목표 — 모든 층 <math class="il"><mrow><mi>l</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>L</mi></mrow></math>에 대해 구할 것</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msup><mi>𝒃</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac></mrow></math>
+  <div class="fb-note">(<math class="il"><mi>𝒥</mi></math> = cost, 예제 하나일 때는 loss <math class="il"><mi>ℒ</mi></math>과 같다)</div>
 </div>
 
 <div class="key">
@@ -248,7 +289,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘 <span class="timestamp">00:47</span></h2>
+<h2 id="sec2">2. Modern Neural Nets — 핵심은 80년대 그대로, 바뀐 것은 데이터 · 규모 · 알고리즘 <span class="timestamp">00:47</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 2쪽">PPT p.2</span></h2>
 
 <p>본론에 들어가기 전에 교수님은 첫 슬라이드에서 오해 하나를 먼저 정리한다. 요즘 AI가 눈부시니 backpropagation도 최신 발명일 것 같지만, 그렇지 않다는 것이다.</p>
 
@@ -381,7 +422,7 @@ Lecture 11 §15에서 본 sigmoid의 포화를 오늘의 언어로 다시 쓰면
 </div>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity <span class="timestamp">03:46</span></h2>
+<h2 id="sec3">3. Backpropagation이란 — 연쇄 법칙의 재귀적 적용 · Local · Modularity <span class="timestamp">03:46</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 3쪽">PPT p.3</span></h2>
 
 <p>이제 본론이다. 교수님은 정의를 내리기 전에 두 가지 재료를 꺼낸다. 하나는 미적분, 다른 하나는 Lecture 11에서 본 "신경망 = 합성 함수"라는 모듈식 관점이다.</p>
 
@@ -394,8 +435,12 @@ Lecture 11 §15에서 본 sigmoid의 포화를 오늘의 언어로 다시 쓰면
 </div>
 
 <div class="formula-block">
-ŷ = f<sup>[L]</sup>( f<sup>[L−1]</sup>( ⋯ f<sup>[1]</sup>(x) ⋯ ) ),&nbsp;&nbsp; f<sup>[l]</sup>(a) = g<sup>[l]</sup>(W<sup>[l]</sup>a + b<sup>[l]</sup>)<br>
-𝒥 = ℒ(ŷ, y)&nbsp;&nbsp; ← 미분은 여기서 출발한다
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>f</mi><mrow><mo>[</mo><mi>L</mi><mo>]</mo></mrow></msup><mrow><mo>(</mo><mrow><msup><mi>f</mi><mrow><mo>[</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup><mrow><mo>(</mo><mrow><mo>⋯</mo><msup><mi>f</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>⋯</mo></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><msup><mi>f</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mrow><mo>(</mo><mi>𝒂</mi><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>g</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mrow><mo>(</mo><mrow><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mi>𝒂</mi><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mi>𝒥</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>ℒ</mi><mrow><mo>(</mo><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">← 미분은 여기서(<math class="il"><mrow><mi>𝒥</mi><mo>=</mo><mi>ℒ</mi><mrow><mo>(</mo><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></math>) 출발한다</div>
 </div>
 
 <p>문제는 parameter가 loss에 <em>직접</em> 붙어 있지 않다는 것이다. 교수님은 이 "직접 연결되어 있지 않다(not directly connected)"는 표현을 오늘 강의에서 열 번 넘게 반복한다. backprop을 이해하는 열쇠가 이 한 문장이다.</p>
@@ -468,7 +513,7 @@ Lecture 11 §15에서 본 sigmoid의 포화를 오늘의 언어로 다시 쓰면
 </div>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다 <span class="timestamp">05:19</span></h2>
+<h2 id="sec4">4. 판서로 보는 연쇄 법칙 — W<sup>[l]</sup>는 loss에 직접 닿지 않는다 <span class="timestamp">05:19</span> <span class="ppt-pg-h none" title="슬라이드를 잠시 두고 판서로 연쇄 법칙 설명">판서</span></h2>
 
 <p>여기서 교수님은 슬라이드를 잠시 두고 판서로 넘어간다. 녹취에 20초 넘는 공백(05:26 ~ 05:50, 07:31 ~ 08:01, 08:10 ~ 08:43, 09:16 ~ 09:31)이 여러 번 생기는 것은 칠판에 식을 쓰던 시간이다. 판서 자체는 녹음에 남지 않았으므로, 아래 식들은 교수님의 말을 따라 재구성한 것이다.</p>
 
@@ -499,8 +544,8 @@ Lecture 11 §15에서 본 sigmoid의 포화를 오늘의 언어로 다시 쓰면
 </div>
 
 <div class="formula-block">
-판서 1단계 (재구성):&nbsp;&nbsp; ∂ℒ/∂W<sup>[l]</sup> &nbsp;=&nbsp; ∂ℒ/∂ŷ &nbsp;·&nbsp; ∂ŷ/∂W<sup>[l]</sup><br>
-앞 인수 = loss에 직접 연결 ✓ &nbsp;&nbsp;|&nbsp;&nbsp; 뒤 인수 = 아직 멀다 → 더 쪼갠다
+  <div class="fb-cap">판서 1단계 (재구성)</div>
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac><mo>=</mo><munder><munder><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover></mrow></mfrac></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>loss에 직접 연결 ✓</mtext></mrow></munder><mo>·</mo><munder><munder><mrow><mfrac><mrow><mi>∂</mi><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>아직 멀다 → 더 쪼갠다</mtext></mrow></munder></mrow></math>
 </div>
 
 <p>학생들의 반응이 시원치 않았는지, 교수님은 가장 익숙한 형태의 두 변수 연쇄 법칙을 꺼낸다.</p>
@@ -514,7 +559,7 @@ Lecture 11 §15에서 본 sigmoid의 포화를 오늘의 언어로 다시 쓰면
 </div>
 
 <div class="formula-block">
-y = f(u),&nbsp; u = g(x)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; dy/dx = (dy/du) · (du/dx)
+  <math display="block"><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow><mo>,</mo><mspace width="0.5em"/><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mspace width="1.4em"/><mo>⟹</mo><mspace width="1.4em"/><mfrac><mrow><mi mathvariant="normal">d</mi><mi>y</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>y</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>u</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac></mrow></math>
 </div>
 
 <p>이 두 변수 연쇄 법칙을 숫자로 한 번 돌려 보면, backprop이 실제로 하는 일 — 앞으로 가며 값을 계산하고, 뒤로 오며 기울기를 곱하는 것 — 이 이미 다 들어 있다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
@@ -552,7 +597,7 @@ y = f(u),&nbsp; u = g(x)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; dy/dx = (dy/du) · (du/dx)
 <p>신경망의 backprop은 이 표의 가운데 줄 "중간 변수"가 L − l개로 늘어난 것뿐이다. 그래서 교수님이 "nothing new"라고 한다.</p>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. 마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저 <span class="timestamp">08:01</span></h2>
+<h2 id="sec5">5. 마지막 층에서 첫 층으로 — n변수 연쇄 법칙, 그리고 Forward가 먼저 <span class="timestamp">08:01</span> <span class="ppt-pg-h none" title="판서 계속 — 같은 내용이 p.13–15에서 다시 나온다">판서</span></h2>
 
 <p>판서는 계속된다. ∂ŷ/∂W<sup>[l]</sup>는 아직 직접 연결이 아니므로 한 번 더, 또 한 번 더 쪼개야 한다. 이때 교수님은 층 함수 f 대신 층의 출력 a로 적는 쪽이 더 명확하다며 표기를 바꾼다.</p>
 
@@ -574,8 +619,8 @@ y = f(u),&nbsp; u = g(x)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; dy/dx = (dy/du) · (du/dx)
 
 <p>판서를 끝까지 적으면 다음 식이 된다. 곱셈의 인수 하나하나가 "직접 연결된" 두 변수 사이의 국소 미분이다.</p>
 <div class="formula-block">
-∂ℒ/∂W<sup>[l]</sup> = ∂ℒ/∂ŷ · ∂ŷ/∂a<sup>[L−1]</sup> · ∂a<sup>[L−1]</sup>/∂a<sup>[L−2]</sup> · ⋯ · ∂a<sup>[l+1]</sup>/∂a<sup>[l]</sup> · ∂a<sup>[l]</sup>/∂W<sup>[l]</sup><br>
-(ŷ = a<sup>[L]</sup>,&nbsp; 인수 개수 = (L − l) + 2개 — 앞쪽 층일수록 길어진다)
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover></mrow><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>L</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>2</mn></mrow><mo>]</mo></mrow></msup></mrow></mfrac><mo>·</mo><mo>⋯</mo><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow><mrow><mi>∂</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mfrac></mrow></math>
+  <div class="fb-note">(<math class="il"><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><msup><mi>𝒂</mi><mrow><mo>[</mo><mi>L</mi><mo>]</mo></mrow></msup></mrow></math>, &nbsp; 인수 개수 = <math class="il"><mrow><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>l</mi></mrow><mo>)</mo></mrow><mo>+</mo><mn>2</mn></mrow></math>개 — 앞쪽 층일수록 길어진다)</div>
 </div>
 
 <p>그리고 교수님은 오늘 강의의 정의를 한 문장으로 못 박는다.</p>
@@ -653,7 +698,7 @@ y = f(u),&nbsp; u = g(x)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; dy/dx = (dy/du) · (du/dx)
 <p>backward는 forward 없이 시작할 수 없고, forward는 backward를 위해 값을 남겨 둔다 — 두 계산은 짝으로 움직인다.</p>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원 <span class="timestamp">10:41</span></h2>
+<h2 id="sec6">6. 표기법 — a<sup>[l]</sup><sub>j</sub> · W<sup>[l]</sup> · b<sup>[l]</sup> · d★ · 차원 <span class="timestamp">10:41</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 4–5쪽">PPT p.4–5</span></h2>
 
 <p>판서를 마친 교수님은 슬라이드로 돌아와 오늘 쓸 표기를 정리한다. Lecture 11과 거의 같지만, 은닉층 출력을 h 대신 a로 통일하고, 기울기를 짧게 쓰는 d★ 표기를 새로 도입한다.</p>
 
@@ -684,8 +729,9 @@ y = f(u),&nbsp; u = g(x)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; dy/dx = (dy/du) · (du/dx)
 </div>
 
 <div class="formula-block">
-d★ ≜ ∂𝒥/∂★&nbsp;&nbsp;&nbsp; (★ = z, a, W, b, …)<br>
-dz = ∂𝒥/∂z,&nbsp;&nbsp; da = ∂𝒥/∂a,&nbsp;&nbsp; dW = ∂𝒥/∂W,&nbsp;&nbsp; db = ∂𝒥/∂b
+  <math display="block"><mrow><mi mathvariant="normal">d</mi><mi>★</mi><mo>≜</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><mi>★</mi></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mi mathvariant="normal">d</mi><mi>𝒛</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><mi>𝒛</mi></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mi mathvariant="normal">d</mi><mi>𝒂</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><mi>𝒂</mi></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mi mathvariant="normal">d</mi><mi>𝑾</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><mi>𝑾</mi></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mi mathvariant="normal">d</mi><mi>𝒃</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><mi>𝒃</mi></mrow></mfrac></mrow></math>
+  <div class="fb-note">(★ = z, a, W, b, …)</div>
 </div>
 
 <div class="prof-quote">
@@ -772,7 +818,7 @@ dz = ∂𝒥/∂z,&nbsp;&nbsp; da = ∂𝒥/∂a,&nbsp;&nbsp; dW = ∂𝒥/∂W,
 <p>마지막 줄이 실전에서 가장 쓸모 있다 — 𝒥가 스칼라이므로 ∂𝒥/∂★는 ★의 성분마다 하나씩, 즉 ★와 같은 모양이 된다.</p>
 
 <div class="formula-block">
-W<sup>[l]</sup> : (n<sup>[l]</sup>, n<sup>[l−1]</sup>)&nbsp;&nbsp;&nbsp; b<sup>[l]</sup> : (n<sup>[l]</sup>, 1)&nbsp;&nbsp;&nbsp; ⟹ &nbsp; 층 l의 parameter 수 = n<sup>[l]</sup>·n<sup>[l−1]</sup> + n<sup>[l]</sup>
+  <math display="block"><mrow><munder><mrow><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow><mrow class="dm"><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>n</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></munder><mspace width="1.4em"/><munder><mrow><msup><mi>𝒃</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow><mrow class="dm"><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></munder><mspace width="1.4em"/><mo>⟹</mo><mspace width="1.4em"/><mtext>층</mtext><mspace width="0.25em"/><mi>l</mi><mspace width="0.25em"/><mtext>의 parameter 수</mtext><mo>=</mo><msup><mi>n</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup><mo>·</mo><msup><mi>n</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup><mo>+</mo><msup><mi>n</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></math>
 </div>
 
 <p>이 노트의 §9 – §10에서 계속 쓸 2-3-1 망(입력 2개, 은닉 3개, 출력 1개)으로 차원을 미리 채워 두자. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
@@ -793,7 +839,7 @@ W<sup>[l]</sup> : (n<sup>[l]</sup>, n<sup>[l−1]</sup>)&nbsp;&nbsp;&nbsp; b<sup
 <p>13개면 손으로도 미분할 수 있다. 하지만 같은 공식으로 784-256-128-10짜리 손글씨 숫자 MLP를 세면 784·256 + 256 + 256·128 + 128 + 128·10 + 10 = <strong>235,146개</strong>다 — 이 규모가 되면 "효율적으로"가 선택이 아니라 필수가 된다.</p>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프 <span class="timestamp">13:03</span></h2>
+<h2 id="sec7">7. Logistic Regression ① — Forward 한 줄과 거꾸로 가는 계산 그래프 <span class="timestamp">13:03</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 6–7쪽">PPT p.6–7</span></h2>
 
 <p>표기를 정했으니 가장 작은 예제에서 backprop을 실제로 돌린다. 교수님이 고른 예제는 층이 하나뿐인 logistic regression이다. 층이 하나뿐이어도 loss ← a ← z ← w로 이어지는 사슬이 있어서, backprop의 모든 요소가 이미 들어 있다.</p>
 
@@ -806,7 +852,12 @@ W<sup>[l]</sup> : (n<sup>[l]</sup>, n<sup>[l−1]</sup>)&nbsp;&nbsp;&nbsp; b<sup
 </div>
 
 <div class="formula-block">
-Forward (logistic regression):&nbsp; z = wᵀx + b &nbsp;→&nbsp; a = σ(z) = 1/(1 + e<sup>−z</sup>) &nbsp;→&nbsp; ℒ(a, y) = −y log a − (1 − y) log(1 − a)
+  <div class="fb-cap">Forward (logistic regression)</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mi>z</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>𝒙</mi><mo>+</mo><mi>b</mi></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mi>a</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>y</mi></mrow><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <p>교수님은 이 forward를 PyTorch에서 이미 해 본 두 줄과 연결한다. 예측을 계산하고 loss를 계산하는 것까지가 forward, 그다음 한 줄이 backward다.</p>
@@ -846,8 +897,8 @@ Forward (logistic regression):&nbsp; z = wᵀx + b &nbsp;→&nbsp; a = σ(z) = 1
 </div>
 
 <div class="formula-block">
-∂ℒ/∂w &nbsp;=&nbsp; <span style="color:#f5b7b1">∂ℒ/∂a</span> · ∂a/∂z · ∂z/∂w<br>
-da = ∂ℒ/∂a &nbsp;→&nbsp; dz = da · ∂a/∂z &nbsp;→&nbsp; dw = dz · ∂z/∂w
+  <math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mi>𝒘</mi></mrow></mfrac><mo>=</mo><mrow class="c-r"><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mi>a</mi></mrow></mfrac></mrow><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>a</mi></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>𝒘</mi></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mi>a</mi></mrow></mfrac><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mrow class="c-r"><mrow><mi>d</mi><mi>z</mi></mrow></mrow><mo>=</mo><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>a</mi></mrow><mrow><mi>∂</mi><mi>z</mi></mrow></mfrac><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mrow class="c-r"><mrow><mi>d</mi><mi>𝒘</mi></mrow></mrow><mo>=</mo><mrow class="c-r"><mrow><mi>d</mi><mi>z</mi></mrow></mrow><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>𝒘</mi></mrow></mfrac></mrow></math>
 </div>
 
 <p>여기서 교수님은 backprop의 리듬을 한 문장으로 정리하고, "기억하라"고 덧붙인다. 방향이 거꾸로이므로 "이전 단계"와 "다음 층"이 같은 것을 가리킨다는 점이 헷갈리기 쉽다.</p>
@@ -893,7 +944,7 @@ da = ∂ℒ/∂a &nbsp;→&nbsp; dz = da · ∂a/∂z &nbsp;→&nbsp; dw = dz ·
 <p>세 단계의 오른쪽 열이 슬라이드 8의 파란 식들이다 — 다음 절에서 하나씩 유도한다.</p>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Logistic Regression ② — da에서 dz = a − y까지 <span class="timestamp">16:43</span></h2>
+<h2 id="sec8">8. Logistic Regression ② — da에서 dz = a − y까지 <span class="timestamp">16:43</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 8쪽">PPT p.8</span></h2>
 
 <p>이제 실제 미분이다. step 1은 loss를 a로 미분하는 것인데, logistic regression은 분류이므로 loss는 cross-entropy다.</p>
 
@@ -906,7 +957,11 @@ da = ∂ℒ/∂a &nbsp;→&nbsp; dz = da · ∂a/∂z &nbsp;→&nbsp; dw = dz ·
 </div>
 
 <div class="formula-block">
-step 1:&nbsp; da = d/da [ −y log a − (1 − y) log(1 − a) ] = −y/a + (1 − y)/(1 − a)
+  <div class="fb-cap">step 1</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mi mathvariant="normal">d</mi><mrow><mi mathvariant="normal">d</mi><mi>a</mi></mrow></mfrac><mrow><mo>[</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow><mi>a</mi><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mrow><mspace width="0.17em"/><mi>log</mi></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mfrac><mi>y</mi><mi>a</mi></mfrac></mrow><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></mrow></math></span>
+  </div>
 </div>
 
 <p>여기서 교수님은 cost 𝒥와 loss ℒ이 섞여 쓰이는 것에 대해 짧게 짚고 간다.</p>
@@ -938,11 +993,19 @@ step 1:&nbsp; da = d/da [ −y log a − (1 − y) log(1 − a) ] = −y/a + (1 
 </div>
 
 <div class="formula-block">
-step 2:&nbsp; dz = da · σ′(z) = da · σ(z)(1 − σ(z)) = da · a(1 − a)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= [ −y/a + (1 − y)/(1 − a) ] · a(1 − a) = −y(1 − a) + (1 − y)a = <strong>a − y</strong>
+  <div class="fb-cap">step 2</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><mi>z</mi></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow><mo>·</mo><msup><mi>σ</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow><mo>·</mo><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>a</mi></mrow></mrow><mo>·</mo><mi>a</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>[</mo><mrow><mrow><mo>−</mo><mfrac><mi>y</mi><mi>a</mi></mfrac></mrow><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mrow><mo>]</mo></mrow><mo>·</mo><mi>a</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><mo>)</mo></mrow><mi>a</mi></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow class="hl"><mrow><mi>a</mi><mo>−</mo><mi>y</mi></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 <div class="formula-block">
-step 3:&nbsp; z = wᵀx + b &nbsp;⟹&nbsp; ∂z/∂w = x,&nbsp; ∂z/∂b = 1 &nbsp;⟹&nbsp; <strong>dw = dz · x</strong>,&nbsp;&nbsp; <strong>db = dz</strong>
+  <div class="fb-cap">step 3</div>
+  <math display="block"><mrow><mi>z</mi><mo>=</mo><msup><mi>𝒘</mi><mi>⊤</mi></msup><mi>𝒙</mi><mo>+</mo><mi>b</mi><mspace width="1.4em"/><mo>⟹</mo><mspace width="1.4em"/><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>𝒘</mi></mrow></mfrac><mo>=</mo><mi>𝒙</mi><mo>,</mo><mspace width="0.5em"/><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mspace width="1.4em"/><mo>⟹</mo><mspace width="1.4em"/><mrow class="hl"><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>𝒘</mi></mrow></mrow><mo>=</mo><mrow class="c-r"><mrow><mi>d</mi><mi>z</mi></mrow></mrow><mo>·</mo><mi>𝒙</mi></mrow></mrow><mo>,</mo><mspace width="0.5em"/><mrow class="hl"><mrow><mrow class="c-r"><mrow><mi>d</mi><mi>b</mi></mrow></mrow><mo>=</mo><mrow class="c-r"><mrow><mi>d</mi><mi>z</mi></mrow></mrow></mrow></mrow></mrow></math>
 </div>
 
 <p>교수님은 세 단계를 "step 1, 2, 3"으로 번호 붙이고, 각 단계에서 무엇을 보면 되는지를 짚는다.</p>
@@ -1038,7 +1101,7 @@ dz = a − y는 <strong>sigmoid 출력 + cross-entropy loss</strong>라는 짝�
 </div>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용 <span class="timestamp">20:02</span></h2>
+<h2 id="sec9">9. 2층 신경망 ① — Forward 값은 저장, 뒷부분은 logistic regression 재사용 <span class="timestamp">20:02</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 9–10쪽">PPT p.9–10</span></h2>
 
 <p>다음은 은닉층이 하나 있는 2층 망이다. 교수님은 이 예제에서 backprop의 두 가지 핵심 성질 — 값을 저장해 두는 것, 그리고 이미 구한 결과를 재사용하는 것 — 을 보여 준다.</p>
 
@@ -1051,8 +1114,10 @@ dz = a − y는 <strong>sigmoid 출력 + cross-entropy loss</strong>라는 짝�
 </div>
 
 <div class="formula-block">
-Forward (2층):&nbsp; z<sup>[1]</sup> = W<sup>[1]</sup>x + b<sup>[1]</sup> → a<sup>[1]</sup> = g(z<sup>[1]</sup>) → z<sup>[2]</sup> = W<sup>[2]</sup>a<sup>[1]</sup> + b<sup>[2]</sup> → a<sup>[2]</sup> = σ(z<sup>[2]</sup>) → 𝒥(a<sup>[2]</sup>, y)<br>
-저장(cache): z<sup>[1]</sup>, a<sup>[1]</sup>, z<sup>[2]</sup>, a<sup>[2]</sup>
+  <div class="fb-cap">Forward (2층)</div>
+  <math display="block"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mi>𝒙</mi><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mi>g</mi><mrow><mo>(</mo><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo></mrow></math>
+  <math display="block"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>=</mo><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>=</mo><mi>σ</mi><mrow><mo>(</mo><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>𝒥</mi><mrow><mo>(</mo><mrow><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>,</mo><mi>𝒚</mi></mrow><mo>)</mo></mrow></mrow></math>
+  <div class="fb-note">저장(cache): <math class="il"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></div>
 </div>
 
 <p>backward의 첫 부분은 새로 계산할 필요가 없다. 출력층만 떼어 보면 §8의 logistic regression과 똑같기 때문이다.</p>
@@ -1108,7 +1173,7 @@ Forward (2층):&nbsp; z<sup>[1]</sup> = W<sup>[1]</sup>x + b<sup>[1]</sup> → a
 <p>새로 생긴 것은 마지막 줄 하나뿐이다. 단층에서는 입력 x로 미분할 필요가 없었지만, 2층에서는 a<sup>[1]</sup>이 앞 층의 출력이므로 그 기울기를 앞으로 넘겨야 한다 — 그것이 다음 절의 주제다.</p>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming" <span class="timestamp">21:20</span></h2>
+<h2 id="sec10">10. 2층 신경망 ② — W<sup>[2]ᵀ</sup>로 보내고 g′로 거른다, "dynamic programming" <span class="timestamp">21:20</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 11–12쪽">PPT p.11–12</span></h2>
 
 <p>dz<sup>[2]</sup>를 구했으면 이제 은닉층으로 넘어간다. 교수님은 먼저 da<sup>[1]</sup>, 그다음 dz<sup>[1]</sup>를 구한다.</p>
 
@@ -1137,8 +1202,12 @@ Forward (2층):&nbsp; z<sup>[1]</sup> = W<sup>[1]</sup>x + b<sup>[1]</sup> → a
 </div>
 
 <div class="formula-block">
-da<sup>[1]</sup> = (∂z<sup>[2]</sup>/∂a<sup>[1]</sup>)ᵀ dz<sup>[2]</sup> = <strong>W<sup>[2]T</sup> dz<sup>[2]</sup></strong>&nbsp;&nbsp;&nbsp; (n<sup>[1]</sup>, 1) = (n<sup>[1]</sup>, n<sup>[2]</sup>) × (n<sup>[2]</sup>, 1)<br>
-dz<sup>[1]</sup> = da<sup>[1]</sup> ∗ g′(z<sup>[1]</sup>)&nbsp;&nbsp;&nbsp; (∗ = 성분별 곱 ⊙,&nbsp; g′(z<sup>[1]</sup>)는 forward에서 저장한 z<sup>[1]</sup>로 계산)
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>∂</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow><mrow><mi>∂</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mfrac><mo>)</mo></mrow><mi>⊤</mi></msup><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></mrow><mo>=</mo><mrow class="hl"><mrow><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></mrow></mrow></mrow></mrow></mrow></math></span>
+    <span class="l dm-row"><math displaystyle="true"><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></span><span class="r dm-row"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>n</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow><mo>×</mo><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒂</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow><mo>∗</mo><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">(<math class="il"><mo>∗</mo></math> = 성분별 곱 <math class="il"><mo>⊙</mo></math>, &nbsp; <math class="il"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow></mrow></math>는 forward에서 저장한 <math class="il"><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math>로 계산)</div>
 </div>
 
 <p>W<sup>[2]T</sup>가 하는 일은 "출력 쪽 기울기를 연결선을 따라 거꾸로 나눠 주는 것"이다. 은닉 노드 j는 W<sup>[2]</sup>의 j번째 열의 가중치로 출력에 기여했으므로, 그 가중치만큼의 책임을 기울기로 돌려받는다. 그다음 g′(z<sup>[1]</sup>)를 성분별로 곱하는 것은 "activation이 그 신호를 얼마나 통과시켰는가"로 거르는 단계다. 마지막 단계는 다시 앞에서 본 모양이다.</p>
@@ -1152,7 +1221,11 @@ dz<sup>[1]</sup> = da<sup>[1]</sup> ∗ g′(z<sup>[1]</sup>)&nbsp;&nbsp;&nbsp; 
 </div>
 
 <div class="formula-block">
-dW<sup>[1]</sup> = dz<sup>[1]</sup> · xᵀ&nbsp;&nbsp; (n<sup>[1]</sup>, n<sup>[0]</sup>) = (n<sup>[1]</sup>, 1) × (1, n<sup>[0]</sup>)&nbsp;&nbsp;&nbsp;&nbsp; db<sup>[1]</sup> = dz<sup>[1]</sup>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow><mo>·</mo><msup><mi>𝒙</mi><mi>⊤</mi></msup></mrow></mrow></math></span>
+    <span class="l dm-row"><math displaystyle="true"><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><msup><mi>n</mi><mrow><mo>[</mo><mn>0</mn><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></math></span><span class="r dm-row"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>(</mo><mrow><msup><mi>n</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>×</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><msup><mi>n</mi><mrow><mo>[</mo><mn>0</mn><mo>]</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow class="c-r"><mrow><mi>d</mi><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <div class="figure slide">
@@ -1299,7 +1372,7 @@ backprop의 효율은 두 가지에서 나온다. ① <strong>local</strong>: �
 </div>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. Backprop은 optimization 안의 미분 — "Nothing New" <span class="timestamp">23:54</span></h2>
+<h2 id="sec11">11. Backprop은 optimization 안의 미분 — "Nothing New" <span class="timestamp">23:54</span> <span class="ppt-pg-h none" title="새 슬라이드 없이 말로 정리">슬라이드 없음</span></h2>
 
 <p>2층 망의 계산을 마친 교수님은 한 걸음 물러서서 지금 한 일이 학습 전체에서 어디에 놓이는지 다시 정리한다. backprop은 독립된 학습 방법이 아니라 optimization 안에서 미분을 담당하는 부품이라는 것이다.</p>
 
@@ -1335,7 +1408,7 @@ backprop의 효율은 두 가지에서 나온다. ① <strong>local</strong>: �
 <p>수치 미분은 느리지만 구현이 쉬워서, 이 노트의 모든 예제 값(그림 7 · 8 · 11)을 검산하는 용도로 썼다. 실제 학습에는 backprop을, 검산에는 수치 미분을 쓰는 것이 일반적인 역할 분담이다.</p>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를 <span class="timestamp">24:51</span></h2>
+<h2 id="sec12">12. PyTorch 속 층 하나 — forward는 z를 cache, backward는 gradient를 <span class="timestamp">24:51</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 13–14쪽">PPT p.13–14</span></h2>
 
 <p>이제 교수님은 이 계산이 PyTorch 안에서 어떻게 구현되는지 "살짝 들여다본다". 핵심은 층 하나가 forward와 backward라는 두 함수를 가진 객체라는 것이다.</p>
 
@@ -1429,21 +1502,19 @@ backprop의 효율은 두 가지에서 나온다. ① <strong>local</strong>: �
 </div>
 
 <p>슬라이드 14의 forward · backward 인터페이스를 그대로 코드로 옮기면 아래와 같다. 예제 하나(열벡터) 기준이고, 실제 PyTorch는 이 backward를 autograd가 대신 만들어 준다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
-<div class="formula-block" style="text-align: left;">
-class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 슬라이드 14의 layer l<br>
-&nbsp;&nbsp;def&nbsp;__init__(self,&nbsp;n_in,&nbsp;n_out):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 차원을 받아 parameter 생성<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.W&nbsp;=&nbsp;small_random(n_out,&nbsp;n_in)&nbsp;&nbsp;# (k × n): 행 = 출력 노드<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.b&nbsp;=&nbsp;zeros(n_out,&nbsp;1)<br>
-&nbsp;&nbsp;def&nbsp;forward(self,&nbsp;a_prev):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# input: a[l−1]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.a_prev&nbsp;=&nbsp;a_prev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# cache (dW 계산용)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.z&nbsp;=&nbsp;self.W&nbsp;@&nbsp;a_prev&nbsp;+&nbsp;self.b&nbsp;&nbsp;&nbsp;# cache: z[l]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;g(self.z)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# output: a[l]<br>
-&nbsp;&nbsp;def&nbsp;backward(self,&nbsp;da):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# input: da[l]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;dz&nbsp;=&nbsp;da&nbsp;*&nbsp;g_prime(self.z)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# cached z 사용, * = 성분별 곱<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.W.grad&nbsp;=&nbsp;dz&nbsp;@&nbsp;self.a_prev.T&nbsp;&nbsp;&nbsp;&nbsp;# dW[l] → .grad에 저장<br>
-&nbsp;&nbsp;&nbsp;&nbsp;self.b.grad&nbsp;=&nbsp;dz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# db[l]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;self.W.T&nbsp;@&nbsp;dz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# output: da[l−1]
-</div>
+<pre class="code-block">class Layer:                            # 슬라이드 14의 layer l
+  def __init__(self, n_in, n_out):      # 차원을 받아 parameter 생성
+    self.W = small_random(n_out, n_in)  # (k × n): 행 = 출력 노드
+    self.b = zeros(n_out, 1)
+  def forward(self, a_prev):            # input: a[l−1]
+    self.a_prev = a_prev                # cache (dW 계산용)
+    self.z = self.W @ a_prev + self.b   # cache: z[l]
+    return g(self.z)                    # output: a[l]
+  def backward(self, da):               # input: da[l]
+    dz = da * g_prime(self.z)           # cached z 사용, * = 성분별 곱
+    self.W.grad = dz @ self.a_prev.T    # dW[l] → .grad에 저장
+    self.b.grad = dz                    # db[l]
+    return self.W.T @ dz                # output: da[l−1]</pre>
 
 <p>교수님이 언급한 PyTorch 요소들을 노트의 개념에 맞대 보면 다음과 같다. 마지막 두 줄은 강의에서 직접 나오지 않았지만 실습 코드에 늘 함께 쓰이는 것이다.</p>
 <div class="table-wrap">
@@ -1466,7 +1537,7 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 <p>결국 우리가 직접 쓰는 것은 forward뿐이고, backward · 저장 · <code>.grad</code> 채우기는 autograd가, 업데이트는 optimizer가 맡는다 — 교수님 말대로 "unless you're defining a new function" 그렇다.</p>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Overall — 층을 이어 붙이면 <span class="timestamp">28:03</span></h2>
+<h2 id="sec13">13. Overall — 층을 이어 붙이면 <span class="timestamp">28:03</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 15쪽">PPT p.15</span></h2>
 
 <p>층 하나의 forward · backward 상자를 정했으니, 이제 그것을 일렬로 이어 붙인 전체 그림이다. 교수님은 슬라이드 15를 따라 한 바퀴를 말로 돈다.</p>
 
@@ -1546,7 +1617,7 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 <p>어느 칸에도 "망 전체"가 들어가지 않는다 — 이것이 슬라이드 3의 "can abstract away the overall network"가 구현된 모습이다.</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Vectorized Representation — 출력이 여럿이면 행렬, 그런데 두 가지 <span class="timestamp">29:36</span></h2>
+<h2 id="sec14">14. Vectorized Representation — 출력이 여럿이면 행렬, 그런데 두 가지 <span class="timestamp">29:36</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 16–17쪽">PPT p.16–17</span></h2>
 
 <p>여기서부터 강의 후반부다. 지금까지는 노드 하나하나의 식(wᵀx + b)으로 생각했다면, 이제는 층 전체를 행렬 하나로 묶는다. 교수님은 개념은 그대로이고 표기만 바뀐다는 점을 거듭 강조한다.</p>
 
@@ -1612,11 +1683,14 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 </div>
 
 <div class="formula-block">
-노드별:&nbsp; z<sub>j</sub><sup>[1]</sup> = w<sub>j</sub><sup>[1]ᵀ</sup>x + b<sub>j</sub><sup>[1]</sup>&nbsp; (j = 1, 2, 3)&nbsp;&nbsp; ⟹ &nbsp;&nbsp; 행렬:&nbsp; z<sup>[1]</sup> = W<sup>[1]</sup>x + b<sup>[1]</sup>,&nbsp; W<sup>[1]</sup>의 j번째 행 = w<sub>j</sub><sup>[1]ᵀ</sup>
+  <div class="fb-cap">노드별 식 → 행렬 식</div>
+  <math display="block"><mrow><msubsup><mi>z</mi><mi>j</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup><mo>=</mo><msubsup><mi>𝒘</mi><mi>j</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msubsup><mi>𝒙</mi><mo>+</mo><msubsup><mi>b</mi><mi>j</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><mo>)</mo></mrow></mrow></math>
+  <math display="block"><mrow><msup><mi>𝒛</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><msubsup><mi>z</mi><mn>1</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr><mtr><mtd><msubsup><mi>z</mi><mn>2</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr><mtr><mtd><msubsup><mi>z</mi><mn>3</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mo>—</mo></mtd><mtd><msubsup><mi>𝒘</mi><mn>1</mn><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msubsup></mtd><mtd><mo>—</mo></mtd></mtr><mtr><mtd><mo>—</mo></mtd><mtd><msubsup><mi>𝒘</mi><mn>2</mn><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msubsup></mtd><mtd><mo>—</mo></mtd></mtr><mtr><mtd><mo>—</mo></mtd><mtd><msubsup><mi>𝒘</mi><mn>3</mn><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msubsup></mtd><mtd><mo>—</mo></mtd></mtr></mtable><mo>]</mo></mrow><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>x</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>]</mo></mrow><mo>+</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><msubsup><mi>b</mi><mn>1</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr><mtr><mtd><msubsup><mi>b</mi><mn>2</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr><mtr><mtd><msubsup><mi>b</mi><mn>3</mn><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msubsup></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mi>𝒙</mi><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math>
+  <div class="fb-note"><math class="il"><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math>의 <math class="il"><mi>j</mi></math>번째 행 = <math class="il"><msubsup><mi>𝒘</mi><mi>j</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msubsup></math></div>
 </div>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. RL vs LR Convention — 같은 가중치, 다른 배치 <span class="timestamp">31:16</span></h2>
+<h2 id="sec15">15. RL vs LR Convention — 같은 가중치, 다른 배치 <span class="timestamp">31:16</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 18–20쪽">PPT p.18–20</span></h2>
 
 <p>"두 가지 선택"의 정체는 가중치 w<sub>??</sub>의 두 인덱스 중 무엇을 먼저 쓰느냐다. 교수님은 망 그림에서 오른쪽이 출력, 왼쪽이 입력이라는 데서 이름을 붙인다.</p>
 
@@ -1739,11 +1813,13 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 <p>외울 것은 하나 — "RL이면 W의 행이 출력 노드"다. 나머지(모양, 전치 위치)는 그 한 줄에서 모두 따라 나온다.</p>
 
 <div class="formula-block">
-슬라이드 20 — Two flavors:&nbsp;&nbsp; z = W<sub>RL</sub>x + b &nbsp;(RL, W<sub>RL</sub> ∈ ℝ<sup>k×n</sup>) &nbsp;&nbsp;=&nbsp;&nbsp; z = W<sub>LR</sub>ᵀx + b &nbsp;(LR, W<sub>LR</sub> ∈ ℝ<sup>n×k</sup>),&nbsp;&nbsp; W<sub>LR</sub> = W<sub>RL</sub>ᵀ
+  <div class="fb-cap">🖥️ 슬라이드 20 — Two flavors (RL vs LR)</div>
+  <math display="block"><mrow><mi>𝒛</mi><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><mrow><msub><mi>𝑾</mi><mi mathvariant="normal">RL</mi></msub><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd displaystyle="true"><mrow><mtext>RL convention</mtext><mspace width="0.5em"/><mrow><mo>(</mo><mrow><msub><mi>𝑾</mi><mi mathvariant="normal">RL</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><msubsup><mi>𝑾</mi><mi mathvariant="normal">LR</mi><mi>⊤</mi></msubsup><mi>𝒙</mi><mo>+</mo><mi>𝒃</mi></mrow></mtd><mtd displaystyle="true"><mrow><mtext>LR convention</mtext><mspace width="0.5em"/><mrow><mo>(</mo><mrow><msub><mi>𝑾</mi><mi mathvariant="normal">LR</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></mtd></mtr></mtable></mrow></mrow></math>
+  <math display="block"><mrow><msub><mi>𝑾</mi><mi mathvariant="normal">LR</mi></msub><mo>=</mo><msubsup><mi>𝑾</mi><mi mathvariant="normal">RL</mi><mi>⊤</mi></msubsup></mrow></math>
 </div>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Mini-batch 배치와 Forward · Backward 함수 <span class="timestamp">35:06</span></h2>
+<h2 id="sec16">16. Mini-batch 배치와 Forward · Backward 함수 <span class="timestamp">35:06</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 21–23쪽">PPT p.21–23</span></h2>
 
 <p>convention이 하나 더 있다. W를 어떻게 배치하느냐에 더해, mini-batch의 예제 m개를 행렬로 묶을 때 <em>예제 하나를 열로 세우느냐, 행으로 눕히느냐</em>도 라이브러리마다 다르다.</p>
 
@@ -1756,8 +1832,11 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 </div>
 
 <div class="formula-block">
-슬라이드 21 — 열 배치:&nbsp; X<sub>|||</sub> = [ x<sup>(1)</sup> x<sup>(2)</sup> ⋯ x<sup>(m)</sup> ] ∈ ℝ<sup>n×m</sup>&nbsp;&nbsp;&nbsp;&nbsp; 행 배치:&nbsp; X<sub>≡</sub> = [ x<sup>(1)ᵀ</sup> ; x<sup>(2)ᵀ</sup> ; ⋯ ; x<sup>(m)ᵀ</sup> ] ∈ ℝ<sup>m×n</sup> = X<sub>|||</sub>ᵀ<br>
-예:&nbsp; x<sup>(1)</sup> = (1, 2), x<sup>(2)</sup> = (3, 2) &nbsp;→&nbsp; X<sub>|||</sub> = [[1, 3], [2, 2]],&nbsp;&nbsp; X<sub>≡</sub> = [[1, 2], [3, 2]]
+  <div class="fb-cap">🖥️ 슬라이드 21 — 열 배치 vs 행 배치</div>
+  <math display="block"><mrow><msub><mi>𝑿</mi><mi mathvariant="normal">|||</mi></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mo>|</mo></mtd><mtd><mo>|</mo></mtd><mtd><mrow></mrow></mtd><mtd><mo>|</mo></mtd></mtr><mtr><mtd><msup><mi>𝒙</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></mtd><mtd><msup><mi>𝒙</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup></mtd><mtd><mo>⋯</mo></mtd><mtd><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>m</mi><mo>)</mo></mrow></msup></mtd></mtr><mtr><mtd><mo>|</mo></mtd><mtd><mo>|</mo></mtd><mtd><mrow></mrow></mtd><mtd><mo>|</mo></mtd></mtr></mtable><mo>]</mo></mrow><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow></msup><mspace width="1.4em"/><mtext>열 배치</mtext></mrow></math>
+  <math display="block"><mrow><msub><mi>𝑿</mi><mo>≡</mo></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mo>—</mo></mtd><mtd><msup><mi>𝒙</mi><mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mi>⊤</mi></mrow></msup></mtd><mtd><mo>—</mo></mtd></mtr><mtr><mtd><mo>—</mo></mtd><mtd><msup><mi>𝒙</mi><mrow><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mi>⊤</mi></mrow></msup></mtd><mtd><mo>—</mo></mtd></mtr><mtr><mtd><mrow></mrow></mtd><mtd><mo>⋮</mo></mtd><mtd><mrow></mrow></mtd></mtr><mtr><mtd><mo>—</mo></mtd><mtd><msup><mi>𝒙</mi><mrow><mrow><mo>(</mo><mi>m</mi><mo>)</mo></mrow><mi>⊤</mi></mrow></msup></mtd><mtd><mo>—</mo></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><msubsup><mi>𝑿</mi><mi mathvariant="normal">|||</mi><mi>⊤</mi></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow></msup><mspace width="1.4em"/><mtext>행 배치</mtext></mrow></math>
+  <div class="fb-cap">예 — <math class="il"><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow><mo>)</mo></mrow></mrow></math>, <math class="il"><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup><mo>=</mo><mrow><mo>(</mo><mrow><mn>3</mn><mo>,</mo><mn>2</mn></mrow><mo>)</mo></mrow></mrow></math></div>
+  <math display="block"><mrow><msub><mi>𝑿</mi><mi mathvariant="normal">|||</mi></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="1.4em"/><msub><mi>𝑿</mi><mo>≡</mo></msub><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>
 </div>
 
 <p>슬라이드 21은 행 배치 X<sub>≡</sub>에 "a.k.a. design matrix"라는 설명을 달아 두었다 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>. Lecture 3 Part 2에서 정규방정식 w = (XᵀX)<sup>−1</sup>Xᵀy를 유도할 때 쓴 X — 행 하나가 예제 하나 — 가 바로 이 행 배치다.</p>
@@ -1860,9 +1939,12 @@ class&nbsp;Layer:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 
 <p>mini-batch의 dW에 (1/m)이 붙는 이유는 cost의 정의에 있다. 𝒥 = (1/m) Σ<sub>i</sub> ℒ<sup>(i)</sup>이므로, 𝒥를 W로 미분하면 예제별 기울기의 <strong>평균</strong>이 된다. 그리고 dZ의 i번째 열과 A<sup>[l−1]</sup>의 i번째 열의 곱을 모두 더하는 것이 바로 행렬 곱 dZ A<sup>[l−1]ᵀ</sup>다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></p>
 <div class="formula-block">
-dW<sup>[l]</sup> = (1/m) Σ<sub>i=1..m</sub> dz<sup>[l](i)</sup> a<sup>[l−1](i)ᵀ</sup> = (1/m) dZ<sup>[l]</sup> A<sup>[l−1]ᵀ</sup>&nbsp;&nbsp;&nbsp; (k × n) = (k × m)(m × n)<br>
-db<sup>[l]</sup> = (1/m) Σ<sub>i=1..m</sub> dz<sup>[l](i)</sup> = (1/m) dZ<sup>[l]</sup> 1<sub>m×1</sub>&nbsp;&nbsp;&nbsp; (k × 1) = (k × m)(m × 1)<br>
-dA<sup>[l−1]</sup> = W<sup>[l]ᵀ</sup> dZ<sup>[l]</sup>&nbsp;&nbsp;&nbsp; (n × m) — 예제마다 따로 앞 층으로 보내므로 평균하지 않는다
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi mathvariant="normal">d</mi><msup><mi>𝒛</mi><mrow><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow></msup><msup><mi>𝒂</mi><mrow><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow><mi>⊤</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝒁</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><msup><mi>𝑨</mi><mrow><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow><mi>⊤</mi></mrow></msup></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝒃</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi mathvariant="normal">d</mi><msup><mi>𝒛</mi><mrow><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝒁</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><msub><mn>𝟏</mn><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow></msub></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝑨</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><munder><mrow><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow><mi>⊤</mi></mrow></msup></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>𝒁</mi><mrow><mo>[</mo><mi>l</mi><mo>]</mo></mrow></msup></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note"><math class="il"><mrow><mi mathvariant="normal">d</mi><msup><mi>𝑨</mi><mrow><mo>[</mo><mrow><mi>l</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow><mo>]</mo></mrow></msup></mrow></math> — 예제마다 따로 앞 층으로 보내므로 평균하지 않는다</div>
 </div>
 
 <div class="warning">
@@ -1888,7 +1970,7 @@ dA<sup>[l−1]</sup> = W<sup>[l]ᵀ</sup> dZ<sup>[l]</sup>&nbsp;&nbsp;&nbsp; (n 
 <p>교수님 말 그대로 "the size of the data only changes the size of intermediate activation values" — 그리고 parameter의 기울기만 m개 예제를 평균해 하나로 모은다.</p>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL <span class="timestamp">37:09</span></h2>
+<h2 id="sec17">17. Exhaustive Summary — 여섯 가지 조합, PyTorch는 행 배치 + RL <span class="timestamp">37:09</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 24–26쪽">PPT p.24–26</span></h2>
 
 <p>교수님은 지금까지 본 것이 여러 조합 중 하나일 뿐이라며 학생들에게 질문을 던진다.</p>
 
@@ -1987,8 +2069,14 @@ dA<sup>[l−1]</sup> = W<sup>[l]ᵀ</sup> dZ<sup>[l]</sup>&nbsp;&nbsp;&nbsp; (n 
 </div>
 
 <div class="formula-block">
-PyTorch (option 3):&nbsp; Z = X<sub>≡</sub>Wᵀ + b&nbsp; (m × k)&nbsp;&nbsp;|&nbsp;&nbsp; Δ = dA ⊙ g′(Z)&nbsp; (m × k)<br>
-dW = (1/m) Δᵀ X&nbsp; (k × n)&nbsp;&nbsp;|&nbsp;&nbsp; db = (1/m) Δᵀ 1<sub>m×1</sub>&nbsp; (k × 1)&nbsp;&nbsp;|&nbsp;&nbsp; dX = Δ W&nbsp; (m × n)
+  <div class="fb-cap">PyTorch (option 3: 행 배치 + RL)</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mi>𝒁</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><munder><mrow><msub><mi>𝑿</mi><mo>≡</mo></msub></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><msup><mi>𝑾</mi><mi>⊤</mi></msup></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>n</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow><mo>)</mo></mrow></mrow></munder><mo>+</mo><mi>𝒃</mi></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mi>𝚫</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi mathvariant="normal">d</mi><mi>𝑨</mi><mo>⊙</mo><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>𝒁</mi><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><mi>𝑾</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><munder><mrow><msup><mi>𝚫</mi><mi>⊤</mi></msup></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><mi>𝑿</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><mi>𝒃</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><munder><mrow><msup><mi>𝚫</mi><mi>⊤</mi></msup></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><msub><mn>𝟏</mn><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow></msub></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><munder><munder><mrow><mrow><mi mathvariant="normal">d</mi><mi>𝑿</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><munder><mrow><mi>𝚫</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>k</mi></mrow><mo>)</mo></mrow></mrow></munder><munder><munder><mrow><mi>𝑾</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mrow><mo>(</mo><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">×</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow></munder></mrow></mrow></math></span>
+  </div>
 </div>
 
 <div class="prof-quote">
@@ -2098,7 +2186,7 @@ dW = (1/m) Δᵀ X&nbsp; (k × n)&nbsp;&nbsp;|&nbsp;&nbsp; db = (1/m) Δᵀ 1<su
 </div>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention <span class="timestamp">39:30</span></h2>
+<h2 id="sec18">18. 시험에서는 — 외우지 말고 이해, 계산은 PyTorch convention <span class="timestamp">39:30</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 24쪽 · p.24 표를 두고 한 시험 이야기">PPT p.24</span></h2>
 
 <p>여섯 줄짜리 표를 보여 준 직후, 교수님은 시험 이야기를 꺼낸다. 이 노트에서 가장 실용적인 두 인용이다.</p>
 
@@ -2141,27 +2229,28 @@ dW = (1/m) Δᵀ X&nbsp; (k × n)&nbsp;&nbsp;|&nbsp;&nbsp; db = (1/m) Δᵀ 1<su
 X = [[1, 0], [0, 2]] (행 = 예제),&nbsp; Y = (1, 0),&nbsp; W<sup>[1]</sup> = [[1, −1], [0.5, 1]],&nbsp; b<sup>[1]</sup> = (0, 0),&nbsp; W<sup>[2]</sup> = [[1, 1]],&nbsp; b<sup>[2]</sup> = 0.<br>
 cost 𝒥 = (1/m) Σ ℒ<sup>(i)</sup>일 때 dW<sup>[2]</sup>, db<sup>[2]</sup>, dW<sup>[1]</sup>, db<sup>[1]</sup>를 구하라. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>
 </div>
-<div class="formula-block" style="text-align: left;">
-① Z<sup>[1]</sup> = XW<sup>[1]ᵀ</sup> + b<sup>[1]</sup> = [[1, 0.5], [−2, 2]]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;A<sup>[1]</sup> = ReLU(Z<sup>[1]</sup>) = [[1, 0.5], [0, 2]]<br>
-② Z<sup>[2]</sup> = A<sup>[1]</sup>W<sup>[2]ᵀ</sup> + b<sup>[2]</sup> = (1.5, 2)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;A<sup>[2]</sup> = σ(Z<sup>[2]</sup>) = (0.8176, 0.8808),&nbsp; ℒ = (0.2014, 2.1269),&nbsp; 𝒥 = 1.1642<br>
-③ Δ<sup>[2]</sup> = A<sup>[2]</sup> − Y = (−0.1824, 0.8808)&nbsp;&nbsp; (m × 1)<br>
-④ dW<sup>[2]</sup> = (1/2)Δ<sup>[2]ᵀ</sup>A<sup>[1]</sup> = ½(−0.1824, −0.0912 + 1.7616)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;= <u>(−0.0912, 0.8352)</u>&nbsp;&nbsp; (1 × 2) = W<sup>[2]</sup> 모양 ✓<br>
-⑤ db<sup>[2]</sup> = (1/2)(−0.1824 + 0.8808) = <u>0.3492</u><br>
-⑥ dA<sup>[1]</sup> = Δ<sup>[2]</sup>W<sup>[2]</sup> = [[−0.1824, −0.1824], [0.8808, 0.8808]]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;g′(Z<sup>[1]</sup>) = [[1, 1], [0, 1]]&nbsp;&nbsp; (예제 2의 은닉 1은 z = −2라 꺼짐)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Δ<sup>[1]</sup> = dA<sup>[1]</sup> ⊙ g′(Z<sup>[1]</sup>) = [[−0.1824, −0.1824], [0, 0.8808]]<br>
-⑦ dW<sup>[1]</sup> = (1/2)Δ<sup>[1]ᵀ</sup>X = <u>[[−0.0912, 0], [−0.0912, 0.8808]]</u><br>
-&nbsp;&nbsp;&nbsp;&nbsp;(2 × 2) = W<sup>[1]</sup> 모양 ✓<br>
-⑧ db<sup>[1]</sup> = (1/2)Δ<sup>[1]ᵀ</sup>1 = <u>(−0.0912, 0.3492)</u><br>
-검산: 수치 미분과 소수 넷째 자리까지 일치, α = 0.1 한 걸음 뒤 𝒥 = 1.1642 → 1.0014
+<div class="formula-block">
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mtext>①</mtext><mspace width="0.25em"/><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>𝑿</mi><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>−2</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mspace width="0.17em"/><mi>ReLU</mi></mrow><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>②</mtext><mspace width="0.25em"/><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><msup><mi>𝑾</mi><mrow><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mo>+</mo><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1.5</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>σ</mi><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>0.8176</mn></mtd></mtr><mtr><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="0.5em"/><mi>ℒ</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>0.2014</mn></mtd></mtr><mtr><mtd><mn>2.1269</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="0.5em"/><mi>𝒥</mi><mo>=</mo><mn>1.1642</mn></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>③</mtext><mspace width="0.25em"/><msup><mi>𝚫</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>−</mo><mi>𝒀</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>−0.1824</mn></mtd></mtr><mtr><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow><mspace width="1.4em"/><mrow class="dm"><mrow><mo>(</mo><mrow><mi>m</mi><mo>×</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>④</mtext><mspace width="0.25em"/><mi mathvariant="normal">d</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>𝚫</mi><mrow><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mrow><mn>−0.1824</mn><mo>,</mo><mspace width="0.5em"/><mn>−0.0912</mn><mo>+</mo><mn>1.7616</mn></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow class="u"><mrow><mo>(</mo><mrow><mn>−0.0912</mn><mo>,</mo><mspace width="0.5em"/><mn>0.8352</mn></mrow><mo>)</mo></mrow></mrow><mspace width="1.4em"/><mrow class="dm"><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>×</mo><mn>2</mn></mrow><mo>)</mo></mrow><mo>=</mo><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mspace width="0.25em"/><mtext>모양 ✓</mtext></mrow></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>⑤</mtext><mspace width="0.25em"/><mi mathvariant="normal">d</mi><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mrow><mn>−0.1824</mn><mo>+</mo><mn>0.8808</mn></mrow><mo>)</mo></mrow><mo>=</mo><mrow class="u"><mn>0.3492</mn></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>⑥</mtext><mspace width="0.25em"/><mi mathvariant="normal">d</mi><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>𝚫</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>2</mn><mo>]</mo></mrow></msup><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>−0.1824</mn></mtd><mtd><mn>−0.1824</mn></mtd></mtr><mtr><mtd><mn>0.8808</mn></mtd><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mspace width="1.4em"/><mtext>예제 2의 은닉 1은 z = −2라 꺼짐</mtext></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><msup><mi>𝚫</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi mathvariant="normal">d</mi><msup><mi>𝑨</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>⊙</mo><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><msup><mi>𝒁</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>−0.1824</mn></mtd><mtd><mn>−0.1824</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>⑦</mtext><mspace width="0.25em"/><mi mathvariant="normal">d</mi><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>𝚫</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mi>𝑿</mi><mo>=</mo><mrow class="u"><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>−0.0912</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>−0.0912</mn></mtd><mtd><mn>0.8808</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow><mspace width="1.4em"/><mrow class="dm"><mrow><mrow><mo>(</mo><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><mo>)</mo></mrow><mo>=</mo><msup><mi>𝑾</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup><mspace width="0.25em"/><mtext>모양 ✓</mtext></mrow></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>⑧</mtext><mspace width="0.25em"/><mi mathvariant="normal">d</mi><msup><mi>𝒃</mi><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>𝚫</mi><mrow><mrow><mo>[</mo><mn>1</mn><mo>]</mo></mrow><mi>⊤</mi></mrow></msup><mn>𝟏</mn><mo>=</mo><mrow class="u"><mrow><mo>(</mo><mrow><mn>−0.0912</mn><mo>,</mo><mspace width="0.5em"/><mn>0.3492</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">검산: 수치 미분과 소수 넷째 자리까지 일치, α = 0.1 한 걸음 뒤 <math class="il"><mi>𝒥</mi></math> = 1.1642 → 1.0014</div>
 </div>
 <p>풀이의 순서가 곧 backprop의 순서다 — forward(①②)로 값을 모두 구해 두고, 출력층의 Δ(③)에서 출발해, 층마다 "dW · db 내보내기(④⑤⑦⑧) → 앞 층으로 보내고 g′로 거르기(⑥)"를 반복한다. 각 dW가 W와 같은 모양인지 확인하는 것이 시험장에서 할 수 있는 가장 빠른 검산이다.</p>
 
 <!-- ============ SECTION 19 ============ -->
-<h2 id="sec19">19. 마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴 <span class="timestamp">40:48</span></h2>
+<h2 id="sec19">19. 마무리 — Backprop은 작은 절차, Training Algorithm 한 바퀴 <span class="timestamp">40:48</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 27–28쪽">PPT p.27–28</span></h2>
 
 <p>마지막 두 장의 슬라이드에서 교수님은 오늘 배운 것을 학습 알고리즘 전체 안에 다시 놓는다.</p>
 
@@ -2266,25 +2355,23 @@ cost 𝒥 = (1/m) Σ ℒ<sup>(i)</sup>일 때 dW<sup>[2]</sup>, db<sup>[2]</sup>
 </div>
 <p>코드 다섯 줄 중 오늘 강의가 연 것은 <code>loss.backward()</code> 한 줄이지만, 그 한 줄이 나머지 모든 줄이 의미를 갖게 하는 계산이다.</p>
 
-<div class="formula-block" style="text-align: left;">
-model&nbsp;=&nbsp;MLP()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 1: initialize W, b<br>
-optimizer&nbsp;=&nbsp;torch.optim.SGD(model.parameters(),&nbsp;lr=α)<br>
-for&nbsp;epoch&nbsp;in&nbsp;range(E):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 2: repeat<br>
-&nbsp;&nbsp;for&nbsp;x,&nbsp;y&nbsp;in&nbsp;loader:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 3: minibatch, x.shape = (m, n) ← 행 배치<br>
-&nbsp;&nbsp;&nbsp;&nbsp;pred&nbsp;=&nbsp;model(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 4: forward (값 + cache)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;loss&nbsp;=&nbsp;loss_fn(pred,&nbsp;y)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 5: cost 𝒥 = (1/m) Σ ℒ<br>
-&nbsp;&nbsp;&nbsp;&nbsp;optimizer.zero_grad()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 이전 .grad 지우기<br>
-&nbsp;&nbsp;&nbsp;&nbsp;loss.backward()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 6: backward → 모든 param.grad<br>
-&nbsp;&nbsp;&nbsp;&nbsp;optimizer.step()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 7: W ← W − α dW<br>
-&nbsp;&nbsp;if&nbsp;validation_loss_converged():&nbsp;break&nbsp;&nbsp;&nbsp;# 8: until converged
-</div>
+<pre class="code-block">model = MLP()                             # 1: initialize W, b
+optimizer = torch.optim.SGD(model.parameters(), lr=α)
+for epoch in range(E):                    # 2: repeat
+  for x, y in loader:                     # 3: minibatch, x.shape = (m, n) ← 행 배치
+    pred = model(x)                       # 4: forward (값 + cache)
+    loss = loss_fn(pred, y)               # 5: cost 𝒥 = (1/m) Σ ℒ
+    optimizer.zero_grad()                 # 이전 .grad 지우기
+    loss.backward()                       # 6: backward → 모든 param.grad
+    optimizer.step()                      # 7: W ← W − α dW
+  if validation_loss_converged(): break   # 8: until converged</pre>
 
 <div class="key">
 오늘 강의 전체를 한 문장으로: <strong>forward로 값을 계산해 저장하고, loss에서 출발해 층마다 "받은 기울기 × 국소 미분"을 앞 층으로 넘기며 모든 dW · db를 한 번에 구한 뒤, 그것을 optimizer에 넘긴다.</strong> 수학은 연쇄 법칙과 행렬 미적분뿐이고("nothing new"), 효율은 국소 계산과 재사용에서 나오며, 행렬로 쓸 때의 모양은 convention(PyTorch = 행 배치 + RL)이 정한다.
 </div>
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 42:29</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 42:29</span> <span class="ppt-pg-h" title="Lecture 12 Backpropagation (1).pdf 1–28쪽 · 강의 전체">PPT p.1–28</span></h2>
 
 <p>42분 동안 음성 트랙(교수님의 말)과 시각 트랙(슬라이드 28장, 그리고 §4 – §5의 판서)이 함께 흘러갔다. 강의는 다섯 덩어리로 나뉜다 — <strong>왜 backprop인가</strong>(§1 – §3), <strong>판서로 본 연쇄 법칙</strong>(§4 – §5), <strong>표기와 손계산 두 예제</strong>(§6 – §11), <strong>PyTorch 속 구현</strong>(§12 – §13), <strong>행렬로 쓸 때의 convention과 시험</strong>(§14 – §19). 첫 그림은 두 트랙을 시간축에 겹친 것이고, 둘째 그림은 강의 전체를 한 장에 접은 것이다.</p>
 

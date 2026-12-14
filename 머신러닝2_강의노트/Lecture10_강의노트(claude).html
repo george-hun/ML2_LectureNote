@@ -57,6 +57,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
 .figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -80,6 +86,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
 .src-ppt { display: inline-block; font-size: 0.72em; font-weight: bold; color: #5b4b8a; background: #ece9f7; border: 1px solid #c9bce8; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; }
 .src-note { display: inline-block; font-size: 0.72em; font-weight: bold; color: #1e6b52; background: #e3f4ec; border: 1px solid #b5dfc9; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; font-style: normal; }
 .slide-tag { display: inline-block; font-size: 0.78em; font-weight: bold; color: #c5cae9; letter-spacing: 0.3px; margin-bottom: 4px; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -118,32 +158,32 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">Critical Point의 세 종류 — 극대 · 극소 · Saddle Point</a> (00:01)</li>
-    <li><a href="#sec2">2차 미분과 Hessian — 곡률이 알려 주는 것</a> (03:13)</li>
-    <li><a href="#sec3">딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가</a> (05:26)</li>
-    <li><a href="#sec4">지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD"</a> (10:32)</li>
-    <li><a href="#sec5">Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise</a> (15:06)</li>
-    <li><a href="#sec6">약점 ③ — Hessian의 Poor Conditioning과 Condition Number</a> (17:24)</li>
-    <li><a href="#sec7">협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning</a> (21:10)</li>
-    <li><a href="#sec8">Momentum의 아이디어 — 지수적으로 잊으며 누적하기</a> (25:36)</li>
-    <li><a href="#sec9">EWMA — 정의, Smoothing Factor γ, 그리고 "지수적 가중"</a> (30:21)</li>
-    <li><a href="#sec10">유효 관측 수 1/(1−γ) — 피자와 무한등비급수</a> (38:57)</li>
-    <li><a href="#sec11">γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값</a> (46:56)</li>
-    <li><a href="#sec12">SGD + Momentum — 세 가지 Form, 하나의 결론</a> (49:55)</li>
-    <li><a href="#sec13">Nesterov Momentum — 먼저 가 보고 기울기 재기</a> (51:21)</li>
-    <li><a href="#sec14">Per-Parameter Adaptive Learning Rate — AdaGrad와 AdaDelta</a> (55:39)</li>
-    <li><a href="#sec15">RMSprop과 Adam — EWMA 두 개의 조합</a> (01:04:13)</li>
-    <li><a href="#sec16">Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나</a> (01:09:42)</li>
-    <li><a href="#sec17">Learning Rate Scheduling · 초기 Learning Rate · Warm-up</a> (01:14:13)</li>
-    <li><a href="#sec18">2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리</a> (01:20:01)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 2쪽">p.2</span><a href="#sec1">Critical Point의 세 종류 — 극대 · 극소 · Saddle Point</a> (00:01)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 3쪽">p.3</span><a href="#sec2">2차 미분과 Hessian — 곡률이 알려 주는 것</a> (03:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 4쪽">p.4</span><a href="#sec3">딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가</a> (05:26)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 5–7쪽">p.5–7</span><a href="#sec4">지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD"</a> (10:32)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 8쪽">p.8</span><a href="#sec5">Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise</a> (15:06)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 9–10쪽">p.9–10</span><a href="#sec6">약점 ③ — Hessian의 Poor Conditioning과 Condition Number</a> (17:24)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 10쪽">p.10</span><a href="#sec7">협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning</a> (21:10)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 11쪽 · 같은 슬라이드가 p.18에 한 번 더 나온다">p.11</span><a href="#sec8">Momentum의 아이디어 — 지수적으로 잊으며 누적하기</a> (25:36)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 12–14쪽">p.12–14</span><a href="#sec9">EWMA — 정의, Smoothing Factor γ, 그리고 "지수적 가중"</a> (30:21)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 15쪽">p.15</span><a href="#sec10">유효 관측 수 1/(1−γ) — 피자와 무한등비급수</a> (38:57)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 16–17쪽">p.16–17</span><a href="#sec11">γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값</a> (46:56)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 18–20쪽">p.18–20</span><a href="#sec12">SGD + Momentum — 세 가지 Form, 하나의 결론</a> (49:55)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 21–22쪽">p.21–22</span><a href="#sec13">Nesterov Momentum — 먼저 가 보고 기울기 재기</a> (51:21)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 23–26쪽">p.23–26</span><a href="#sec14">Per-Parameter Adaptive Learning Rate — AdaGrad와 AdaDelta</a> (55:39)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 27–29쪽">p.27–29</span><a href="#sec15">RMSprop과 Adam — EWMA 두 개의 조합</a> (01:04:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 30–31쪽">p.30–31</span><a href="#sec16">Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나</a> (01:09:42)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 32–35쪽">p.32–35</span><a href="#sec17">Learning Rate Scheduling · 초기 Learning Rate · Warm-up</a> (01:14:13)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 36–41쪽 · p.36–39 2차 최적화는 건너뜀 — 기말 범위 아님">p.36–41</span><a href="#sec18">2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리</a> (01:20:01)</li>
+    <li><span class="ppt-pg" title="Lecture 10 - Optimization II.pdf 1–41쪽 · 강의 전체">p.1–41</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. Critical Point의 세 종류 — 극대 · 극소 · Saddle Point <span class="timestamp">00:01</span></h2>
+<h2 id="sec1">1. Critical Point의 세 종류 — 극대 · 극소 · Saddle Point <span class="timestamp">00:01</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 2쪽">PPT p.2</span></h2>
 
 <p>Lecture 9에서 교수님은 optimization을 "이번 주와 다음 주" 두 번에 걸쳐 다룬다고 예고했다. 오늘이 그 두 번째 시간이다. 지난 시간에 gradient descent · SGD · mini-batch까지 기본 도구를 갖췄다면, 오늘은 <strong>"그 기본형이 왜 부족한가, 그리고 어떻게 고치는가"</strong>를 다룬다. 출발점은 다시 1학년 미적분 — 기울기가 0인 점(critical point)이다. 지난 시간 §5에서 "미분 = 0인 점에는 극대·극소 말고 saddle point도 있다"고 짧게 짚었던 그 이야기가 오늘의 첫 주제가 된다.</p>
 
@@ -217,9 +257,10 @@ function closeToggle(btn) {
 </table>
 
 <div class="formula-block">
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span><br>
-  f(x₁, x₂) = x₁² − x₂² &nbsp;→&nbsp; ∇f = (2x₁, −2x₂) = (0, 0) at 원점<br><br>
-  H = [[∂²f/∂x₁², ∂²f/∂x₁∂x₂], [∂²f/∂x₂∂x₁, ∂²f/∂x₂²]] = [[2, 0], [0, −2]] &nbsp;→&nbsp; 고윳값 λ = +2 (x₁ 방향), −2 (x₂ 방향) &nbsp;→&nbsp; saddle point
+  <div class="fb-cap">안장점(Saddle point)과 Hessian 고윳값 예 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
+  <math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mspace width="1.4em"/><mo>⟹</mo><mspace width="1.4em"/><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mn>−2</mn><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>0</mn></mrow><mo>)</mo></mrow><mspace width="0.5em"/><mtext>(원점)</mtext></mrow></math>
+  <math display="block"><mrow><mi>𝑯</mi><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd displaystyle="true"><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>∂</mi><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac></mtd><mtd displaystyle="true"><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mn>1</mn></msub><mi>∂</mi><msub><mi>x</mi><mn>2</mn></msub></mrow></mfrac></mtd></mtr><mtr><mtd displaystyle="true"><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mn>2</mn></msub><mi>∂</mi><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mtd><mtd displaystyle="true"><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>∂</mi><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>−2</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>
+  <div class="fb-note">고윳값 λ = +2 (<math class="il"><msub><mi>x</mi><mn>1</mn></msub></math> 방향), −2 (<math class="il"><msub><mi>x</mi><mn>2</mn></msub></math> 방향) → 부호가 섞였으니 saddle point</div>
 </div>
 
 <div class="key">
@@ -227,7 +268,7 @@ critical point = 기울기가 0인 점 = gradient descent가 <strong>멈추는</
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. 2차 미분과 Hessian — 곡률이 알려 주는 것 <span class="timestamp">03:13</span></h2>
+<h2 id="sec2">2. 2차 미분과 Hessian — 곡률이 알려 주는 것 <span class="timestamp">03:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 3쪽">PPT p.3</span></h2>
 
 <p>"곡률로 판단한다"를 다차원에서 계산하는 도구가 <strong>Hessian 행렬</strong>이다. 교수님은 Hessian의 쓰임새 세 가지를 짚는데, 그중 세 번째 — <em>gradient descent의 한 걸음이 얼마나 정확할지 예측</em> — 가 오늘 강의의 핵심 문제(poor conditioning, §6–§7)로 곧장 이어진다.</p>
 
@@ -302,9 +343,9 @@ critical point = 기울기가 0인 점 = gradient descent가 <strong>멈추는</
 </table>
 
 <div class="formula-block">
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> 2차 Taylor 전개로 보면 (g = ∇f(x), 한 걸음 x → x − αg):<br><br>
-  f(x − αg) ≈ f(x) − α·gᵀg + ½·α²·gᵀHg<br><br>
-  <span style="font-size:0.88em;">− α·gᵀg = 기울기가 예측하는 감소 &nbsp;|&nbsp; ½α²·gᵀHg = 곡률이 만드는 오차 (gᵀHg &lt; 0이면 더 감소, &gt; 0이면 덜 감소 · α가 클수록 α²로 커짐)</span>
+  <div class="fb-cap">2차 Taylor 전개로 보면 (<math class="il"><mrow><mi>𝒈</mi><mo>=</mo><mi>∇</mi><mi>f</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow></math>, 한 걸음 <math class="il"><mrow><mi>𝒙</mi><mo>→</mo><mi>𝒙</mi><mo>−</mo><mi>α</mi><mi>𝒈</mi></mrow></math>) <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
+  <math display="block"><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>𝒙</mi><mo>−</mo><mi>α</mi><mi>𝒈</mi></mrow><mo>)</mo></mrow><mo>≈</mo><mi>f</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow><mo>−</mo><munder><munder><mrow><mrow><mi>α</mi><msup><mi>𝒈</mi><mi>⊤</mi></msup><mi>𝒈</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>기울기가 예측하는 감소</mtext></mrow></munder><mo>+</mo><munder><munder><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>α</mi><mn>2</mn></msup><msup><mi>𝒈</mi><mi>⊤</mi></msup><mi>𝑯</mi><mi>𝒈</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>곡률이 만드는 오차</mtext></mrow></munder></mrow></math>
+  <div class="fb-note"><math class="il"><mrow><msup><mi>𝒈</mi><mi>⊤</mi></msup><mi>𝑯</mi><mi>𝒈</mi><mo>&lt;</mo><mn>0</mn></mrow></math>이면 더 감소, <math class="il"><mrow><msup><mi>𝒈</mi><mi>⊤</mi></msup><mi>𝑯</mi><mi>𝒈</mi><mo>&gt;</mo><mn>0</mn></mrow></math>이면 덜 감소 · α가 클수록 <math class="il"><msup><mi>α</mi><mn>2</mn></msup></math>로 커짐</div>
 </div>
 
 <div class="key">
@@ -312,7 +353,7 @@ gradient descent는 <strong>1차(기울기) 정보만</strong> 쓰는 근시안�
 </div>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 <span class="timestamp">05:26</span></h2>
+<h2 id="sec3">3. 딥러닝의 Loss 지형 — 왜 고차원일수록 Saddle Point가 많은가 <span class="timestamp">05:26</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 4쪽">PPT p.4</span></h2>
 
 <p>교수님은 이제 "딥러닝에서는 saddle point가 특히 문제"라는 주장을 한다. 근거는 parameter 수다. 직관적인 설명이 인상적이다 — <strong>"극소가 되려면 모든 방향이 '여기는 바닥'이라고 동의해야 한다. 사람이 많을수록 만장일치는 어렵다."</strong> 교수님이 직접 학생들에게 "어느 쪽이 saddle point가 더 많겠냐"고 묻는 장면도 있다.</p>
 
@@ -417,7 +458,7 @@ gradient descent는 <strong>1차(기울기) 정보만</strong> 쓰는 근시안�
 </div>
 
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD" <span class="timestamp">10:32</span></h2>
+<h2 id="sec4">4. 지난 시간 복습과 SGD의 장점 — "이제부터 SGD = Mini-batch SGD" <span class="timestamp">10:32</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 5–7쪽">PPT p.5–7</span></h2>
 
 <p>saddle point라는 걱정거리를 꺼내 놓은 뒤, 교수님은 지난 시간(Lecture 9)의 gradient descent와 SGD를 빠르게 복습한다. 이 복습에는 <strong>앞으로의 용어 약속</strong>이 하나 들어 있다 — 이 수업에서 "SGD"는 예제 1개짜리가 아니라 <em>mini-batch SGD</em>를 뜻한다. 그리고 naive SGD가 실제로 왜 널리 쓰이는지(장점)를 짚은 다음, 오늘의 본론인 약점으로 넘어간다.</p>
 
@@ -430,9 +471,9 @@ gradient descent는 <strong>1차(기울기) 정보만</strong> 쓰는 근시안�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 5 — Method of Gradient Descent</span><br>
-  x ← x − α·∇ₓf(x) &nbsp;&nbsp;(new ← old − learning rate × gradient)<br><br>
-  <span style="font-size:0.88em;">For small α: f(x − α·sign[f′(x)]) &lt; f(x) &nbsp;|&nbsp; 예 f(x) = ½x², f′(x) = x: (a) x &lt; 0 → f′ &lt; 0 → 오른쪽으로 · (b) x = 0 → f′ = 0 → 멈춤(global min) · (c) x &gt; 0 → f′ &gt; 0 → 왼쪽으로</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>
+  <div class="fb-cap">🖥️ 슬라이드 5 — Method of Gradient Descent</div>
+  <math display="block"><mrow><munder><munder><mrow><mi>𝒙</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>new</mtext></mrow></munder><mo>←</mo><munder><munder><mrow><mi>𝒙</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>old</mtext></mrow></munder><mo>−</mo><munder><munder><mrow><mi>α</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>learning rate</mtext></mrow></munder><munder><munder><mrow><mrow><msub><mi>∇</mi><mi>𝒙</mi></msub><mi>f</mi><mrow><mo>(</mo><mi>𝒙</mi><mo>)</mo></mrow></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>gradient</mtext></mrow></munder></mrow></math>
+  <div class="fb-note">For small α: <math class="il"><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><mi>α</mi><mo>·</mo><mrow><mspace width="0.17em"/><mi>sign</mi></mrow><mrow><mo>[</mo><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>]</mo></mrow></mrow><mo>)</mo></mrow><mo>&lt;</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> &nbsp;|&nbsp; 예 <math class="il"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup></mrow></math>, <math class="il"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>: (a) x &lt; 0 → f′ &lt; 0 → 오른쪽으로 · (b) x = 0 → f′ = 0 → 멈춤(global min) · (c) x &gt; 0 → f′ &gt; 0 → 왼쪽으로 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
 </div>
 
 <div class="prof-quote">
@@ -452,10 +493,14 @@ gradient descent는 <strong>1차(기울기) 정보만</strong> 쓰는 근시안�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 6 — SGD and its variants (Algorithm 1: gradient descent)</span><br>
-  1: initialize θ &nbsp;·&nbsp; 2: while stopping criterion not met do &nbsp;·&nbsp; 3: sample m examples 𝕏ₘ = {(x⁽¹⁾, y⁽¹⁾), …, (x⁽ᵐ⁾, y⁽ᵐ⁾)}<br>
-  4: compute gradient estimate ĝ ← (1/m)·∇θ Σᵢ₌₁ᵐ ℒ(y⁽ⁱ⁾, ŷ⁽ⁱ⁾) &nbsp;·&nbsp; 5: apply update θ ← θ − α·ĝ &nbsp;·&nbsp; 6: end while<br><br>
-  <span style="font-size:0.88em;">m = 1: SGD &nbsp;|&nbsp; 1 &lt; m &lt; N: mini-batch SGD (as large as GPU memory allows but in power of 2 — typical m: 64, 128, 256, 512 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>) &nbsp;|&nbsp; m = N: batch gradient descent</span>
+  <div class="fb-cap">🖥️ 슬라이드 6 — SGD and its variants (Algorithm 1: gradient descent)</div>
+  <div class="fb-line">1: initialize <math class="il"><mi>𝜽</mi></math></div>
+  <div class="fb-line">2: <b>while</b> stopping criterion not met <b>do</b></div>
+  <div class="fb-line">3: &nbsp;&nbsp;&nbsp; sample <math class="il"><mi>m</mi></math> examples <math class="il"><mrow><msub><mi>𝕏</mi><mi>m</mi></msub><mo>=</mo><mo stretchy="false">{</mo><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo>,</mo><mo>…</mo><mo>,</mo><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>m</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>m</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo stretchy="false">}</mo></mrow></math></div>
+  <div class="fb-line">4: &nbsp;&nbsp;&nbsp; compute gradient estimate <math class="il"><mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>←</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mi>∇</mi><mi>𝜽</mi></msub><munderover><mo>∑</mo><mrow><mi>i</mi><mo lspace="0.08em" rspace="0.08em">=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi>ℒ</mi><mrow><mo>(</mo><mrow><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>,</mo><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>ˆ</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math></div>
+  <div class="fb-line">5: &nbsp;&nbsp;&nbsp; apply update <math class="il"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></math></div>
+  <div class="fb-line">6: <b>end while</b></div>
+  <div class="fb-note"><math class="il"><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow></math>: SGD &nbsp;|&nbsp; <math class="il"><mrow><mn>1</mn><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mi>N</mi></mrow></math>: mini-batch SGD (as large as GPU memory allows but in power of 2 — typical m: 64, 128, 256, 512 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>) &nbsp;|&nbsp; <math class="il"><mrow><mi>m</mi><mo>=</mo><mi>N</mi></mrow></math>: batch gradient descent</div>
 </div>
 
 <table>
@@ -493,7 +538,7 @@ gradient descent는 <strong>1차(기울기) 정보만</strong> 쓰는 근시안�
 </div>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise <span class="timestamp">15:06</span></h2>
+<h2 id="sec5">5. Naive SGD의 약점 ① ② — 나쁜 Local Minima · Saddle Point · Gradient Noise <span class="timestamp">15:06</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 8쪽">PPT p.8</span></h2>
 
 <p>교수님은 슬라이드 8의 세 그림을 차례로 짚으며 naive SGD의 약점을 나열한다. ① 기울기가 0인 곳(나쁜 local minimum, saddle point)에서 멈춘다. ② mini-batch마다 기울기가 들쭉날쭉하다. ③ Hessian이 "poorly conditioned"이면 지그재그로 느려진다. ③은 따로 두 절(§6–§7)을 들여 설명한다.</p>
 
@@ -566,7 +611,7 @@ naive SGD의 세 약점: <strong>기울기가 0이면 멈춘다</strong>(나쁜 
 </div>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. 약점 ③ — Hessian의 Poor Conditioning과 Condition Number <span class="timestamp">17:24</span></h2>
+<h2 id="sec6">6. 약점 ③ — Hessian의 Poor Conditioning과 Condition Number <span class="timestamp">17:24</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 9–10쪽">PPT p.9–10</span></h2>
 
 <p>세 번째 약점의 정체를 밝히려면 "condition number"라는 숫자가 필요하다. 교수님은 정의를 소개한 뒤 <strong>"사람들이 여기서 헷갈린다"</strong>며 오해 하나를 직접 짚는다. 이 절은 그 오해까지 포함해 정확히 정리해 두자.</p>
 
@@ -579,9 +624,10 @@ naive SGD의 세 약점: <strong>기울기가 0이면 멈춘다</strong>(나쁜 
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 9 — Poor conditioning of H</span><br>
-  condition number of a matrix with eigenvalues {λ}: &nbsp; κ = max<sub>i, j</sub> | λᵢ / λⱼ |<br><br>
-  <span style="font-size:0.88em;">When H has a large condition number ("poorly conditioned") → gradient descent performs poorly · ∵ in one direction, derivative increases rapidly; in another, it increases slowly · gradient descent is a greedy algorithm, unaware of this change in the derivative</span>
+  <div class="fb-cap">🖥️ 슬라이드 9 — Poor conditioning of <math class="il"><mi>𝑯</mi></math></div>
+  <div class="fb-line">condition number of a matrix with eigenvalues {λ}:</div>
+  <math display="block"><mrow><mi>κ</mi><mo>=</mo><munder><mrow><mrow><mi>max</mi></mrow></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mfrac><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>λ</mi><mi>j</mi></msub></mfrac><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow></mrow></math>
+  <div class="fb-note">When <math class="il"><mi>𝑯</mi></math> has a <span class="t-r">large condition number</span> ("poorly conditioned") → <span class="t-r">gradient descent performs poorly</span> · ∵ in one direction, derivative increases rapidly; in another, it increases slowly · gradient descent is a greedy algorithm, unaware of this change in the derivative</div>
 </div>
 
 <div class="prof-quote">
@@ -625,7 +671,7 @@ condition number κ = 가장 큰 곡률 / 가장 작은 곡률(절댓값). <stro
 </div>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning <span class="timestamp">21:10</span></h2>
+<h2 id="sec7">7. 협곡의 지그재그 — 등고선으로 읽는 Poor Conditioning <span class="timestamp">21:10</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 10쪽">PPT p.10</span></h2>
 
 <p>교수님은 슬라이드 10의 그림 한 장으로 poor conditioning을 눈에 보이게 만든다. 이 그림을 읽는 열쇠는 <strong>등고선 사이의 간격</strong>이다. 간격이 좁은 방향은 가파르고(곡률 큼), 넓은 방향은 완만하다(곡률 작음). 그리고 이 절 끝에서 오늘 강의의 두 갈래 해법이 예고된다.</p>
 
@@ -718,15 +764,15 @@ condition number κ = 가장 큰 곡률 / 가장 작은 곡률(절댓값). <stro
 </div>
 
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. Momentum의 아이디어 — 지수적으로 잊으며 누적하기 <span class="timestamp">25:36</span></h2>
+<h2 id="sec8">8. Momentum의 아이디어 — 지수적으로 잊으며 누적하기 <span class="timestamp">25:36</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 11쪽 · 같은 슬라이드가 p.18에 한 번 더 나온다">PPT p.11</span></h2>
 
 <p>첫 번째 해법은 <strong>momentum</strong>이다. 교수님은 "exponentially decaying moving average of past gradients"라는 긴 이름을 두 조각 — <em>지수적 감쇠</em>와 <em>이동 평균(누적)</em> — 으로 쪼개고, 각 조각이 왜 필요한지를 비유로 설명한다. 이 절의 두 비유(날씨 예보, 같은 방향은 더해지고 반대 방향은 상쇄된다)가 오늘 배울 optimizer 전체를 이해하는 열쇠다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 11 (= 18) — Method of Momentum</span><br>
-  SGD: very popular but sometimes slow &nbsp;→&nbsp; Method of Momentum (Polyak, 1964) <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span><br><br>
-  <span style="font-size:0.88em;">Designed to accelerate learning, especially in the face of: high curvature · small but consistent gradients · noisy gradients &nbsp;|&nbsp; Can be combined to existing SGD variants<br>
-  Common algorithm: accumulates <span style="color:#90caf9;">exponentially decaying</span> <span style="color:#ef9a9a;">moving average of past gradients</span>, then continues to move in their direction</span>
+  <div class="fb-cap">🖥️ 슬라이드 11 (= 18) — Method of Momentum</div>
+  <div class="fb-line">SGD: very popular but sometimes slow &nbsp;→&nbsp; Method of Momentum (Polyak, 1964) <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
+  <div class="fb-line">Designed to accelerate learning, especially in the face of: high curvature · small but consistent gradients · noisy gradients &nbsp;|&nbsp; Can be combined to existing SGD variants</div>
+  <div class="fb-line">Common algorithm: accumulates <span class="t-b">exponentially decaying</span> <span class="t-r">moving average of past gradients</span>, then continues to move in their direction</div>
 </div>
 
 <div class="prof-quote">
@@ -801,7 +847,7 @@ momentum = 과거 기울기의 <strong>지수가중 누적</strong>. 같은 쪽�
 </div>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. EWMA — 정의, Smoothing Factor γ, 그리고 "지수적 가중" <span class="timestamp">30:21</span></h2>
+<h2 id="sec9">9. EWMA — 정의, Smoothing Factor γ, 그리고 "지수적 가중" <span class="timestamp">30:21</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 12–14쪽">PPT p.12–14</span></h2>
 
 <p>momentum의 엔진은 <strong>EWMA(Exponentially Weighted Moving Average, 지수가중이동평균)</strong>다. 교수님은 기울기에서 잠시 떨어져 일반적인 시계열(gas price)로 EWMA를 설명한 뒤, 점화식을 직접 펼쳐 "지수적 가중"이라는 이름이 어디서 왔는지 보여 준다. 이 절과 다음 두 절(§10–§11)은 오늘 강의에서 수학이 가장 촘촘한 구간이다.</p>
 
@@ -814,10 +860,9 @@ momentum = 과거 기울기의 <strong>지수가중 누적</strong>. 같은 쪽�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 12 — EWMA is defined as</span><br>
-  vₜ = g₁ &nbsp;&nbsp;&nbsp;(t = 1)<br>
-  vₜ = γ·vₜ₋₁ + (1 − γ)·gₜ &nbsp;&nbsp;&nbsp;(t &gt; 1)<br><br>
-  <span style="font-size:0.88em;">vₜ: EWMA at time t &nbsp;|&nbsp; gₜ: observation at t &nbsp;|&nbsp; γ ∈ [0, 1]: degree of weighting decreases (constant <span style="color:#ef9a9a;">smoothing factor</span>)</span>
+  <div class="fb-cap">🖥️ 슬라이드 12 — EWMA is defined as</div>
+  <math display="block"><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd displaystyle="true"><msub><mi>g</mi><mn>1</mn></msub></mtd><mtd displaystyle="true"><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>γ</mi><msub><mi>v</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mi>t</mi></msub></mrow></mtd><mtd displaystyle="true"><mrow><mi>t</mi><mo>&gt;</mo><mn>1</mn></mrow></mtd></mtr></mtable></mrow></mrow></math>
+  <div class="fb-note"><math class="il"><msub><mi>v</mi><mi>t</mi></msub></math>: EWMA at time t &nbsp;|&nbsp; <math class="il"><msub><mi>g</mi><mi>t</mi></msub></math>: observation at t &nbsp;|&nbsp; <math class="il"><mrow><mi>γ</mi><mo>∈</mo><mrow><mo>[</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>]</mo></mrow></mrow></math>: degree of weighting decreases (constant <span class="t-r">smoothing factor</span>)</div>
 </div>
 
 <div class="prof-quote">
@@ -874,12 +919,14 @@ momentum = 과거 기울기의 <strong>지수가중 누적</strong>. 같은 쪽�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 14 — Effective weighting decreases exponentially over time</span><br>
-  vₜ = γ·vₜ₋₁ + (1 − γ)·gₜ<br>
-  &nbsp;&nbsp;&nbsp;= γ·[γ·vₜ₋₂ + (1 − γ)·gₜ₋₁] + (1 − γ)·gₜ<br>
-  &nbsp;&nbsp;&nbsp;⋮<br>
-  &nbsp;&nbsp;&nbsp;= γᵏ·vₜ₋ₖ + (1 − γ)·[ gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + ⋯ + γᵏ⁻¹·gₜ₋ₖ₊₁ ]<br><br>
-  <span style="font-size:0.88em;">대괄호 안: weight exponentially decreases toward the past &nbsp;⇒&nbsp; thus called "exponentially weighted"</span>
+  <div class="fb-cap">🖥️ 슬라이드 14 — Effective weighting decreases exponentially over time</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><msub><mi>v</mi><mi>t</mi></msub></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>γ</mi><msub><mi>v</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mi>t</mi></msub></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mi>γ</mi><mrow><mo>[</mo><mrow><mi>γ</mi><msub><mi>v</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>2</mn></mrow></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub></mrow><mo>]</mo></mrow><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mi>t</mi></msub></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mo>⋮</mo></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msup><mi>γ</mi><mi>k</mi></msup><msub><mi>v</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mi>k</mi></mrow></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><munder><munder><mrow><mrow><mo>[</mo><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>γ</mi><mrow><mi>k</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msup><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mi>k</mi><mo lspace="0.08em" rspace="0.08em">+</mo><mn>1</mn></mrow></msub></mrow><mo>]</mo></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>weight exponentially decreases toward the past</mtext></mrow></munder></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">⇒ thus called "exponentially weighted"</div>
 </div>
 
 <div class="prof-quote">
@@ -930,7 +977,7 @@ EWMA를 펼치면 vₜ = (1−γ)·[gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + �
 </div>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 유효 관측 수 1/(1−γ) — 피자와 무한등비급수 <span class="timestamp">38:57</span></h2>
+<h2 id="sec10">10. 유효 관측 수 1/(1−γ) — 피자와 무한등비급수 <span class="timestamp">38:57</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 15쪽">PPT p.15</span></h2>
 
 <p>"γ = 0.9면 과거를 <em>얼마나</em> 기억하는가?"에 숫자로 답하는 절이다. 교수님은 EWMA를 가중평균 꼴로 바꿔 쓰고, 분모가 "유효 관측 수"라는 것을 피자 비유로 설명한 뒤, 무한등비급수로 그 값을 계산한다. 결론은 한 줄 — <strong>vₜ ≈ 최근 1/(1−γ)개의 평균</strong>. 시험에 그대로 나올 만한 숫자(0.9 → 10, 0.98 → 50, 0.5 → 2)가 이 절에 있다.</p>
 
@@ -943,11 +990,15 @@ EWMA를 펼치면 vₜ = (1−γ)·[gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + �
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 15 — Approximation</span><br>
-  vₜ = (1 − γ)·gₜ + γ·vₜ₋₁<br>
-  &nbsp;&nbsp;&nbsp;= (1 − γ)·[ gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + γ³·gₜ₋₃ + ⋯ ]<br>
-  &nbsp;&nbsp;&nbsp;= ( gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + ⋯ ) / ( 1 + γ + γ² + ⋯ ) &nbsp;&nbsp;⇒&nbsp; weighted average formula<br><br>
-  <span style="font-size:0.88em;">denominator = effective number of observations: 1 + γ + γ² + ⋯ = 1/(1 − γ) &nbsp;|&nbsp; <span style="color:#ffd54f;">Bottom line: vₜ ≈ average over 1/(1 − γ) last time points</span> &nbsp;|&nbsp; e.g. γ = 0.9 ⇒ 10 points · γ = 0.98, 0.5 ⇒ 50, 2 points</span>
+  <div class="fb-cap">🖥️ 슬라이드 15 — Approximation</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><msub><mi>v</mi><mi>t</mi></msub></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>v</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><mrow><mo>[</mo><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>2</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mn>3</mn></msup><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>3</mn></mrow></msub><mo>+</mo><mo>⋯</mo></mrow><mo>]</mo></mrow></mrow></mrow></math></span>
+    <span class="l"></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><msub><mi>g</mi><mrow><mi>t</mi><mo lspace="0.08em" rspace="0.08em">−</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>⋯</mo></mrow><mrow class="c-b"><mrow><mn>1</mn><mo>+</mo><mi>γ</mi><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo></mrow></mrow></mfrac><mspace width="1.4em"/><mo>⇒</mo><mspace width="0.5em"/><mtext>weighted average formula</mtext></mrow></mrow></math></span>
+  </div>
+  <div class="fb-line"><span class="t-b">denominator</span> = effective number of observations: &nbsp; <math class="il"><mrow class="c-b"><mrow><mn>1</mn><mo>+</mo><mi>γ</mi><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac></mrow></mrow></math></div>
+  <div class="fb-line">Bottom line: &nbsp; <span class="hl-t"><math class="il"><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>≈</mo></mrow></math> average over <math class="il"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac></math> last time points</span></div>
+  <div class="fb-note">e.g. γ = 0.9 ⇒ 10 points · γ = 0.98, 0.5 ⇒ 50, 2 points</div>
 </div>
 
 <div class="prof-quote">
@@ -959,8 +1010,9 @@ EWMA를 펼치면 vₜ = (1−γ)·[gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + �
 </div>
 
 <div class="formula-block">
-  <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> 보통 평균 = (x₁ + x₂ + ⋯ + x_N) / N &nbsp;&nbsp;|&nbsp;&nbsp; 가중평균 = (w₁x₁ + w₂x₂ + ⋯) / (w₁ + w₂ + ⋯)<br><br>
-  <span style="font-size:0.88em;">EWMA에서는 wₖ = γᵏ (k걸음 전), 분모 Σwₖ = 1 + γ + γ² + ⋯ = "유효 관측 수"</span>
+  <div class="fb-cap">보통 평균과 가중평균 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span></div>
+  <math display="block"><mrow><mtext>보통 평균</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mi>N</mi></msub></mrow><mi>N</mi></mfrac><mspace width="1.4em"/><mtext>가중평균</mtext><mo>=</mo><mfrac><mrow><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo></mrow><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo></mrow></mfrac></mrow></math>
+  <div class="fb-note">EWMA에서는 <math class="il"><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msup><mi>γ</mi><mi>k</mi></msup></mrow></math> (k걸음 전), 분모 <math class="il"><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>γ</mi><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo></mrow></math> = "유효 관측 수"</div>
 </div>
 
 <div class="prof-quote">
@@ -1011,7 +1063,7 @@ EWMA를 펼치면 vₜ = (1−γ)·[gₜ + γ·gₜ₋₁ + γ²·gₜ₋₂ + �
 </div>
 
 <div class="formula-block">
-  1 + γ + γ² + γ³ + ⋯ = a / (1 − r) = <span style="color:#ffd54f;">1 / (1 − γ)</span> &nbsp;&nbsp;(a = 1, r = γ, |γ| &lt; 1일 때만 수렴)
+  <math display="block"><mrow><mn>1</mn><mo>+</mo><mi>γ</mi><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>γ</mi><mn>3</mn></msup><mo>+</mo><mo>⋯</mo><mo>=</mo><mfrac><mi>a</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow></mfrac><mo>=</mo><mrow class="hl"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac></mrow><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.5em"/><mi>r</mi><mo>=</mo><mi>γ</mi><mo>,</mo><mspace width="0.5em"/><mrow><mo form="prefix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo><mi>γ</mi><mo form="postfix" fence="true" lspace="0" rspace="0" stretchy="true">|</mo></mrow><mo>&lt;</mo><mn>1</mn><mspace width="0.25em"/><mtext>일 때만 수렴</mtext></mrow><mo>)</mo></mrow></mrow></math>
 </div>
 
 <div class="prof-quote">
@@ -1045,7 +1097,7 @@ EWMA의 분모 1 + γ + γ² + ⋯ = <strong>1/(1−γ)</strong> = 유효 관측
 </div>
 
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값 <span class="timestamp">46:56</span></h2>
+<h2 id="sec11">11. γ의 효과와 Bias Correction — 매끄러움 vs 지연, 초반의 작은 값 <span class="timestamp">46:56</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 16–17쪽">PPT p.16–17</span></h2>
 
 <p>γ를 크게 하면 매끄러워지지만 공짜가 아니다 — 추세를 <strong>늦게</strong> 따라간다. 교수님은 같은 gas price 데이터에 γ 세 개를 겹쳐 그린 슬라이드로 이 trade-off를 보여 준 뒤, EWMA를 실제로 쓸 때의 실전 보정 하나(bias correction)를 소개한다. bias correction은 §15의 Adam에서 다시 등장한다.</p>
 
@@ -1095,8 +1147,9 @@ EWMA의 분모 1 + γ + γ² + ⋯ = <strong>1/(1−γ)</strong> = 유효 관측
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 17 — EWMA: Bias correction</span><br>
-  The initial values of vₜ are small (close to 0) &nbsp;→&nbsp; Instead of vₜ, we use: &nbsp; <span style="color:#ffd54f;">v̂ₜ = vₜ / (1 − γᵗ)</span>
+  <div class="fb-cap">🖥️ 슬라이드 17 — EWMA: Bias correction</div>
+  <div class="fb-line">The initial values of <math class="il"><msub><mi>v</mi><mi>t</mi></msub></math> are small (close to 0) &nbsp;→&nbsp; Instead of <math class="il"><msub><mi>v</mi><mi>t</mi></msub></math>, we use:</div>
+  <math display="block"><mrow class="hl"><mrow><msub><mover accent="true"><mrow><mi>v</mi></mrow><mo>ˆ</mo></mover><mi>t</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>t</mi></msub><mrow><mn>1</mn><mo>−</mo><msup><mi>γ</mi><mi>t</mi></msup></mrow></mfrac></mrow></mrow></math>
 </div>
 
 <div class="prof-quote">
@@ -1161,14 +1214,14 @@ EWMA의 분모 1 + γ + γ² + ⋯ = <strong>1/(1−γ)</strong> = 유효 관측
 </div>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. SGD + Momentum — 세 가지 Form, 하나의 결론 <span class="timestamp">49:55</span></h2>
+<h2 id="sec12">12. SGD + Momentum — 세 가지 Form, 하나의 결론 <span class="timestamp">49:55</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 18–20쪽">PPT p.18–20</span></h2>
 
 <p>EWMA를 기울기에 적용하면 드디어 <strong>SGD + momentum</strong>이 된다. 슬라이드 20에는 구현 방식이 다른 세 가지 form이 나오는데, 교수님은 시작하자마자 <strong>"세 가지를 다 외우라고 하지 않겠다, 중요한 건 이것"</strong>이라고 선을 긋는다 — 시험에서 무엇을 기억해야 하는지 직접 알려 준 대목이다.</p>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 19 — Gradient Descent with Momentum</span><br>
-  Idea: Compute EWMA of gradients and use it to update weights (works almost always faster than standard gradient descent)<br><br>
-  <span style="font-size:0.88em;">In physics: Momentum = mass · velocity &nbsp;|&nbsp; For unit mass: momentum = velocity &nbsp;|&nbsp; Smoothing factor γ: friction <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></span>
+  <div class="fb-cap">🖥️ 슬라이드 19 — Gradient Descent with Momentum</div>
+  <div class="fb-line"><b>Idea:</b> Compute EWMA of gradients and use it to update weights (works almost always faster than standard gradient descent)</div>
+  <div class="fb-note">In physics: Momentum = mass · velocity &nbsp;|&nbsp; For unit mass: momentum = velocity &nbsp;|&nbsp; Smoothing factor <math class="il"><mi>γ</mi></math>: friction <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
 </div>
 
 <div class="prof-quote">
@@ -1180,12 +1233,11 @@ EWMA의 분모 1 + γ + γ² + ⋯ = <strong>1/(1−γ)</strong> = 유효 관측
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 20 — Three (Equivalent) Forms of SGD + Momentum</span><br>
-  let g ≜ ∇θ𝒥(θ) &nbsp;&nbsp;(θ represents W and b altogether)<br><br>
-  form 1: &nbsp; v ← γv − αg, &nbsp; θ ← θ + v &nbsp;&nbsp;⟹&nbsp;&nbsp; θ ← θ − α( g + (γ / −α)·v )<br>
-  form 2: &nbsp; v ← γv + (1 − γ)g, &nbsp; θ ← θ − αv &nbsp;&nbsp;⟹&nbsp;&nbsp; θ ← θ − α̃( g + (γ / (1 − γ))·v ), &nbsp; α̃ ≜ α(1 − γ)<br>
-  form 3: &nbsp; v ← γv + g, &nbsp; θ ← θ − αv &nbsp;&nbsp;⟹&nbsp;&nbsp; θ ← θ − α( g + γv )<br><br>
-  <span style="color:#ffd54f;">Bottom line: θ is updated by linear combination of gradient and velocity — &nbsp; θ ← θ − α( g + constant · v )</span>
+  <div class="fb-cap">🖥️ 슬라이드 20 — Three (Equivalent) Forms of SGD + Momentum</div>
+  <math display="block"><mrow><mtext>let</mtext><mspace width="0.5em"/><mi>𝒈</mi><mo>≜</mo><msub><mi>∇</mi><mi>𝜽</mi></msub><mi>𝒥</mi><mrow><mo>(</mo><mi>𝜽</mi><mo>)</mo></mrow><mspace width="1.4em"/><mrow><mo>(</mo><mrow><mi>𝜽</mi><mspace width="0.25em"/><mtext>represents</mtext><mspace width="0.25em"/><mi>𝑾</mi><mspace width="0.25em"/><mtext>and</mtext><mspace width="0.25em"/><mi>𝒃</mi><mspace width="0.25em"/><mtext>altogether</mtext></mrow><mo>)</mo></mrow></mrow></math>
+  <math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mtext>form 1</mtext></mtd><mtd displaystyle="true"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><mi>𝒈</mi></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mtd></mtr></mtable></mtd><mtd displaystyle="true"><mo>⟹</mo></mtd><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mrow><mo>(</mo><mrow><mi>𝒈</mi><mo>+</mo><mfrac><mi>γ</mi><mrow><mo>−</mo><mi>α</mi></mrow></mfrac><mi>𝒗</mi></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>form 2</mtext></mtd><mtd displaystyle="true"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow><mo>)</mo></mrow><mi>𝒈</mi></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mi>𝒗</mi></mrow></mtd></mtr></mtable></mtd><mtd displaystyle="true"><munder><mrow><mo>⟹</mo></mrow><mrow><mover accent="true"><mrow><mi>α</mi></mrow><mo>˜</mo></mover><mo>≜</mo><mi>α</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo lspace="0.08em" rspace="0.08em">−</mo><mi>γ</mi></mrow><mo>)</mo></mrow></mrow></munder></mtd><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mover accent="true"><mrow><mi>α</mi></mrow><mo>˜</mo></mover><mrow><mo>(</mo><mrow><mi>𝒈</mi><mo>+</mo><mfrac><mi>γ</mi><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mi>𝒗</mi></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mtext>form 3</mtext></mtd><mtd displaystyle="true"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>+</mo><mi>𝒈</mi></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mi>𝒗</mi></mrow></mtd></mtr></mtable></mtd><mtd displaystyle="true"><mo>⟹</mo></mtd><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mrow><mo>(</mo><mrow><mi>𝒈</mi><mo>+</mo><mi>γ</mi><mi>𝒗</mi></mrow><mo>)</mo></mrow></mrow></mtd></mtr></mtable></math>
+  <div class="fb-line">Bottom line: <math class="il"><mi>𝜽</mi></math> is updated by linear combination of <span class="t-r">gradient</span> and <span class="t-g">velocity</span></div>
+  <math display="block"><mrow class="hl"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mrow><mo>(</mo><mrow><munder><munder><mrow><mrow class="c-r"><mi>𝒈</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>gradient</mtext></mrow></munder><mo>+</mo><mtext>constant</mtext><mo>·</mo><munder><munder><mrow><mrow class="c-gn"><mi>𝒗</mi></mrow></mrow><mo stretchy="true">⏟</mo></munder><mrow class="dm"><mtext>velocity</mtext></mrow></munder></mrow><mo>)</mo></mrow></mrow></mrow></math>
 </div>
 
 <div class="prof-quote">
@@ -1213,7 +1265,7 @@ SGD + momentum의 세 form은 외우지 않아도 된다(교수님 명시). 기�
 </div>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Nesterov Momentum — 먼저 가 보고 기울기 재기 <span class="timestamp">51:21</span></h2>
+<h2 id="sec13">13. Nesterov Momentum — 먼저 가 보고 기울기 재기 <span class="timestamp">51:21</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 21–22쪽">PPT p.21–22</span></h2>
 
 <p>§12의 결론 "기울기 + velocity"를 보던 교수님이 한 가지를 관찰한다 — <strong>velocity는 기울기를 계산하기 전에 이미 알고 있다</strong>. 그렇다면 velocity만큼 먼저 가 본 다음, 그 자리에서 기울기를 재면 더 정확하지 않을까? 이것이 Nesterov momentum이고, 교수님이 "이것만은 기억하라"고 짚은 한 줄이 있다.</p>
 
@@ -1278,10 +1330,13 @@ SGD + momentum의 세 form은 외우지 않아도 된다(교수님 명시). 기�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 22 — Nesterov momentum update rule</span><br>
-  v ← γv − α·∇θ𝒥( <span style="color:#ef9a9a;">θ + γv</span> ) &nbsp;&nbsp;&nbsp; θ ← θ + v<br><br>
-  <span style="font-size:0.88em;">비교 — 표준 momentum (form 1): v ← γv − α·∇θ𝒥(<span style="color:#ef9a9a;">θ</span>), θ ← θ + v &nbsp;|&nbsp; 다른 곳은 기울기를 재는 위치 하나뿐<br>
-  Gradient is evaluated after the current velocity is applied ⇒ interpreted as adding a correction factor to standard momentum · Advantages: stronger theoretical convergence guarantees for convex functions, consistently works slightly better than standard momentum</span>
+  <div class="fb-cap">🖥️ 슬라이드 22 — Nesterov momentum update rule</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mi>𝒗</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">←</mo><mrow><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><msub><mi>∇</mi><mi>𝜽</mi></msub><mi>𝒥</mi><mrow><mo>(</mo><mrow class="c-r"><mrow><mi>𝜽</mi><mo>+</mo><mi>γ</mi><mi>𝒗</mi></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mi>𝜽</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">←</mo><mrow><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mrow></math></span>
+  </div>
+  <div class="fb-line">비교 — 표준 momentum (form 1): &nbsp; <math class="il"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><msub><mi>∇</mi><mi>𝜽</mi></msub><mi>𝒥</mi><mrow><mo>(</mo><mrow class="c-r"><mi>𝜽</mi></mrow><mo>)</mo></mrow></mrow></math>, &nbsp; <math class="il"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></math> &nbsp;|&nbsp; 다른 곳은 기울기를 재는 위치 하나뿐</div>
+  <div class="fb-note">Gradient is evaluated after the current velocity is applied ⇒ interpreted as adding a <span class="t-g">correction factor</span> to standard momentum · Advantages: stronger theoretical convergence guarantees for convex functions, consistently works slightly better than standard momentum</div>
 </div>
 
 <div class="prof-quote">
@@ -1329,7 +1384,7 @@ Nesterov momentum = <strong>"velocity만큼 먼저 가 보고(look-ahead), 그 �
 </div>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Per-Parameter Adaptive Learning Rate — AdaGrad와 AdaDelta <span class="timestamp">55:39</span></h2>
+<h2 id="sec14">14. Per-Parameter Adaptive Learning Rate — AdaGrad와 AdaDelta <span class="timestamp">55:39</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 23–26쪽">PPT p.23–26</span></h2>
 
 <p>두 번째 갈래는 발상이 다르다. momentum이 "방향"을 다듬는다면, 이번에는 <strong>방향마다 보폭(learning rate)을 따로</strong> 준다. 슬라이드 22 끝의 질문 "축마다 곡률이 다른데, Hessian 없이 어떻게 해결하지?"에 대한 교수님의 답이 핵심이다 — <em>곡률을 직접 재는 대신, 기울기의 크기로 대신한다.</em></p>
 
@@ -1395,9 +1450,9 @@ Nesterov momentum = <strong>"velocity만큼 먼저 가 보고(look-ahead), 그 �
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 24 — Per-Parameter Adaptive Learning Rates</span><br>
-  Optimization methods explained so far: set learning rate globally and equally for all parameters<br>
-  New methods: AdaGrad, RMSProp, Adam — adaptively tune learning rate <span style="color:#ef9a9a;">for each parameter</span>
+  <div class="fb-cap">🖥️ 슬라이드 24 — Per-Parameter Adaptive Learning Rates</div>
+  <div class="fb-line">Optimization methods explained so far: set learning rate globally and equally for all parameters</div>
+  <div class="fb-line">New methods: AdaGrad, RMSProp, Adam — adaptively tune learning rate <span class="t-r">for each parameter</span></div>
 </div>
 
 <div class="prof-quote">
@@ -1409,10 +1464,10 @@ Nesterov momentum = <strong>"velocity만큼 먼저 가 보고(look-ahead), 그 �
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 25 — AdaGrad</span><br>
-  αⱼ = α / √( Σ<sub>all previous iterations</sub> gⱼ · gⱼ )<br><br>
-  <span style="font-size:0.88em;">α: the global learning rate &nbsp;|&nbsp; αⱼ: the learning rate of dimension j (parameter θⱼ) &nbsp;|&nbsp; gⱼ = ∂𝒥/∂θⱼ: the gradient w.r.t. dimension j<br>
-  Steep direction (large ∂𝒥/∂θⱼ): <span style="color:#ef9a9a;">slow down</span> the learning &nbsp;|&nbsp; Gently sloped direction (small ∂𝒥/∂θⱼ): <span style="color:#90caf9;">speed up</span> the learning</span>
+  <div class="fb-cap">🖥️ 슬라이드 25 — AdaGrad</div>
+  <math display="block"><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>=</mo><mfrac><mi>α</mi><msqrt><mrow><munder><mo movablelimits="false">∑</mo><mtext>all previous iterations</mtext></munder><msub><mi>g</mi><mi>j</mi></msub><mo>·</mo><msub><mi>g</mi><mi>j</mi></msub></mrow></msqrt></mfrac></mrow></math>
+  <div class="fb-note"><math class="il"><mi>α</mi></math>: the global learning rate &nbsp;|&nbsp; <math class="il"><msub><mi>α</mi><mi>j</mi></msub></math>: the learning rate of dimension <math class="il"><mi>j</mi></math> (parameter <math class="il"><msub><mi>θ</mi><mi>j</mi></msub></math>) &nbsp;|&nbsp; <math class="il"><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>θ</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>: the gradient w.r.t. dimension <math class="il"><mi>j</mi></math></div>
+  <div class="fb-line"><span class="t-r">Steep</span> direction (large <math class="il"><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>θ</mi><mi>j</mi></msub></mrow></mfrac></math>): <span class="t-r">slow down</span> the learning &nbsp;|&nbsp; <span class="t-b">Gently sloped</span> direction (small <math class="il"><mfrac><mrow><mi>∂</mi><mi>𝒥</mi></mrow><mrow><mi>∂</mi><msub><mi>θ</mi><mi>j</mi></msub></mrow></mfrac></math>): <span class="t-b">speed up</span> the learning</div>
 </div>
 
 <div class="prof-quote">
@@ -1440,10 +1495,10 @@ Nesterov momentum = <strong>"velocity만큼 먼저 가 보고(look-ahead), 그 �
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 26 — AdaGrad: net effect · downside · Adadelta</span><br>
-  Net effect: greater progress in more gently sloped directions<br>
-  Downside (esp. in deep learning): monotonically decreasing αⱼ — too aggressive ⇒ stops the learning too early<br>
-  Adadelta: restricts the window of accumulated past gradients to some fixed size ⇒ reduces the degree of decrease in the learning rate
+  <div class="fb-cap">🖥️ 슬라이드 26 — AdaGrad: net effect · downside · Adadelta</div>
+  <div class="fb-line">Net effect: greater progress in more gently sloped directions</div>
+  <div class="fb-line">Downside (esp. in deep learning): monotonically decreasing <math class="il"><msub><mi>α</mi><mi>j</mi></msub></math> — too aggressive ⇒ stops the learning too early</div>
+  <div class="fb-line">Adadelta: restricts the window of accumulated past gradients to some fixed size ⇒ reduces the degree of decrease in the learning rate</div>
 </div>
 
 <div class="figure">
@@ -1480,7 +1535,7 @@ per-parameter adaptive LR = <strong>기울기 크기를 곡률의 대용품으�
 </div>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. RMSprop과 Adam — EWMA 두 개의 조합 <span class="timestamp">01:04:13</span></h2>
+<h2 id="sec15">15. RMSprop과 Adam — EWMA 두 개의 조합 <span class="timestamp">01:04:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 27–29쪽">PPT p.27–29</span></h2>
 
 <p>여기서 오늘 강의의 두 갈래가 합쳐진다. AdaGrad의 "전부 누적"을 §9의 EWMA로 바꾸면 <strong>RMSprop</strong>, RMSprop에 §12의 momentum과 §11의 bias correction을 더하면 <strong>Adam</strong>이다. 교수님의 한 문장이 이 절의 요약이다 — <em>"AdaGrad와 EWMA를 이해했으면 RMSprop을 이해한 것이고, RMSprop과 momentum을 이해했으면 Adam을 이미 이해한 것이다."</em></p>
 
@@ -1493,11 +1548,10 @@ per-parameter adaptive LR = <strong>기울기 크기를 곡률의 대용품으�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 27 — RMSprop (Root-Mean-Square prop): Comparison</span><br>
-  AdaGrad: &nbsp; r ← r + g⊙g, &nbsp; Δθ ← −α/√(δ + r) ⊙ g, &nbsp; θ ← θ + Δθ<br>
-  RMSprop: &nbsp; r ← ρr + (1 − ρ)·g⊙g, &nbsp; Δθ ← −α/√(δ + r) ⊙ g, &nbsp; θ ← θ + Δθ<br><br>
-  <span style="font-size:0.88em;">r: accumulation variable &nbsp;|&nbsp; ρ: decay rate, hyperparameter (typically 0.9, 0.99, 0.999) &nbsp;|&nbsp; δ: small number for numerical stability<br>
-  Modifies AdaGrad to perform better in non-convex setting · use of exponentially decaying average allows RMSprop to discard history from extreme past ⇒ converge rapidly after finding a convex bowl</span> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>
+  <div class="fb-cap">🖥️ 슬라이드 27 — RMSprop (Root-Mean-Square prop): Comparison</div>
+  <math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mtext>AdaGrad</mtext></mtd><mtd displaystyle="true"><mtext>RMSprop</mtext></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mi>𝒓</mi><mo>+</mo><mi>𝒈</mi><mo>⊙</mo><mi>𝒈</mi></mrow></mtd><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mrow class="hl"><mrow><mi>ρ</mi><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mo>)</mo></mrow><mi>𝒈</mi><mo>⊙</mo><mi>𝒈</mi></mrow></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><msqrt><mrow><mi>δ</mi><mo>+</mo><mi>𝒓</mi></mrow></msqrt></mfrac></mrow><mo>⊙</mo><mi>𝒈</mi></mrow></mtd><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><msqrt><mrow><mi>δ</mi><mo>+</mo><mi>𝒓</mi></mrow></msqrt></mfrac></mrow><mo>⊙</mo><mi>𝒈</mi></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd></mtr></mtable></math>
+  <div class="fb-note"><math class="il"><mi>𝒓</mi></math>: accumulation variable &nbsp;|&nbsp; <math class="il"><mi>ρ</mi></math>: decay rate, hyperparameter (typically 0.9, 0.99, 0.999) &nbsp;|&nbsp; <math class="il"><mi>δ</mi></math>: small number for numerical stability</div>
+  <div class="fb-note">Modifies AdaGrad to perform better in non-convex setting · use of exponentially decaying average allows RMSprop to discard history from extreme past ⇒ converge rapidly after finding a convex bowl <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
 </div>
 
 <div class="prof-quote">
@@ -1525,12 +1579,14 @@ per-parameter adaptive LR = <strong>기울기 크기를 곡률의 대용품으�
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 28 — Adam (Adaptive Moment Estimation): RMSprop + momentum, with bias correction</span><br>
-  For each iteration: &nbsp; 1. compute gradient g<br>
-  2. update the first moment: &nbsp; s ← ρ₁s + (1 − ρ₁)·g &nbsp;&nbsp;← "momentum"<br>
-  3. update the second moment: &nbsp; r ← ρ₂r + (1 − ρ₂)·g⊙g &nbsp;&nbsp;← "RMSprop"<br>
-  4. bias correction: &nbsp; ŝ ← s / (1 − ρ₁ᵗ), &nbsp; r̂ ← r / (1 − ρ₂ᵗ)<br>
-  5. update parameter: &nbsp; <span style="color:#ffd54f;">θ ← θ − α · ŝ / (√r̂ + δ)</span>
+  <div class="fb-cap">🖥️ 슬라이드 28 — Adam (Adaptive Moment Estimation): RMSprop + momentum, with bias correction</div>
+  <div class="fb-line">For each iteration: &nbsp; 1. Compute gradient <math class="il"><mi>𝒈</mi></math></div>
+  <div class="fb-line">2. Update the first moment: &nbsp; <math class="il"><mrow><mi>𝒔</mi><mo>←</mo><msub><mi>ρ</mi><mn>1</mn></msub><mi>𝒔</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mi>𝒈</mi></mrow></math> &nbsp;&nbsp; ← <span class="t-g">"momentum"</span></div>
+  <div class="fb-line">3. Update the second moment: &nbsp; <math class="il"><mrow><mi>𝒓</mi><mo>←</mo><msub><mi>ρ</mi><mn>2</mn></msub><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mi>𝒈</mi><mo>⊙</mo><mi>𝒈</mi></mrow></math> &nbsp;&nbsp; ← <span class="t-r">"RMSprop"</span></div>
+  <div class="fb-line">4. Bias correction:</div>
+  <math display="block"><mrow><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><mo>←</mo><mfrac><mi>𝒔</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>1</mn><mi>t</mi></msubsup></mrow></mfrac><mspace width="1.4em"/><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover><mo>←</mo><mfrac><mi>𝒓</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>2</mn><mi>t</mi></msubsup></mrow></mfrac></mrow></math>
+  <div class="fb-line">5. Update parameter:</div>
+  <math display="block"><mrow class="hl"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mfrac><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><mrow><msqrt><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover></msqrt><mo>+</mo><mi>δ</mi></mrow></mfrac></mrow></mrow></math>
 </div>
 
 <div class="prof-quote">
@@ -1619,7 +1675,7 @@ per-parameter adaptive LR = <strong>기울기 크기를 곡률의 대용품으�
 </div>
 
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나 <span class="timestamp">01:09:42</span></h2>
+<h2 id="sec16">16. Optimizer 비교 애니메이션 — 협곡과 Saddle Point에서 누가 빠져나오나 <span class="timestamp">01:09:42</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 30–31쪽">PPT p.30–31</span></h2>
 
 <p>교수님은 정지 그림 대신 <strong>애니메이션 두 개</strong>를 틀어 놓고 optimizer들의 성격을 비교한다(슬라이드 30–31의 원본). 첫 번째는 평범한 협곡에서의 수렴 경쟁, 두 번째는 오늘 강의 첫머리에 던진 걱정 — <em>saddle point에서 멈추지 않는가?</em> — 에 대한 답이다. 애니메이션은 노트에 옮길 수 없으므로, 같은 성격의 장난감 문제를 Python으로 돌려 두 장의 그림으로 다시 만들었다.</p>
 
@@ -1730,7 +1786,7 @@ saddle point 탈출: momentum은 탈출 방향의 아주 작은 기울기를 <st
 </div>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Learning Rate Scheduling · 초기 Learning Rate · Warm-up <span class="timestamp">01:14:13</span></h2>
+<h2 id="sec17">17. Learning Rate Scheduling · 초기 Learning Rate · Warm-up <span class="timestamp">01:14:13</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 32–35쪽">PPT p.32–35</span></h2>
 
 <p>지금까지는 optimizer가 learning rate를 parameter마다 조절하는 이야기였다. 마지막 실전 주제는 <strong>global learning rate α 자체를 시간에 따라 바꾸는 것</strong>이다 — 언제 줄일지(scheduling, decay), 처음 값을 어떻게 고를지(초기 LR 탐색, linear scaling rule), 처음에 어떻게 올릴지(warm-up). 교수님이 "내 개인적인 생각"이라며 decay가 왜 통하는지에 대한 가설도 들려준다.</p>
 
@@ -1848,10 +1904,10 @@ saddle point 탈출: momentum은 탈출 방향의 아주 작은 기울기를 <st
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 34 — How to Set the Initial Learning Rate</span><br>
-  α₀ if too large: violently oscillating learning curve · cost function often increases significantly &nbsp;|&nbsp; if too low: learning proceeds slowly · may stuck with a high cost value<br><br>
-  Typically: optimal α₀ &gt; α*₍~100₎ &nbsp;(α*₍~100₎ = learning rate that yields the best performance after 100 iterations or so)<br>
-  <span style="font-size:0.88em;">Advice: monitor the first several iterations and use a learning rate that is higher than the best-performing learning rate at this time, but not so high that it causes severe instability</span>
+  <div class="fb-cap">🖥️ 슬라이드 34 — How to Set the Initial Learning Rate</div>
+  <div class="fb-line"><math class="il"><msub><mi>α</mi><mn>0</mn></msub></math> if too large: violently oscillating learning curve · cost function often increases significantly &nbsp;|&nbsp; if too low: learning proceeds slowly · may stuck with a high cost value</div>
+  <div class="fb-line">Typically: optimal <math class="il"><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>&gt;</mo><msubsup><mi>α</mi><mrow><mo>∼</mo><mn>100</mn></mrow><mi>*</mi></msubsup></mrow></math> &nbsp;(<math class="il"><msubsup><mi>α</mi><mrow><mo>∼</mo><mn>100</mn></mrow><mi>*</mi></msubsup></math> = learning rate that yields the best performance after 100 iterations or so)</div>
+  <div class="fb-note">Advice: monitor the first several iterations and use a learning rate that is higher than the best-performing learning rate at this time, but not so high that it causes severe instability</div>
 </div>
 
 <div class="prof-quote">
@@ -1863,10 +1919,10 @@ saddle point 탈출: momentum은 탈출 방향의 아주 작은 기울기를 <st
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 35 — How to Set the Initial Learning Rate (cont.)</span><br>
-  Linear scaling rule: empirical rule of thumb — if minibatch size ↑/↓ by k, also ↑/↓ the initial learning rate by k &nbsp;(why? the larger the batch size, the more confident you are about the update step)<br>
-  <span style="font-size:0.88em;">Using a large minibatch (e.g., 8k): often desirable for better generalization, but demands more memory / longer training time <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></span><br>
-  Learning rate warmup: high initial learning rates can make loss explode → linearly increase learning rate from 0 over the first ~5000 iterations
+  <div class="fb-cap">🖥️ 슬라이드 35 — How to Set the Initial Learning Rate (cont.)</div>
+  <div class="fb-line">Linear scaling rule: empirical rule of thumb — if minibatch size ↑/↓ by k, also ↑/↓ the initial learning rate by k &nbsp;(why? the larger the batch size, the more confident you are about the update step)</div>
+  <div class="fb-note">Using a large minibatch (e.g., 8k): often desirable for better generalization, but demands more memory / longer training time <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></div>
+  <div class="fb-line">Learning rate warmup: high initial learning rates can make loss explode → linearly increase learning rate from 0 over the first ~5000 iterations</div>
 </div>
 
 <div class="figure">
@@ -1898,7 +1954,7 @@ global learning rate도 시간에 따라 바꾼다: <strong>시작은 warm-up으
 </div>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. 2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리 <span class="timestamp">01:20:01</span></h2>
+<h2 id="sec18">18. 2차 방법(기말 범위 아님) · 실전 조언 · 교수님 총정리 <span class="timestamp">01:20:01</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 36–41쪽 · p.36–39 2차 최적화는 건너뜀 — 기말 범위 아님">PPT p.36–41</span></h2>
 
 <p>남은 슬라이드는 Hessian을 직접 쓰는 2차 최적화(Newton's method 등)인데, 교수님은 <strong>"기말시험 공부할 때 안 봐도 된다"</strong>며 건너뛴다. 이어서 실전에서 optimizer를 고르는 조언을 주고, 오늘 강의 전체를 스스로 요약하며 마친다. 교수님의 총정리는 오늘 내용을 복습하기에 가장 좋은 뼈대다.</p>
 
@@ -1959,11 +2015,16 @@ global learning rate도 시간에 따라 바꾼다: <strong>시작은 warm-up으
 </div>
 
 <div class="formula-block">
-  <span class="slide-tag">🖥️ 슬라이드 41 — 정리: optimization in deep learning = mostly SGD and its variants</span><br>
-  gradient estimate: ĝ = (1/m)·∇θ Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y⁽ⁱ⁾) &nbsp;|&nbsp; SGD: θ ← θ − αₖ·ĝ<br>
-  momentum (γ ∈ [0, 1)): v ← γv − αĝ, θ ← θ + v &nbsp;|&nbsp; Nesterov (corrected momentum): v ← γv − α∇θ[(1/m)Σᵢ ℒ(f(x⁽ⁱ⁾; θ + γv), y⁽ⁱ⁾)], θ ← θ + v<br>
-  AdaGrad: r ← r + ĝ⊙ĝ, Δθ ← −α/√(δ + r) ⊙ ĝ &nbsp;|&nbsp; RMSProp (EWMA): r ← ρr + (1 − ρ)ĝ⊙ĝ, Δθ ← −α/√(δ + r) ⊙ ĝ<br>
-  Adam (a reasonable default): s ← ρ₁s + (1 − ρ₁)ĝ, r ← ρ₂r + (1 − ρ₂)ĝ⊙ĝ, ŝ = s/(1 − ρ₁ᵗ), r̂ = r/(1 − ρ₂ᵗ), θ ← θ − α·ŝ/(√r̂ + δ)
+  <div class="fb-cap">🖥️ 슬라이드 41 — 정리: optimization in deep learning = mostly SGD and its variants</div>
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl">gradient estimate</div><math display="block"><mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mi>∇</mi><mi>𝜽</mi></msub><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>;</mo><mi>𝜽</mi></mrow><mo>)</mo></mrow><mo>,</mo><msup><mi>𝒚</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-r">SGD</span></div><math display="block"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-g">momentum</span> (<math class="il"><mrow><mi>γ</mi><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-g">Nesterov</span> (corrected momentum)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><msub><mi>∇</mi><mi>𝜽</mi></msub><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>;</mo><mrow class="c-gn"><mrow><mi>𝜽</mi><mo>+</mo><mi>γ</mi><mi>𝒗</mi></mrow></mrow></mrow><mo>)</mo></mrow><mo>,</mo><msup><mi>𝒚</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-o">AdaGrad</span></div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mi>𝒓</mi><mo>+</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><msqrt><mrow><mi>δ</mi><mo>+</mo><mi>𝒓</mi></mrow></msqrt></mfrac></mrow><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-o">RMSProp</span> (EWMA)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mi>ρ</mi><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><msqrt><mrow><mi>δ</mi><mo>+</mo><mi>𝒓</mi></mrow></msqrt></mfrac></mrow><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-b">Adam</span> (a reasonable default)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒔</mi><mo>←</mo><msub><mi>ρ</mi><mn>1</mn></msub><mi>𝒔</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd><mtd displaystyle="true"><mtext>(momentum)</mtext></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><msub><mi>ρ</mi><mn>2</mn></msub><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd><mtd displaystyle="true"><mtext>(RMSProp)</mtext></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><mfrac><mi>𝒔</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>1</mn><mi>t</mi></msubsup></mrow></mfrac><mo>,</mo><mspace width="0.5em"/><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><mfrac><mi>𝒓</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>2</mn><mi>t</mi></msubsup></mrow></mfrac></mrow></mtd><mtd displaystyle="true"><mtext>(bias correction)</mtext></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mfrac><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><mrow><msqrt><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover></msqrt><mo>+</mo><mi>δ</mi></mrow></mfrac></mrow></mtd><mtd displaystyle="true"><mrow></mrow></mtd></mtr></mtable></math></div>
+  </div>
 </div>
 
 <table>
@@ -1978,7 +2039,7 @@ global learning rate도 시간에 따라 바꾼다: <strong>시작은 warm-up으
 </div>
 
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 1:24:25</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 1:24:25</span> <span class="ppt-pg-h" title="Lecture 10 - Optimization II.pdf 1–41쪽 · 강의 전체">PPT p.1–41</span></h2>
 
 <p>84분 동안 음성 트랙(교수님의 말)과 시각 트랙(화면의 슬라이드 41장)이 함께 흘러갔다. 강의는 크게 네 덩어리다 — 문제 제기(critical point · saddle point · naive SGD의 약점), 해법 ①(momentum과 그 엔진 EWMA), 해법 ②(per-parameter adaptive learning rate와 그 합류점 Adam), 실전(learning rate scheduling · warm-up · 조언). 아래 그림은 그 흐름을 슬라이드 번호와 함께 시간축에 펼친 것이다.</p>
 

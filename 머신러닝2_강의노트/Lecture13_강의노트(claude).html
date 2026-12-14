@@ -67,6 +67,12 @@ li { margin: 6px 0; }
 .toc h3 { margin-top: 0; border: none; }
 .toc a { color: #2980b9; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+.toc h3 .toc-col { float: right; margin-top: 0.5em; font-size: 0.62em; font-weight: 600; color: #95a5a6; letter-spacing: 0.02em; }
+.toc .ppt-pg { float: right; margin: 0.25em 0 0 12px; padding: 0 8px; border: 1px solid #d6e4f0; border-radius: 10px; background: #f0f6fb; color: #3d6a8e; font-size: 0.78em; font-weight: 600; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+.toc .ppt-pg.none { border-color: #e3e3e3; background: #f5f5f5; color: #8a8a8a; font-weight: 500; }
+.toc .toc-note { margin: -6px 0 10px; font-size: 0.85em; color: #7f8c8d; }
+.ppt-pg-h { display: inline-block; background: #5d8aa8; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; font-variant-numeric: tabular-nums; cursor: default; }
+.ppt-pg-h.none { background: #dfe4e6; color: #7f8c8d; }
 .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
 .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
@@ -105,6 +111,40 @@ details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation:
 body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 code, .formula, .formula-block { font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
 .prof-quote .english { font-family: Georgia, "Times New Roman", serif, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols", "Cambria Math", "Segoe UI Symbol"; }
+/* 수식 카드 — 검은 바탕 + MathML 조판(STIX Two Math, 굵은 벡터, 세로 분수). 바탕은 예전 그대로, 글꼴·조판만 슬라이드처럼 */
+.formula-block { background: #2c3e50; color: #ecf0f1; border: none; border-left: 4px solid #7986cb; border-radius: 8px; padding: 12px 22px; margin: 18px 0; text-align: center; font-family: inherit; font-size: 1em; overflow-x: auto; }
+.formula-block math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.2em; color: #f4f6f7; }
+.formula-block math[display="block"] { margin: 8px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math.il { font-size: 1.08em; }
+.formula-block mtext, math mtext { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 0.78em; color: #b0bec5; }
+.formula-block .fb-cap { text-align: left; font-size: 0.82em; font-weight: 700; color: #c5cae9; letter-spacing: 0.3px; margin: 2px 0 0; }
+.formula-block .fb-note { text-align: left; font-size: 0.88em; color: #b0bec5; margin-top: 6px; line-height: 1.7; }
+.formula-block .fb-line { text-align: left; margin: 5px 0; line-height: 1.75; color: #ecf0f1; }
+.formula-block .fb-line math.il { font-size: 1.12em; math-style: normal; }
+.formula-block .c-r, .formula-block .t-r { color: #ef9a9a; }
+.formula-block .c-b, .formula-block .t-b { color: #90caf9; }
+.formula-block .c-g { color: #b0bec5; }
+.formula-block .c-gn, .formula-block .t-g { color: #a5d6a7; }
+.formula-block .c-o, .formula-block .t-o { color: #ffcc80; }
+.formula-block .dm { color: #c5cae9; }
+.formula-block .hl, .formula-block .hl-t { background: rgba(255, 213, 79, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.45); border-radius: 4px; padding: 1px 4px; }
+.formula-block .u { border-bottom: 2px solid #ffb74d; padding-bottom: 1px; }
+.formula-block .al-grid { display: inline-grid; grid-template-columns: auto auto; row-gap: 0.5em; align-items: baseline; margin: 8px 0; text-align: left; }
+.formula-block .al-grid .l { justify-self: end; }
+.formula-block .al-grid .r { justify-self: start; }
+.formula-block .al-grid math { font-size: 1.2em; }
+.formula-block .al-grid .dm-row math { font-size: 0.95em; color: #c5cae9; }
+.formula-block mtable.mat mtd { padding: 0.12em 0.42em; }
+.formula-block mtable.cases mtd { text-align: left; padding: 0.2em 0.7em 0.2em 0.25em; }
+.formula-block mtable.stack mtd { padding: 0.28em 1.1em 0.28em 0.2em; }
+.formula-block .fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 6px 26px; text-align: left; margin: 6px 0; }
+.formula-block .fb-pair { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.formula-block .fb-pl { font-size: 0.86em; color: #cfd8dc; margin-top: 4px; }
+.formula-block .fb-pair math[display="block"] { margin: 4px 0; }
+.formula-block b { color: #fff; }
+/* 코드 블록 — 예전 검은 바탕 + 고정폭 */
+pre.code-block { background: #2c3e50; color: #ecf0f1; border-left: 4px solid #95a5a6; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-family: "SF Mono", Consolas, monospace, "STIX Two Math", "STIX Two Text", STIXGeneral, "Apple Symbols"; font-size: 0.88em; line-height: 1.65; white-space: pre; overflow-x: auto; }
 </style>
 <script>
 function closeToggle(btn) {
@@ -154,32 +194,32 @@ function closeToggle(btn) {
 </header>
 
 <div class="toc">
-  <h3>📖 목차</h3>
+  <h3>📖 목차<span class="toc-col">강의 PPT 쪽</span></h3>
   <ol>
-    <li><a href="#sec1">오늘의 주제 — 이론이 아닌 실전, 과제의 "끝없는 튜닝"을 줄이는 법</a> (00:01)</li>
-    <li><a href="#sec2">복습 ① — SGD의 문제와 Momentum = 방향, Adam = 크기</a> (01:32)</li>
-    <li><a href="#sec3">복습 ② — Saddle Point: 차원이 많을수록 "모두 동의"하기 어렵다</a> (03:06)</li>
-    <li><a href="#sec4">복습 ③ — Learning Rate Scheduling · 초기 LR · Linear Scaling · Warmup</a> (04:36)</li>
-    <li><a href="#sec5">복습 ④ — 2차 방법은 건너뛰고, 기본 선택은 Adam</a> (06:50)</li>
-    <li><a href="#sec6">Hyperparameter란 — 사람이 돌리는 손잡이, "값이 아니라 선택"</a> (07:27)</li>
-    <li><a href="#sec7">튜닝의 두 길과 기본 전략 — 탐색 공간은 거대, "best가 아니라 good"</a> (10:01)</li>
-    <li><a href="#sec8">휴리스틱 ① Coarse-to-fine — 넓게 성기게, 좁게 촘촘히</a> (12:44)</li>
-    <li><a href="#sec9">휴리스틱 ② Random Search &gt; Grid Search — 9번 돌려 3번만 본다</a> (17:08)</li>
-    <li><a href="#sec10">휴리스틱 ③ 알맞은 분포 — 거듭제곱이 중요하면 Log-uniform</a> (21:33)</li>
-    <li><a href="#sec11">Sanity Check — 에러 없는 버그, "성능은 구현 품질도 잰다"</a> (24:34)</li>
-    <li><a href="#sec12">Step 1 — 초기 Loss ≈ log C</a> (26:25)</li>
-    <li><a href="#sec13">Step 2 — 작은 표본에 일부러 Overfit</a> (27:30)</li>
-    <li><a href="#sec14">Step 3 — 전체 데이터 + Weight Decay, 100 Iteration 안에 Loss를 떨어뜨리는 LR</a> (29:17)</li>
-    <li><a href="#sec15">Step 4 · 5 — Coarse Grid 1 ~ 5 Epoch, Refine 10 ~ 20 Epoch</a> (30:32)</li>
-    <li><a href="#sec16">Step 6 ① — 학습 곡선 읽기: Learning Rate · 초기화 · Plateau</a> (31:47)</li>
-    <li><a href="#sec17">Step 6 ② — Train / Val 간격: 더 길게 · Early Stopping · Underfitting</a> (34:05)</li>
-    <li><a href="#sec18">Step 7 — Step 5로 돌아가기, 그리고 Key Takeaways</a> (35:33)</li>
+    <li><span class="ppt-pg none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span><a href="#sec1">오늘의 주제 — 이론이 아닌 실전, 과제의 "끝없는 튜닝"을 줄이는 법</a> (00:01)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 2–11쪽">p.2–11</span><a href="#sec2">복습 ① — SGD의 문제와 Momentum = 방향, Adam = 크기</a> (01:32)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 12–13쪽">p.12–13</span><a href="#sec3">복습 ② — Saddle Point: 차원이 많을수록 "모두 동의"하기 어렵다</a> (03:06)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 14–17쪽">p.14–17</span><a href="#sec4">복습 ③ — Learning Rate Scheduling · 초기 LR · Linear Scaling · Warmup</a> (04:36)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 18–23쪽 · p.18–21 2차 최적화는 건너뜀">p.18–23</span><a href="#sec5">복습 ④ — 2차 방법은 건너뛰고, 기본 선택은 Adam</a> (06:50)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 24–25쪽">p.24–25</span><a href="#sec6">Hyperparameter란 — 사람이 돌리는 손잡이, "값이 아니라 선택"</a> (07:27)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 26–27쪽">p.26–27</span><a href="#sec7">튜닝의 두 길과 기본 전략 — 탐색 공간은 거대, "best가 아니라 good"</a> (10:01)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 28쪽">p.28</span><a href="#sec8">휴리스틱 ① Coarse-to-fine — 넓게 성기게, 좁게 촘촘히</a> (12:44)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 29쪽">p.29</span><a href="#sec9">휴리스틱 ② Random Search &gt; Grid Search — 9번 돌려 3번만 본다</a> (17:08)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 30쪽">p.30</span><a href="#sec10">휴리스틱 ③ 알맞은 분포 — 거듭제곱이 중요하면 Log-uniform</a> (21:33)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 31쪽">p.31</span><a href="#sec11">Sanity Check — 에러 없는 버그, "성능은 구현 품질도 잰다"</a> (24:34)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 31쪽">p.31</span><a href="#sec12">Step 1 — 초기 Loss ≈ log C</a> (26:25)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 32쪽">p.32</span><a href="#sec13">Step 2 — 작은 표본에 일부러 Overfit</a> (27:30)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 33쪽">p.33</span><a href="#sec14">Step 3 — 전체 데이터 + Weight Decay, 100 Iteration 안에 Loss를 떨어뜨리는 LR</a> (29:17)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 34–35쪽">p.34–35</span><a href="#sec15">Step 4 · 5 — Coarse Grid 1 ~ 5 Epoch, Refine 10 ~ 20 Epoch</a> (30:32)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 36–39쪽">p.36–39</span><a href="#sec16">Step 6 ① — 학습 곡선 읽기: Learning Rate · 초기화 · Plateau</a> (31:47)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 40–42쪽">p.40–42</span><a href="#sec17">Step 6 ② — Train / Val 간격: 더 길게 · Early Stopping · Underfitting</a> (34:05)</li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 43쪽">p.43</span><a href="#sec18">Step 7 — Step 5로 돌아가기, 그리고 Key Takeaways</a> (35:33)</li>
     <li><a href="#sec19">✍️ 시험 대비 — 계산 · 서술 · 수도코드 · O/X</a> (복습용)</li>
-    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+    <li><span class="ppt-pg" title="Lecture 13 Training Neural Networks SOI1010.pdf 1–43쪽 · 강의 전체">p.1–43</span><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
   </ol>
 </div>
 <!-- ============ SECTION 1 ============ -->
-<h2 id="sec1">1. 오늘의 주제 — 이론이 아닌 실전, 과제의 "끝없는 튜닝"을 줄이는 법 <span class="timestamp">00:01</span></h2>
+<h2 id="sec1">1. 오늘의 주제 — 이론이 아닌 실전, 과제의 "끝없는 튜닝"을 줄이는 법 <span class="timestamp">00:01</span> <span class="ppt-pg-h none" title="첫 내용 슬라이드 전, 말로 하는 도입">슬라이드 없음</span></h2>
 
 <p>Lecture 12는 backpropagation으로 gradient를 구하는 법을 배우고, 마지막 슬라이드에서 학습 알고리즘 한 바퀴(초기화 → mini-batch → forward → cost → backward → update)를 정리하며 끝났다. 그 루프에는 사람이 미리 정해 줘야 하는 값이 잔뜩 있다 — learning rate α, mini-batch 크기, 층 수, 은닉 유닛 수. 오늘 강의는 바로 그 값들을 <strong>어떻게 빨리, 덜 헤매고 고르느냐</strong>에 관한 실전 이야기다. 교수님은 첫마디부터 "이론이 아니라 실전"이라고 못 박는다.</p>
 
@@ -257,7 +297,7 @@ function closeToggle(btn) {
 </div>
 
 <!-- ============ SECTION 2 ============ -->
-<h2 id="sec2">2. 복습 ① — SGD의 문제와 Momentum = 방향, Adam = 크기 <span class="timestamp">01:32</span></h2>
+<h2 id="sec2">2. 복습 ① — SGD의 문제와 Momentum = 방향, Adam = 크기 <span class="timestamp">01:32</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 2–11쪽">PPT p.2–11</span></h2>
 
 <p>본론에 앞서 교수님은 "오늘은 optimization 이야기가 아니다"라고 선을 그은 뒤, Lecture 10에서 배운 optimizer를 1분 반 만에 훑는다. 화면에서는 슬라이드 2 ~ 11(SGD의 문제, poor conditioning, EWMA, Nesterov, AdaGrad, RMSprop, Adam)이 빠르게 넘어갔다. 그중 출발점이 된 슬라이드 8을 먼저 보자.</p>
 
@@ -355,10 +395,13 @@ function closeToggle(btn) {
 
 <p>슬라이드 11의 Adam 다섯 줄을 유니코드로 옮기면 아래와 같다. 2번 줄과 3번 줄의 차이가 g와 g⊙g, 곧 "방향"과 "크기"의 차이다.</p>
 <div class="formula-block">
-s ← ρ₁ s + (1 − ρ₁) g &nbsp;&nbsp;(첫 번째 moment: 방향 — "momentum")<br>
-r ← ρ₂ r + (1 − ρ₂) g ⊙ g &nbsp;&nbsp;(두 번째 moment: 크기 — "RMSprop")<br>
-ŝ = s / (1 − ρ₁ᵗ), &nbsp; r̂ = r / (1 − ρ₂ᵗ) &nbsp;&nbsp;(bias correction)<br>
-θ ← θ − α · ŝ / √(r̂ + δ)
+  <div class="fb-cap">🖥️ 슬라이드 11 — Adam</div>
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mi>𝒔</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">←</mo><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mi>𝒔</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mi>𝒈</mi><mspace width="1.4em"/><mtext>(첫 번째 moment: 방향 — "momentum")</mtext></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mi>𝒓</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">←</mo><mrow><msub><mi>ρ</mi><mn>2</mn></msub><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mi>𝒈</mi><mo>⊙</mo><mi>𝒈</mi><mspace width="1.4em"/><mtext>(두 번째 moment: 크기 — "RMSprop")</mtext></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><mfrac><mi>𝒔</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>1</mn><mi>t</mi></msubsup></mrow></mfrac><mo>,</mo><mspace width="1.4em"/><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><mfrac><mi>𝒓</mi><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mn>2</mn><mi>t</mi></msubsup></mrow></mfrac><mspace width="1.4em"/><mtext>(bias correction)</mtext></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mi>𝜽</mi></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">←</mo><mrow class="hl"><mrow><mi>𝜽</mi><mo>−</mo><mi>α</mi><mfrac><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><msqrt><mrow><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover><mo>+</mo><mi>δ</mi></mrow></msqrt></mfrac></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <div class="key">
@@ -366,7 +409,7 @@ RMSprop이 지그재그를 "없앤다"고 외우면 틀린다. 그림 2에서 RM
 </div>
 
 <!-- ============ SECTION 3 ============ -->
-<h2 id="sec3">3. 복습 ② — Saddle Point: 차원이 많을수록 "모두 동의"하기 어렵다 <span class="timestamp">03:06</span></h2>
+<h2 id="sec3">3. 복습 ② — Saddle Point: 차원이 많을수록 "모두 동의"하기 어렵다 <span class="timestamp">03:06</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 12–13쪽">PPT p.12–13</span></h2>
 
 <p>복습의 두 번째 줄기는 saddle point다. Lecture 10에서 여러 optimizer가 saddle 근처에서 움직이는 애니메이션을 봤는데, 오늘 화면에는 그 첫 장면(출발 직전)이 다시 떠 있었다.</p>
 
@@ -562,8 +605,8 @@ RMSprop이 지그재그를 "없앤다"고 외우면 틀린다. 그림 2에서 RM
 
 <p>"만장일치가 어렵다"를 가장 단순한 모델로 계산해 보자. 기울기가 0인 점에서 각 방향의 단면이 ∪일지 ∩일지가 <em>동전 던지기처럼 반반이고 서로 독립</em>이라고 가정하면, 극소 또는 극대일 확률은 다음과 같다.</p>
 <div class="formula-block">
-P(극소) = (1/2)ⁿ, &nbsp; P(극대) = (1/2)ⁿ<br>
-P(극소 또는 극대) = 2 × (1/2)ⁿ = 2¹⁻ⁿ &nbsp;&nbsp;→ &nbsp; P(saddle) = 1 − 2¹⁻ⁿ
+  <math display="block"><mrow><mi>P</mi><mrow><mo>(</mo><mtext>극소</mtext><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup><mo>,</mo><mspace width="1.4em"/><mi>P</mi><mrow><mo>(</mo><mtext>극대</mtext><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>
+  <math display="block"><mrow><mi>P</mi><mrow><mo>(</mo><mtext>극소 또는 극대</mtext><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>×</mo><msup><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo lspace="0.08em" rspace="0.08em">−</mo><mi>n</mi></mrow></msup><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mrow class="hl"><mrow><mi>P</mi><mrow><mo>(</mo><mtext>saddle</mtext><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mn>1</mn><mo lspace="0.08em" rspace="0.08em">−</mo><mi>n</mi></mrow></msup></mrow></mrow></mrow></math>
 </div>
 
 <div class="figure">
@@ -591,7 +634,7 @@ P(극소 또는 극대) = 2 × (1/2)ⁿ = 2¹⁻ⁿ &nbsp;&nbsp;→ &nbsp; P(sad
 2¹⁻ⁿ은 "각 방향이 독립적으로 반반"이라는 장난감 가정의 결과다. 실제 Hessian의 고유값은 서로 독립인 동전이 아니고, loss가 낮은 곳일수록 ∪ 방향이 많아지는 경향도 있다. 그래도 결론의 <em>방향</em>은 같다 — 고차원 신경망에서 기울기 0인 점은 대부분 극소가 아니라 saddle이라는 것이 실험 연구(Dauphin et al., 2014)의 보고이기도 하다. 시험에서는 교수님의 논리("모든 차원이 동의해야 하므로 차원이 많을수록 어렵다")로 답하면 된다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>
 </div>
 <!-- ============ SECTION 4 ============ -->
-<h2 id="sec4">4. 복습 ③ — Learning Rate Scheduling · 초기 LR · Linear Scaling · Warmup <span class="timestamp">04:36</span></h2>
+<h2 id="sec4">4. 복습 ③ — Learning Rate Scheduling · 초기 LR · Linear Scaling · Warmup <span class="timestamp">04:36</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 14–17쪽">PPT p.14–17</span></h2>
 
 <p>복습의 세 번째 줄기는 learning rate 자체다. Adam처럼 방향마다 learning rate를 조절하는 방법도, 그 바탕에는 사람이 정한 <strong>전역(global) learning rate α</strong> 하나가 깔려 있다. 그래서 α를 학습 중에 어떻게 바꿀지(scheduling), 처음에 얼마로 둘지(initial LR)가 따로 문제가 된다.</p>
 
@@ -680,9 +723,11 @@ P(극소 또는 극대) = 2 × (1/2)ⁿ = 2¹⁻ⁿ &nbsp;&nbsp;→ &nbsp; P(sad
 <p>같은 출발값이라도 k = 50에서 0.0505(linear)부터 0.002(1/k)까지 약 25배 차이가 난다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> — 어떤 일정을 쓰느냐 자체가 또 하나의 hyperparameter다.</p>
 
 <div class="formula-block">
-linear: &nbsp; αₖ = (1 − k/τ) α₀ + (k/τ) α_τ &nbsp;(k ≤ τ), 이후 αₖ = α_τ<br>
-예) α₀ = 0.1, α_τ = 0.001, τ = 100, k = 50 → 0.5 × 0.1 + 0.5 × 0.001 = 0.0505<br>
-exponential: &nbsp; αₖ = α₀ · 0.95ᵏ &nbsp;→ k = 10: 0.1 × 0.5987 = 0.0599
+  <div class="fb-cap">Learning Rate Decay — Linear & Exponential</div>
+  <math display="block"><mrow><mtext>linear:</mtext><mspace width="0.5em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>k</mi><mi>τ</mi></mfrac></mrow><mo>)</mo></mrow><msub><mi>α</mi><mn>0</mn></msub><mo>+</mo><mfrac><mi>k</mi><mi>τ</mi></mfrac><msub><mi>α</mi><mi>τ</mi></msub><mspace width="0.5em"/><mrow><mo>(</mo><mrow><mi>k</mi><mo>≤</mo><mi>τ</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><mtext>이후</mtext><mspace width="0.25em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mi>τ</mi></msub></mrow></math>
+  <div class="fb-note">예) <math class="il"><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math>, <math class="il"><mrow><msub><mi>α</mi><mi>τ</mi></msub><mo>=</mo><mn>0.001</mn></mrow></math>, <math class="il"><mrow><mi>τ</mi><mo>=</mo><mn>100</mn></mrow></math>, <math class="il"><mrow><mi>k</mi><mo>=</mo><mn>50</mn></mrow></math> → <math class="il"><mrow><mn>0.5</mn><mo>×</mo><mn>0.1</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>0.001</mn><mo>=</mo><mn>0.0505</mn></mrow></math></div>
+  <math display="block"><mrow><mtext>exponential:</mtext><mspace width="0.5em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mn>0</mn></msub><mo>·</mo><msup><mn>0.95</mn><mi>k</mi></msup></mrow></math>
+  <div class="fb-note">예) <math class="il"><mrow><mi>k</mi><mo>=</mo><mn>10</mn></mrow></math>: <math class="il"><mrow><mn>0.1</mn><mo>×</mo><mn>0.5987</mn><mo>=</mo><mn>0.0599</mn></mrow></math></div>
 </div>
 
 <p>scheduling이 "학습 중에 어떻게 바꾸나"라면, 다음은 "처음에 얼마로 시작하나"다.</p>
@@ -720,8 +765,10 @@ exponential: &nbsp; αₖ = α₀ · 0.95ᵏ &nbsp;→ k = 10: 0.1 × 0.5987 = 0
 </div>
 
 <div class="formula-block">
-linear scaling: &nbsp; α_new = α_old × (B_new / B_old)<br>
-warmup (처음 T_w iteration): &nbsp; αₜ = α_target × t / T_w &nbsp;(t ≤ T_w)
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mtext>linear scaling:</mtext><mspace width="0.5em"/><msub><mi>α</mi><mtext>new</mtext></msub></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msub><mi>α</mi><mtext>old</mtext></msub><mo>×</mo><mfrac><msub><mi>B</mi><mtext>new</mtext></msub><msub><mi>B</mi><mtext>old</mtext></msub></mfrac></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>warmup (처음</mtext><mspace width="0.25em"/><msub><mi>T</mi><mi>w</mi></msub><mspace width="0.25em"/><mtext>iteration):</mtext><mspace width="0.5em"/><msub><mi>α</mi><mi>t</mi></msub></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><msub><mi>α</mi><mtext>target</mtext></msub><mo>×</mo><mfrac><mi>t</mi><msub><mi>T</mi><mi>w</mi></msub></mfrac><mspace width="0.5em"/><mrow><mo>(</mo><mrow><mi>t</mi><mo>≤</mo><msub><mi>T</mi><mi>w</mi></msub></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
 </div>
 
 <div class="example">
@@ -729,7 +776,7 @@ batch 256에서 α = 0.1이 잘 됐다면, batch 8192(32배)에서는 α = 0.1 �
 </div>
 
 <!-- ============ SECTION 5 ============ -->
-<h2 id="sec5">5. 복습 ④ — 2차 방법은 건너뛰고, 기본 선택은 Adam <span class="timestamp">06:50</span></h2>
+<h2 id="sec5">5. 복습 ④ — 2차 방법은 건너뛰고, 기본 선택은 Adam <span class="timestamp">06:50</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 18–23쪽 · p.18–21 2차 최적화는 건너뜀">PPT p.18–23</span></h2>
 
 <p>Lecture 10 슬라이드 18 ~ 21에는 2차(second-order) 방법이 있었지만, 교수님은 그 부분을 "건너뛰었다"고 한 줄로 정리하고 실전 결론으로 넘어간다.</p>
 
@@ -777,13 +824,16 @@ batch 256에서 α = 0.1이 잘 됐다면, batch 8192(32배)에서는 α = 0.1 �
 
 <p>복습을 마무리하며 화면에는 지금까지의 optimizer 공식을 한 장에 모은 슬라이드 23이 떴다(≈ 07:27, "catching up on what we have done so far"). 여기에 옮겨 둔다. 이 중 Nesterov momentum과 AdaGrad 두 줄 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span>은 오늘 말로 언급되지 않았다.</p>
 <div class="formula-block">
-gradient 추정: &nbsp; ĝ = (1/m) ∇θ Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y⁽ⁱ⁾)<br>
-SGD: &nbsp; θ ← θ − αₖ ĝ<br>
-momentum (γ ∈ [0, 1)): &nbsp; v ← γv − αĝ, &nbsp; θ ← θ + v<br>
-Nesterov: &nbsp; v ← γv − α∇θ[(1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ + γv), y⁽ⁱ⁾)], &nbsp; θ ← θ + v<br>
-AdaGrad: &nbsp; r ← r + ĝ⊙ĝ, &nbsp; Δθ ← −α/(δ + √r) ⊙ ĝ, &nbsp; θ ← θ + Δθ<br>
-RMSprop: &nbsp; r ← ρr + (1 − ρ)ĝ⊙ĝ, &nbsp; Δθ ← −α/√(δ + r) ⊙ ĝ, &nbsp; θ ← θ + Δθ<br>
-Adam (a reasonable default choice): &nbsp; s ← ρ₁s + (1 − ρ₁)ĝ, &nbsp; r ← ρ₂r + (1 − ρ₂)ĝ⊙ĝ, &nbsp; θ ← θ − α ŝ/√(r̂ + δ)
+  <div class="fb-cap">🖥️ 슬라이드 23 — Optimizer 공식 총정리</div>
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl">gradient 추정</div><math display="block"><mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mi>∇</mi><mi>𝜽</mi></msub><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>;</mo><mi>𝜽</mi></mrow><mo>)</mo></mrow><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-r">SGD</span></div><math display="block"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-g">momentum</span> (<math class="il"><mrow><mi>γ</mi><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-g">Nesterov</span></div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒗</mi><mo>←</mo><mi>γ</mi><mi>𝒗</mi><mo>−</mo><mi>α</mi><msub><mi>∇</mi><mi>𝜽</mi></msub><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>;</mo><mrow class="c-gn"><mrow><mi>𝜽</mi><mo>+</mo><mi>γ</mi><mi>𝒗</mi></mrow></mrow></mrow><mo>)</mo></mrow><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝒗</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-o">AdaGrad</span></div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mi>𝒓</mi><mo>+</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><mrow><mi>δ</mi><mo>+</mo><msqrt><mi>𝒓</mi></msqrt></mrow></mfrac></mrow><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-o">RMSprop</span></div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><mi>ρ</mi><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝚫</mi><mi>𝜽</mi><mo>←</mo><mrow><mo>−</mo><mfrac><mi>α</mi><msqrt><mrow><mi>δ</mi><mo>+</mo><mi>𝒓</mi></mrow></msqrt></mfrac></mrow><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>+</mo><mi>𝚫</mi><mi>𝜽</mi></mrow></mtd></mtr></mtable></math></div>
+    <div class="fb-pair"><div class="fb-pl"><span class="t-b">Adam</span> (a reasonable default choice)</div><math display="block"><mtable class="stack"><mtr><mtd displaystyle="true"><mrow><mi>𝒔</mi><mo>←</mo><msub><mi>ρ</mi><mn>1</mn></msub><mi>𝒔</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝒓</mi><mo>←</mo><msub><mi>ρ</mi><mn>2</mn></msub><mi>𝒓</mi><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover><mo>⊙</mo><mover accent="true"><mrow><mi>𝒈</mi></mrow><mo>ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd displaystyle="true"><mrow><mi>𝜽</mi><mo>←</mo><mi>𝜽</mi><mo>−</mo><mi>α</mi><mfrac><mover accent="true"><mrow><mi>𝒔</mi></mrow><mo>ˆ</mo></mover><msqrt><mrow><mover accent="true"><mrow><mi>𝒓</mi></mrow><mo>ˆ</mo></mover><mo>+</mo><mi>δ</mi></mrow></msqrt></mfrac></mrow></mtd></mtr></mtable></math></div>
+  </div>
 </div>
 
 <div class="key">
@@ -791,7 +841,7 @@ Adam (a reasonable default choice): &nbsp; s ← ρ₁s + (1 − ρ₁)ĝ, &nbsp
 </div>
 
 <!-- ============ SECTION 6 ============ -->
-<h2 id="sec6">6. Hyperparameter란 — 사람이 돌리는 손잡이, "값이 아니라 선택" <span class="timestamp">07:27</span></h2>
+<h2 id="sec6">6. Hyperparameter란 — 사람이 돌리는 손잡이, "값이 아니라 선택" <span class="timestamp">07:27</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 24–25쪽">PPT p.24–25</span></h2>
 
 <p>여기서부터 오늘의 본론이다. 교수님은 "지금까지 한 것을 따라잡았다"고 정리한 뒤, 과제 2에서 학생들이 겪은 상황을 다시 꺼낸다.</p>
 
@@ -917,9 +967,11 @@ Adam (a reasonable default choice): &nbsp; s ← ρ₁s + (1 − ρ₁)ĝ, &nbsp
 </div>
 
 <div class="formula-block">
-안쪽(학습): &nbsp; θ*(λ) = argmin<sub>θ</sub> ℒ<sub>train</sub>(θ; λ) &nbsp;&nbsp;— λ로 정한 모델 안에서 parameter 찾기<br>
-바깥(튜닝 = model selection): &nbsp; λ* = argmax<sub>λ</sub> 성능<sub>val</sub>( θ*(λ) ) &nbsp;&nbsp;— validation으로 λ 고르기<br>
-(λ = hyperparameter 한 세트)
+  <div class="al-grid">
+    <span class="l"><math displaystyle="true"><mrow><mtext>안쪽(학습):</mtext><mspace width="0.5em"/><msup><mi>𝜽</mi><mi>*</mi></msup><mrow><mo>(</mo><mi>λ</mi><mo>)</mo></mrow></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><mrow><mrow><mi>argmin</mi></mrow></mrow><mi>𝜽</mi></munder><mspace width="0.25em"/><msub><mi>ℒ</mi><mtext>train</mtext></msub><mrow><mo>(</mo><mrow><mi>𝜽</mi><mo>;</mo><mi>λ</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+    <span class="l"><math displaystyle="true"><mrow><mtext>바깥(튜닝 = model selection):</mtext><mspace width="0.5em"/><msup><mi>λ</mi><mi>*</mi></msup></mrow></math></span><span class="r"><math displaystyle="true"><mrow><mo lspace="0.2778em" rspace="0.2778em">=</mo><mrow><munder><mrow><mrow><mi>argmax</mi></mrow></mrow><mi>λ</mi></munder><mspace width="0.25em"/><msub><mtext>성능</mtext><mtext>val</mtext></msub><mrow><mo>(</mo><mrow><msup><mi>𝜽</mi><mi>*</mi></msup><mrow><mo>(</mo><mi>λ</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></span>
+  </div>
+  <div class="fb-note">안쪽: <math class="il"><mi>λ</mi></math>로 정한 모델 안에서 parameter 찾기 &nbsp;|&nbsp; 바깥: validation으로 <math class="il"><mi>λ</mi></math> 고르기 (<math class="il"><mi>λ</mi></math> = hyperparameter 한 세트)</div>
 </div>
 <p>위 식의 표기는 노트가 붙인 것이다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>. 바깥 문제에서 λ 하나를 평가할 때마다 안쪽 학습을 통째로 한 번 돌려야 한다 — 이것이 튜닝이 비싼 근본 이유다.</p>
 
@@ -950,7 +1002,7 @@ Adam (a reasonable default choice): &nbsp; s ← ρ₁s + (1 − ρ₁)ĝ, &nbsp
 </div>
 
 <!-- ============ SECTION 7 ============ -->
-<h2 id="sec7">7. 튜닝의 두 길과 기본 전략 — 탐색 공간은 거대, "best가 아니라 good" <span class="timestamp">10:01</span></h2>
+<h2 id="sec7">7. 튜닝의 두 길과 기본 전략 — 탐색 공간은 거대, "best가 아니라 good" <span class="timestamp">10:01</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 26–27쪽">PPT p.26–27</span></h2>
 
 <p>hyperparameter가 무엇인지 정했으니, 이제 어떻게 고를지다. 교수님은 두 갈래를 소개하고 하나를 곧바로 지운다.</p>
 
@@ -1008,13 +1060,11 @@ Adam (a reasonable default choice): &nbsp; s ← ρ₁s + (1 − ρ₁)ĝ, &nbsp
   <span class="interpret">💬 풀어쓰면: 골격은 세 줄이다 — <strong>후보를 고른다 → 각각 학습한다 → validation 성능이 가장 좋은 것을 고른다</strong>. 이 골격은 오늘 끝까지 바뀌지 않는다. 바뀌는 것은 "후보를 어떻게 고르나"(§8 ~ §10)와 "각각을 얼마나 오래 학습하나"(§14 ~ §15)뿐이다.</span>
 </div>
 
-<div class="formula-block">
-기본 전략 (수동 튜닝의 골격)<br>
-for λ in 후보 집합:&nbsp;&nbsp;&nbsp; # λ = hyperparameter 한 세트<br>
-&nbsp;&nbsp;&nbsp;&nbsp;θ ← train(λ, training set)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;score[λ] ← evaluate(θ, validation set)<br>
-λ* ← argmax score &nbsp;&nbsp;→ (필요하면 λ*로 다시 학습 후 test set으로 마지막 평가)
-</div>
+<pre class="code-block">기본 전략 (수동 튜닝의 골격)
+for λ in 후보 집합:    # λ = hyperparameter 한 세트
+    θ ← train(λ, training set)
+    score[λ] ← evaluate(θ, validation set)
+λ* ← argmax score   → (필요하면 λ*로 다시 학습 후 test set으로 마지막 평가)</pre>
 
 <div class="prof-quote">
   <span class="label">교수님 말씀</span>
@@ -1074,7 +1124,7 @@ for λ in 후보 집합:&nbsp;&nbsp;&nbsp; # λ = hyperparameter 한 세트<br>
 </ul>
 </div>
 <!-- ============ SECTION 8 ============ -->
-<h2 id="sec8">8. 휴리스틱 ① Coarse-to-fine — 넓게 성기게, 좁게 촘촘히 <span class="timestamp">12:44</span></h2>
+<h2 id="sec8">8. 휴리스틱 ① Coarse-to-fine — 넓게 성기게, 좁게 촘촘히 <span class="timestamp">12:44</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 28쪽">PPT p.28</span></h2>
 
 <p>첫 번째 휴리스틱은 "어디를 볼 것인가"에 대한 답이다. 처음부터 촘촘히 보지 말고, 단계를 나눠 범위를 좁혀 가라는 것이다.</p>
 
@@ -1189,10 +1239,10 @@ for λ in 후보 집합:&nbsp;&nbsp;&nbsp; # λ = hyperparameter 한 세트<br>
 <p>100 iteration에서는 0.1263이, 300 iteration에서는 0.0998이 1등이다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> — 비슷한 후보끼리의 순위는 짧은 학습으로 확정되지 않는다. 교수님이 2단계를 "더 오래" 학습시키라고 한 이유가 이것이다(§15).</p>
 
 <div class="formula-block">
-coarse-to-fine (2단계 예)<br>
-① 후보 = 넓은 범위에서 성기게 (예: lr ∈ {10⁻⁴, 10⁻³, 10⁻², 10⁻¹, 1}), 각각 짧게 학습 → 최고 lr* 찾기<br>
-② 범위를 lr* 주변으로 좁힘 (예: [lr*/√10, lr*·√10]) → 그 안에서 촘촘히 뽑아 더 길게 학습<br>
-③ 필요하면 ②를 반복 (범위를 더 좁히고, 학습은 더 길게)
+  <div class="fb-cap">coarse-to-fine (2단계 예)</div>
+  <div class="fb-line">① 후보 = 넓은 범위에서 성기게 (예: <math class="il"><mrow><mtext>lr</mtext><mo>∈</mo><mo stretchy="false">{</mo><msup><mn>10</mn><mn>−4</mn></msup><mo>,</mo><msup><mn>10</mn><mn>−3</mn></msup><mo>,</mo><msup><mn>10</mn><mn>−2</mn></msup><mo>,</mo><msup><mn>10</mn><mn>−1</mn></msup><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math>), 각각 짧게 학습 → 최고 <math class="il"><msup><mtext>lr</mtext><mi>*</mi></msup></math> 찾기</div>
+  <div class="fb-line">② 범위를 <math class="il"><msup><mtext>lr</mtext><mi>*</mi></msup></math> 주변으로 좁힘 (예: <math class="il"><mrow><mo>[</mo><mrow><mfrac><msup><mtext>lr</mtext><mi>*</mi></msup><msqrt><mn>10</mn></msqrt></mfrac><mo>,</mo><mspace width="0.5em"/><msup><mtext>lr</mtext><mi>*</mi></msup><mo>·</mo><msqrt><mn>10</mn></msqrt></mrow><mo>]</mo></mrow></math>) → 그 안에서 촘촘히 뽑아 더 길게 학습</div>
+  <div class="fb-line">③ 필요하면 ②를 반복 (범위를 더 좁히고, 학습은 더 길게)</div>
 </div>
 
 <div class="warning">
@@ -1200,7 +1250,7 @@ coarse-to-fine은 "좋은 점의 이웃도 좋다"는 가정 위에 서 있다. 
 </div>
 
 <!-- ============ SECTION 9 ============ -->
-<h2 id="sec9">9. 휴리스틱 ② Random Search &gt; Grid Search — 9번 돌려 3번만 본다 <span class="timestamp">17:08</span></h2>
+<h2 id="sec9">9. 휴리스틱 ② Random Search &gt; Grid Search — 9번 돌려 3번만 본다 <span class="timestamp">17:08</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 29쪽">PPT p.29</span></h2>
 
 <p>두 번째 휴리스틱은 "어떤 배치로 점을 찍을 것인가"다. 같은 횟수를 돌리더라도 점을 격자로 찍느냐 무작위로 찍느냐에 따라 얻는 정보가 다르다.</p>
 
@@ -1281,8 +1331,8 @@ coarse-to-fine은 "좋은 점의 이웃도 좋다"는 가정 위에 서 있다. 
 <p>같은 학습 횟수를 random search로 쓰면 중요한 축의 관찰 수가 9, 27, 81로 학습 횟수와 같아진다 — 낭비가 영향력 없는 hyperparameter 수에 대해 <strong>지수적으로</strong> 커진다는 슬라이드의 문장이 이 표다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>.</p>
 
 <div class="formula-block">
-grid (값 k개씩, hyperparameter d개): &nbsp; 학습 kᵈ번, 중요한 축의 서로 다른 값 k개 &nbsp;→ &nbsp; 낭비 = kᵈ − k<br>
-random (같은 N = kᵈ번): &nbsp; 중요한 축의 서로 다른 값 ≈ N개 (연속 값이면 거의 확실히 모두 다름)
+  <div class="fb-line"><b>grid</b> (값 <math class="il"><mi>k</mi></math>개씩, hyperparameter <math class="il"><mi>d</mi></math>개): &nbsp; 학습 <math class="il"><msup><mi>k</mi><mi>d</mi></msup></math>번, 중요한 축의 서로 다른 값 <math class="il"><mi>k</mi></math>개 &nbsp;→&nbsp; <span class="t-r">낭비 = <math class="il"><mrow><msup><mi>k</mi><mi>d</mi></msup><mo>−</mo><mi>k</mi></mrow></math></span></div>
+  <div class="fb-line"><b>random</b> (같은 <math class="il"><mrow><mi>N</mi><mo>=</mo><msup><mi>k</mi><mi>d</mi></msup></mrow></math>번): &nbsp; <span class="t-g">중요한 축의 서로 다른 값 <math class="il"><mrow><mo>≈</mo><mi>N</mi></mrow></math>개</span> (연속 값이면 거의 확실히 모두 다름)</div>
 </div>
 
 <p>해결책은 놀랄 만큼 간단하다.</p>
@@ -1346,17 +1396,15 @@ random (같은 N = kᵈ번): &nbsp; 중요한 축의 서로 다른 값 ≈ N개 
 </div>
 <p>200번 중 69%에서 random이 교수님 grid 이상(33.5%는 초과)이었고, grid는 격자가 어디 놓이느냐에 따라 0.989도 0.978도 될 수 있었다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span> — random의 장점은 "매번 이긴다"가 아니라 중요한 축을 <strong>더 많은 곳에서 본다</strong>는 데 있다.</p>
 
-<div class="formula-block">
-random search (N번)<br>
-for i = 1 … N:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;lr ← 10^U(−4, 0) &nbsp;&nbsp;&nbsp;# §10의 log-uniform<br>
-&nbsp;&nbsp;&nbsp;&nbsp;batch ← {16, 32, 64} 중 하나를 같은 확률로 &nbsp;&nbsp;&nbsp;# multinoulli<br>
-&nbsp;&nbsp;&nbsp;&nbsp;score[i] ← validation 성능(train(lr, batch))<br>
-best ← argmax score
-</div>
+<pre class="code-block">random search (N번)
+for i = 1 … N:
+    lr ← 10^U(−4, 0)    # §10의 log-uniform
+    batch ← {16, 32, 64} 중 하나를 같은 확률로    # multinoulli
+    score[i] ← validation 성능(train(lr, batch))
+best ← argmax score</pre>
 
 <!-- ============ SECTION 10 ============ -->
-<h2 id="sec10">10. 휴리스틱 ③ 알맞은 분포 — 거듭제곱이 중요하면 Log-uniform <span class="timestamp">21:33</span></h2>
+<h2 id="sec10">10. 휴리스틱 ③ 알맞은 분포 — 거듭제곱이 중요하면 Log-uniform <span class="timestamp">21:33</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 30쪽">PPT p.30</span></h2>
 
 <p>무작위로 뽑기로 했으니, 이제 "무엇에서" 뽑을지가 남는다. 교수님은 hyperparameter의 종류부터 나눈다.</p>
 
@@ -1377,8 +1425,11 @@ best ← argmax score
 </div>
 
 <div class="formula-block">
-Bernoulli (두 갈래, 예: 스케줄러를 쓸까 말까): &nbsp; P(x = 1) = p, &nbsp; P(x = 0) = 1 − p &nbsp; (보통 p = 0.5)<br>
-multinoulli (K 갈래, 예: optimizer ∈ {SGD, Adam, AdamW}): &nbsp; P(x = k) = pₖ, &nbsp; Σₖ pₖ = 1 &nbsp; (보통 pₖ = 1/K)
+  <div class="fb-pairs">
+    <div class="fb-pair"><div class="fb-pl"><b>Bernoulli</b> (두 갈래, 예: 스케줄러를 쓸까 말까)</div><math display="block"><mrow><mi>P</mi><mrow><mo>(</mo><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>=</mo><mi>p</mi><mo>,</mo><mspace width="1.4em"/><mi>P</mi><mrow><mo>(</mo><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math></div>
+    <div class="fb-pair"><div class="fb-pl"><b>multinoulli</b> (<math class="il"><mi>K</mi></math> 갈래, 예: optimizer ∈ {SGD, Adam, AdamW})</div><math display="block"><mrow><mi>P</mi><mrow><mo>(</mo><mrow><mi>x</mi><mo>=</mo><mi>k</mi></mrow><mo>)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>k</mi></msub><mo>,</mo><mspace width="1.4em"/><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>p</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow></math></div>
+  </div>
+  <div class="fb-note">Bernoulli: 보통 <math class="il"><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow></math> &nbsp;|&nbsp; multinoulli: 보통 <math class="il"><mrow><msub><mi>p</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac></mrow></math></div>
 </div>
 
 <div class="figure slide">
@@ -1457,10 +1508,10 @@ multinoulli (K 갈래, 예: optimizer ∈ {SGD, Adam, AdamW}): &nbsp; P(x = k) =
 </div>
 
 <div class="formula-block">
-log-uniform 샘플링 (범위 [10⁻⁴, 10⁰]):&nbsp; u ∼ U(−4, 0), &nbsp; ε = 10ᵘ<br>
-→ 자릿수 구간마다 확률 1/4 = 25%<br>
-uniform 샘플링:&nbsp; ε ∼ U(0.0001, 1) &nbsp;→&nbsp; P(0.1 ≤ ε ≤ 1) = 0.9 / 0.9999 = 90.0%<br>
-Python: &nbsp; lr = 10 ** np.random.uniform(-4, 0)
+  <div class="fb-cap">Log-uniform vs Uniform 샘플링 (범위 <math class="il"><mrow><mo>[</mo><mrow><msup><mn>10</mn><mn>−4</mn></msup><mo>,</mo><msup><mn>10</mn><mn>0</mn></msup></mrow><mo>]</mo></mrow></math>)</div>
+  <math display="block"><mrow><mtext>log-uniform:</mtext><mspace width="0.5em"/><mi>u</mi><mo>∼</mo><mi>U</mi><mrow><mo>(</mo><mrow><mn>−4</mn><mo>,</mo><mn>0</mn></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.4em"/><mrow class="hl"><mrow><mi>ε</mi><mo>=</mo><msup><mn>10</mn><mi>u</mi></msup></mrow></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mtext>자릿수 구간마다 확률</mtext><mspace width="0.25em"/><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>25</mn><mtext>%</mtext></mrow></math>
+  <math display="block"><mrow><mtext>uniform:</mtext><mspace width="0.5em"/><mi>ε</mi><mo>∼</mo><mi>U</mi><mrow><mo>(</mo><mrow><mn>0.0001</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow><mspace width="1.4em"/><mo>→</mo><mspace width="1.4em"/><mi>P</mi><mrow><mo>(</mo><mrow><mn>0.1</mn><mo>≤</mo><mi>ε</mi><mo>≤</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>=</mo><mfrac><mn>0.9</mn><mn>0.9999</mn></mfrac><mo>=</mo><mrow class="c-r"><mrow><mn>90.0</mn><mtext>%</mtext></mrow></mrow></mrow></math>
+  <div class="fb-note">Python: <code>lr = 10 ** np.random.uniform(-4, 0)</code></div>
 </div>
 
 <p>"거듭제곱이 중요한가?"라는 질문을 다른 hyperparameter에도 던져 보면 눈금을 정할 수 있다. 오늘 교수님이 직접 짚은 것은 learning rate뿐이고, 나머지 행은 같은 원칙을 노트가 적용해 본 것이다.</p>
@@ -1479,7 +1530,7 @@ Python: &nbsp; lr = 10 ** np.random.uniform(-4, 0)
 </div>
 <p>기준은 하나다 — 두 값의 차이가 <strong>"얼마나 더하냐"가 아니라 "몇 배냐"</strong>로 의미가 정해지면 log 눈금에서 고르게 뽑는다.</p>
 <!-- ============ SECTION 11 ============ -->
-<h2 id="sec11">11. Sanity Check — 에러 없는 버그, "성능은 구현 품질도 잰다" <span class="timestamp">24:34</span></h2>
+<h2 id="sec11">11. Sanity Check — 에러 없는 버그, "성능은 구현 품질도 잰다" <span class="timestamp">24:34</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 31쪽">PPT p.31</span></h2>
 
 <p>세 휴리스틱으로 "어디를 · 어떤 배치로 · 어떤 눈금으로" 볼지는 정했다. 그런데 교수님은 "그게 끝이 아니다"라며, 탐색을 시작하기 <em>전에</em> 해야 할 일을 꺼낸다. 화면에는 이미 Step 1이 적힌 슬라이드 31이 떠 있었다(§12에 재현).</p>
 
@@ -1570,7 +1621,7 @@ Python: &nbsp; lr = 10 ** np.random.uniform(-4, 0)
 </div>
 
 <!-- ============ SECTION 12 ============ -->
-<h2 id="sec12">12. Step 1 — 초기 Loss ≈ log C <span class="timestamp">26:25</span></h2>
+<h2 id="sec12">12. Step 1 — 초기 Loss ≈ log C <span class="timestamp">26:25</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 31쪽">PPT p.31</span></h2>
 
 <div class="figure slide">
   <div class="figure-title">🖥️ [≈ 24:34 ~ 27:27] 화면에 떠 있던 슬라이드 31 재현 — Recommended steps for choosing hyperparameters: Step 1</div>
@@ -1600,9 +1651,9 @@ Python: &nbsp; lr = 10 ** np.random.uniform(-4, 0)
 </div>
 
 <div class="formula-block">
-초기 출력: &nbsp; p₁ = p₂ = ⋯ = p_C = 1/C<br>
-cross entropy: &nbsp; ℒ = −log p<sub>정답</sub> = −log(1/C) = log C &nbsp;&nbsp;(자연로그)<br>
-예) C = 10 → ln 10 = 2.303, &nbsp; C = 100 → ln 100 = 4.605
+  <math display="block"><mrow><mtext>초기 출력:</mtext><mspace width="0.5em"/><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mo>⋯</mo><mo>=</mo><msub><mi>p</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac></mrow></math>
+  <math display="block"><mrow><mtext>cross entropy:</mtext><mspace width="0.5em"/><mi>ℒ</mi><mo>=</mo><mrow><mo>−</mo><mrow><mspace width="0.17em"/><mi>log</mi><mspace width="0.17em"/></mrow></mrow><msub><mi>p</mi><mtext>정답</mtext></msub><mo>=</mo><mrow><mo>−</mo><mrow><mspace width="0.17em"/><mi>log</mi></mrow></mrow><mrow><mo>(</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mrow class="hl"><mrow><mrow><mi>log</mi><mspace width="0.17em"/></mrow><mi>C</mi></mrow></mrow><mspace width="1.4em"/><mtext>(자연로그)</mtext></mrow></math>
+  <div class="fb-note">예) <math class="il"><mrow><mi>C</mi><mo>=</mo><mn>10</mn><mo>→</mo><mrow><mspace width="0.17em"/><mi>ln</mi><mspace width="0.17em"/></mrow><mn>10</mn><mo>=</mo><mn>2.303</mn></mrow></math>, &nbsp; <math class="il"><mrow><mi>C</mi><mo>=</mo><mn>100</mn><mo>→</mo><mrow><mspace width="0.17em"/><mi>ln</mi><mspace width="0.17em"/></mrow><mn>100</mn><mo>=</mo><mn>4.605</mn></mrow></math></div>
 </div>
 
 <p>자주 쓰는 클래스 수에 대한 기대값을 외워 두면 편하다. 오른쪽 열은 이 노트가 실제로 만든 모델의 초기 loss다.</p>
@@ -1653,7 +1704,7 @@ cross entropy: &nbsp; ℒ = −log p<sub>정답</sub> = −log(1/C) = log C &nbs
 </div>
 
 <!-- ============ SECTION 13 ============ -->
-<h2 id="sec13">13. Step 2 — 작은 표본에 일부러 Overfit <span class="timestamp">27:30</span></h2>
+<h2 id="sec13">13. Step 2 — 작은 표본에 일부러 Overfit <span class="timestamp">27:30</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 32쪽">PPT p.32</span></h2>
 
 <p>두 번째 점검은 의외의 주문이다. 지금까지 "나쁜 것"이라고 배운 overfitting을 일부러 하라는 것이다.</p>
 
@@ -1747,7 +1798,7 @@ cross entropy: &nbsp; ℒ = −log p<sub>정답</sub> = −log(1/C) = log C &nbs
 <p>세 가지 실패가 곡선 모양으로 뚜렷이 구분된다 — 내려가긴 하지만 정확도가 막힘(모델), 처음부터 평평함(작은 lr), 들쭉날쭉하게 높음(큰 lr) <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>.</p>
 
 <!-- ============ SECTION 14 ============ -->
-<h2 id="sec14">14. Step 3 — 전체 데이터 + Weight Decay, 100 Iteration 안에 Loss를 떨어뜨리는 LR <span class="timestamp">29:17</span></h2>
+<h2 id="sec14">14. Step 3 — 전체 데이터 + Weight Decay, 100 Iteration 안에 Loss를 떨어뜨리는 LR <span class="timestamp">29:17</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 33쪽">PPT p.33</span></h2>
 
 <div class="figure slide">
   <div class="figure-title">🖥️ [≈ 29:17 ~ 30:30] 화면에 떠 있던 슬라이드 33 재현 — Recommended steps for choosing hyperparameters: Step 3</div>
@@ -1769,8 +1820,9 @@ cross entropy: &nbsp; ℒ = −log p<sub>정답</sub> = −log(1/C) = log C &nbs
 </div>
 
 <div class="formula-block">
-weight decay를 켠 cost: &nbsp; 𝒥(θ) = (1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y⁽ⁱ⁾) + λ ‖W‖²<br>
-λ = weight decay 계수 (Step 3: 작게, Step 4: 10⁻⁴ · 10⁻⁵ · 0 중에서)
+  <div class="fb-cap">weight decay를 켠 cost</div>
+  <math display="block"><mrow><mi>𝒥</mi><mrow><mo>(</mo><mi>𝜽</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>ℒ</mi><mrow><mo>(</mo><mrow><mi>f</mi><mrow><mo>(</mo><mrow><msup><mi>𝒙</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>;</mo><mi>𝜽</mi></mrow><mo>)</mo></mrow><mo>,</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup></mrow><mo>)</mo></mrow><mo>+</mo><mrow class="c-r"><mi>λ</mi></mrow><mi>‖</mi><mi>𝑾</mi><msup><mi>‖</mi><mn>2</mn></msup></mrow></math>
+  <div class="fb-note"><span class="t-r"><math class="il"><mi>λ</mi></math></span> = weight decay 계수 (Step 3: 작게, Step 4: <math class="il"><msup><mn>10</mn><mn>−4</mn></msup></math> · <math class="il"><msup><mn>10</mn><mn>−5</mn></msup></math> · <math class="il"><mn>0</mn></math> 중에서)</div>
 </div>
 
 <div class="prof-quote">
@@ -1827,7 +1879,7 @@ weight decay를 켠 cost: &nbsp; 𝒥(θ) = (1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y
 <p>Step 2가 "할 수 있는가"를 묻는다면 Step 3은 "어느 속도로 시작할 것인가"를 묻는다.</p>
 
 <!-- ============ SECTION 15 ============ -->
-<h2 id="sec15">15. Step 4 · 5 — Coarse Grid 1 ~ 5 Epoch, Refine 10 ~ 20 Epoch <span class="timestamp">30:32</span></h2>
+<h2 id="sec15">15. Step 4 · 5 — Coarse Grid 1 ~ 5 Epoch, Refine 10 ~ 20 Epoch <span class="timestamp">30:32</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 34–35쪽">PPT p.34–35</span></h2>
 
 <p>여기서부터가 §8의 coarse-to-fine을 실제 절차로 옮긴 부분이다. 교수님도 "여기가 휴리스틱을 쓰는 곳"이라고 짚는다.</p>
 
@@ -1880,7 +1932,7 @@ weight decay를 켠 cost: &nbsp; 𝒥(θ) = (1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y
 가정한 예산으로 계산해 보면 — Step 3: lr 4개 × 100 iteration(약 0.1 epoch) = 0.4 epoch, Step 4: lr 4개 × weight decay 3개 = 12개 × 3 epoch = 36 epoch, Step 5: 상위 3개 × 15 epoch = 45 epoch, <strong>합계 81.4 epoch</strong>. 같은 12개 조합을 처음부터 모두 20 epoch씩 돌리면 240 epoch, 후보를 4배(48개)로 촘촘히 잡아 모두 20 epoch씩 돌리면 960 epoch가 든다. <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>
 </div>
 <!-- ============ SECTION 16 ============ -->
-<h2 id="sec16">16. Step 6 ① — 학습 곡선 읽기: Learning Rate · 초기화 · Plateau <span class="timestamp">31:47</span></h2>
+<h2 id="sec16">16. Step 6 ① — 학습 곡선 읽기: Learning Rate · 초기화 · Plateau <span class="timestamp">31:47</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 36–39쪽">PPT p.36–39</span></h2>
 
 <p>Step 5까지 오면 후보가 몇 개로 줄어 있다. 이제 숫자 하나(최종 validation 성능)만 보지 말고 <em>곡선 전체</em>를 보라는 것이 Step 6이다. 슬라이드 36은 단계 목록에 "Step 6: Monitor performance curve" 한 줄을 더한 것이라 재현을 생략했고, 설명은 슬라이드 37의 그림으로 이어진다.</p>
 
@@ -2092,7 +2144,7 @@ weight decay를 켠 cost: &nbsp; 𝒥(θ) = (1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y
 <p>네 예 모두 loss 곡선의 <strong>모양</strong>만 보고 판단한다 — 최종 숫자 하나로는 Example 1과 3을 구분할 수 없다.</p>
 
 <!-- ============ SECTION 17 ============ -->
-<h2 id="sec17">17. Step 6 ② — Train / Val 간격: 더 길게 · Early Stopping · Underfitting <span class="timestamp">34:05</span></h2>
+<h2 id="sec17">17. Step 6 ② — Train / Val 간격: 더 길게 · Early Stopping · Underfitting <span class="timestamp">34:05</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 40–42쪽">PPT p.40–42</span></h2>
 
 <p>loss 곡선 다음은 정확도 곡선이다. 이번에는 training과 validation 두 곡선의 <em>관계</em>가 진단의 근거다. 슬라이드 40 ~ 42가 차례로 넘어갔다.</p>
 
@@ -2144,15 +2196,13 @@ weight decay를 켠 cost: &nbsp; 𝒥(θ) = (1/m) Σᵢ ℒ(f(x⁽ⁱ⁾; θ), y
   <span class="interpret">💬 풀어쓰면: <strong>early stopping = val 성능이 가장 좋았던 지점에서 학습을 멈추는 것</strong>이고, 교수님은 이것을 weight decay와 나란히 <strong>regularization</strong>으로 분류했다. 둘 다 모델이 training 데이터에 너무 딱 맞는 것을 막는다는 점에서 같다 — weight decay는 가중치의 크기를, early stopping은 학습 시간을 제한한다. "다음 주에 regularization을 더"는 Lecture 14 예고다.</span>
 </div>
 
-<div class="formula-block">
-early stopping (validation으로 멈출 시점 고르기)<br>
-best ← ∞, wait ← 0<br>
-매 평가 시점 t마다:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;v ← validation loss<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if v &lt; best: &nbsp; best ← v, &nbsp; θ* ← θ (지금 가중치 저장), &nbsp; wait ← 0<br>
-&nbsp;&nbsp;&nbsp;&nbsp;else: &nbsp; wait ← wait + 1; &nbsp; if wait ≥ patience: 멈춤<br>
-return θ* &nbsp;&nbsp;&nbsp;# 마지막 가중치가 아니라 val이 가장 좋았던 가중치
-</div>
+<pre class="code-block">early stopping (validation으로 멈출 시점 고르기)
+best ← ∞, wait ← 0
+매 평가 시점 t마다:
+    v ← validation loss
+    if v &lt; best:   best ← v,   θ* ← θ (지금 가중치 저장),   wait ← 0
+    else:   wait ← wait + 1;   if wait ≥ patience: 멈춤
+return θ*    # 마지막 가중치가 아니라 val이 가장 좋았던 가중치</pre>
 
 <p>위 수도코드의 patience는 §16의 plateau 판단과 같은 생각이다 — 한 번 나빠졌다고 바로 멈추지 않고, 몇 번 연속으로 나빠질 때 멈춘다 <span class="src-note" title="교수님 강의 미언급 · 노트 작성 시 덧붙인 설명">✍️ 노트 보충 (강의 미언급)</span>.</p>
 
@@ -2202,7 +2252,7 @@ return θ* &nbsp;&nbsp;&nbsp;# 마지막 가중치가 아니라 val이 가장 �
 <p>판단의 순서는 하나다 — 먼저 <strong>간격</strong>을 보고(크면 overfitting), 간격이 없으면 <strong>높이와 기울기</strong>를 본다(아직 오르면 더 학습, 낮게 멈췄으면 더 큰 모델).</p>
 
 <!-- ============ SECTION 18 ============ -->
-<h2 id="sec18">18. Step 7 — Step 5로 돌아가기, 그리고 Key Takeaways <span class="timestamp">35:33</span></h2>
+<h2 id="sec18">18. Step 7 — Step 5로 돌아가기, 그리고 Key Takeaways <span class="timestamp">35:33</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 43쪽">PPT p.43</span></h2>
 
 <div class="figure slide">
   <div class="figure-title">🖥️ [≈ 35:33 ~ 36:50] 화면에 떠 있던 슬라이드 43 재현 — Step 7: GOTO Step 5</div>
@@ -2431,32 +2481,30 @@ return θ* &nbsp;&nbsp;&nbsp;# 마지막 가중치가 아니라 val이 가장 �
 <details class="toggle-section">
   <summary>📝 수도코드 보기 — TUNE(D_train, D_val) <span class="toggle-hint">클릭해서 펼치기</span></summary>
   <div class="toggle-content">
-  <div class="formula-block">
-procedure TUNE(D_train, D_val, C)<br>
-&nbsp;&nbsp;# Step 1: 초기 loss 점검 (weight decay 끔) ··· §12<br>
-&nbsp;&nbsp;θ ← init(); &nbsp; ℒ₀ ← loss(θ, D_train)<br>
-&nbsp;&nbsp;if |ℒ₀ − ln C| is large: fix init / loss code, and restart<br>
-&nbsp;&nbsp;# Step 2: 작은 표본 overfit ··· §13<br>
-&nbsp;&nbsp;S ← a few minibatches of D_train<br>
-&nbsp;&nbsp;train on S until train_acc(S) = 100%<br>
-&nbsp;&nbsp;if not reached: (loss flat → raise lr or bigger model) · (loss explodes → lower lr) · check bugs<br>
-&nbsp;&nbsp;# Step 3: lr 범위 찾기 (전체 데이터 + 작은 weight decay) ··· §14<br>
-&nbsp;&nbsp;for lr in {10⁻¹, 10⁻², 10⁻³, 10⁻⁴}: train ~100 iterations, record loss drop<br>
-&nbsp;&nbsp;[lo, hi] ← range around the lrs with the largest drop<br>
-&nbsp;&nbsp;# Step 4: coarse — random + log-uniform, 짧게 ··· §15, §9, §10<br>
-&nbsp;&nbsp;repeat N times:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lr ← 10^U(log₁₀ lo, log₁₀ hi); &nbsp; wd ← uniform choice of {10⁻⁴, 10⁻⁵, 0}<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;train 1–5 epochs; record val performance<br>
-&nbsp;&nbsp;loop:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Step 5: fine — 상위 후보 주변을 촘촘히, 길게 ··· §15, §8<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T ← top-k configurations; sample densely around T; train 10–20 epochs<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Step 6: 곡선 진단 ··· §16, §17<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;still rising → train longer · val ↓ while train ↑ → early stop / more regularization<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no gap and low → bigger model · plateau → lr decay with patience<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Step 7: GOTO Step 5 ··· §18<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;until budget is used up<br>
-&nbsp;&nbsp;return configuration with the best validation performance
-  </div>
+  <pre class="code-block">procedure TUNE(D_train, D_val, C)
+  # Step 1: 초기 loss 점검 (weight decay 끔) ··· §12
+  θ ← init();   ℒ₀ ← loss(θ, D_train)
+  if |ℒ₀ − ln C| is large: fix init / loss code, and restart
+  # Step 2: 작은 표본 overfit ··· §13
+  S ← a few minibatches of D_train
+  train on S until train_acc(S) = 100%
+  if not reached: (loss flat → raise lr or bigger model) · (loss explodes → lower lr) · check bugs
+  # Step 3: lr 범위 찾기 (전체 데이터 + 작은 weight decay) ··· §14
+  for lr in {10⁻¹, 10⁻², 10⁻³, 10⁻⁴}: train ~100 iterations, record loss drop
+  [lo, hi] ← range around the lrs with the largest drop
+  # Step 4: coarse — random + log-uniform, 짧게 ··· §15, §9, §10
+  repeat N times:
+      lr ← 10^U(log₁₀ lo, log₁₀ hi);   wd ← uniform choice of {10⁻⁴, 10⁻⁵, 0}
+      train 1–5 epochs; record val performance
+  loop:
+      # Step 5: fine — 상위 후보 주변을 촘촘히, 길게 ··· §15, §8
+      T ← top-k configurations; sample densely around T; train 10–20 epochs
+      # Step 6: 곡선 진단 ··· §16, §17
+      still rising → train longer · val ↓ while train ↑ → early stop / more regularization
+      no gap and low → bigger model · plateau → lr decay with patience
+      # Step 7: GOTO Step 5 ··· §18
+      until budget is used up
+  return configuration with the best validation performance</pre>
   <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
   </div>
 </details>
@@ -2496,7 +2544,7 @@ procedure TUNE(D_train, D_val, C)<br>
 </details>
 <p>틀린 문항은 오른쪽의 절 번호로 돌아가 해당 인용을 다시 읽으면 된다.</p>
 <!-- ============ SUMMARY ============ -->
-<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 36:50</span></h2>
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">00:01 ~ 36:50</span> <span class="ppt-pg-h" title="Lecture 13 Training Neural Networks SOI1010.pdf 1–43쪽 · 강의 전체">PPT p.1–43</span></h2>
 
 <p>37분 동안 음성 트랙(교수님의 말)과 시각 트랙(슬라이드 27장을 재현한 🖥️ 박스 20개)이 함께 흘러갔다. 강의는 네 덩어리로 나뉜다 — <strong>optimizer 복습</strong>(§2 – §5), <strong>hyperparameter란 무엇인가</strong>(§6 – §7), <strong>수동 튜닝의 휴리스틱 세 가지</strong>(§8 – §10), <strong>교수님이 추천하는 7단계 절차</strong>(§11 – §18). 아래 시간축은 이 넷이 실제 녹취의 어디에 있었는지, 그때 화면에 어떤 슬라이드가 떠 있었는지, 교수님이 어디서 힘주어 말했는지를 한 줄에 겹쳐 보여 준다.</p>
 
